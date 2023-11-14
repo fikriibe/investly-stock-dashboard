@@ -1,0 +1,25 @@
+on:
+  pull_request:
+
+name: test-build
+
+jobs:
+  test_build:
+    name: test build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18.17.0
+          cache: "yarn"
+
+      - name: NPM Install
+        run: yarn
+
+      - name: check linter
+        run: yarn lint
+
+      - name: Bundle App
+        run: yarn build
