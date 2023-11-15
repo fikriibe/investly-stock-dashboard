@@ -1,0 +1,53 @@
+import { AppProps } from "next/app";
+import { FC, Suspense, useEffect, useState } from "react";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import "../styles/globals.css";
+import { QueryProvider } from "@/infra/queries";
+import { storage } from "@/infra/libs/storage";
+
+const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
+  //TODO: WRAP AUTH CONDITIONING
+  const isLogin = false;
+  return (
+    <>
+      {isLogin ? (
+        <Component {...pageProps} />
+      ) : (
+        <>
+          <Component {...pageProps} />
+        </>
+      )}
+      <ToastContainer autoClose={2000} />
+    </>
+  );
+};
+
+const App: FC<AppProps> = function (props): JSX.Element {
+  const [showChild, setShowChild] = useState(false);
+  useEffect(() => {
+    setShowChild(true);
+    storage.set("color-theme", "light");
+    storage.set("theme", "light");
+  }, []);
+
+  if (typeof window === "undefined" || !showChild) {
+    return <></>;
+  }
+
+  return (
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center">
+          <div> Loading... </div>
+        </div>
+      }
+    >
+      <QueryProvider>
+        <AppAuth {...props} />
+      </QueryProvider>
+    </Suspense>
+  );
+};
+
+export default App;
