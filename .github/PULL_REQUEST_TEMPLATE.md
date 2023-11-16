@@ -15,8 +15,8 @@ JIRA link: [attach related JIRA link here]
 
 ## How Has This Been Tested?
 
-- [ ] New unit tests added.
-- [ ] Update existing unit tests.
+- [ ] New unit tests & documentations added.
+- [ ] Update existing unit tests & documentations.
 - [ ] Manual tested.
 
 ## Test Result
