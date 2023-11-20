@@ -18,7 +18,7 @@ jest.mock("highcharts-react-official", () => {
   };
 });
 
-describe("SDChart", () => {
+describe("MyChart", () => {
   it("renders with provided options and id", () => {
     const options = {
       series: [

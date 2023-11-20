@@ -9,6 +9,7 @@ const createJestConfig = nextJest({
 const customJestConfig = {
   setupFilesAfterEnv: ["<rootDir>/jest.setup.js"],
   testEnvironment: "jest-environment-jsdom",
+  modulePathIgnorePatterns: ["node_modules", "jest-test-results.json"],
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
