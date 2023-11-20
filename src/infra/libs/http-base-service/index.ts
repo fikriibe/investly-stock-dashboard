@@ -1,13 +1,13 @@
 import type { AxiosInstance } from "axios";
 import axios, { AxiosError, AxiosRequestConfig } from "axios";
 import { toast } from "react-toastify";
-import {
-  AppUseInfiniteQueryOptions,
-  AppUseMutationOptions,
-  AppUseQueryOptions,
-} from "@/infra/types";
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { AuthService } from "../auth-services";
+import {
+  AppUseQueryOptions,
+  AppUseMutationOptions,
+  AppUseInfiniteQueryOptions,
+} from "@infra/types";
 
 type Config = {
   authService: AuthService;

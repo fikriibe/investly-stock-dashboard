@@ -1,4 +1,3 @@
-import { storage } from "@/infra/libs/storage";
 import Document, {
   DocumentContext,
   Head,
@@ -14,8 +13,6 @@ export default class CustomDocument extends Document {
   render() {
     const { locale } = this.props.__NEXT_DATA__;
     const dir = locale === "ar" || locale === "he" ? "rtl" : "ltr";
-
-    storage.set("theme", "light");
 
     return (
       <Html>
