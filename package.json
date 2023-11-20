@@ -18,6 +18,8 @@
     "axios": "^1.6.1",
     "flowbite": "^2.1.1",
     "flowbite-react": "^0.6.4",
+    "highcharts": "^11.2.0",
+    "highcharts-react-official": "^3.2.1",
     "jest-environment-jsdom": "^29.7.0",
     "next": "14.0.2",
     "react": "^18",
