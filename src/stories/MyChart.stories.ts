@@ -1,7 +1,5 @@
 import { MyChart } from "../components/molecules/chart";
 import type { Meta, StoryObj } from "@storybook/react";
-import { withTests } from "@storybook/addon-jest";
-import results from "../../.jest-test-results.json";
 
 const meta = {
   title: "Components/Molecules/MyChart",
@@ -9,7 +7,6 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-  decorators: [withTests({ results })],
 } satisfies Meta<typeof MyChart>;
 
 export default meta;
