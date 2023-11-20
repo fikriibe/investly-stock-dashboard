@@ -3,8 +3,8 @@ import { FC, Suspense, useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../styles/globals.css";
-import { QueryProvider } from "@/infra/queries";
-import { storage } from "@/infra/libs/storage";
+import { QueryProvider } from "@infra/queries";
+import { localPersistHandler } from "@infra/libs/storage/localPersist";
 
 const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   //TODO: WRAP AUTH CONDITIONING
@@ -27,8 +27,8 @@ const App: FC<AppProps> = function (props): JSX.Element {
   const [showChild, setShowChild] = useState(false);
   useEffect(() => {
     setShowChild(true);
-    storage.set("color-theme", "light");
-    storage.set("theme", "light");
+    localPersistHandler.setPersistData("COLOR_THEME", "light");
+    localPersistHandler.setPersistData("THEME", "light");
   }, []);
 
   if (typeof window === "undefined" || !showChild) {
