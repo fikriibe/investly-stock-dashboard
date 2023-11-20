@@ -1,4 +1,3 @@
-import { localPersistHandler } from "@infra/libs/storage/localPersist";
 import Document, {
   DocumentContext,
   Head,
@@ -14,8 +13,6 @@ export default class CustomDocument extends Document {
   render() {
     const { locale } = this.props.__NEXT_DATA__;
     const dir = locale === "ar" || locale === "he" ? "rtl" : "ltr";
-
-    localPersistHandler.setPersistData("THEME", "light");
 
     return (
       <Html>
