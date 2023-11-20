@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-export default function (initialValue = false) {
+export default function useToogle(initialValue = false) {
   const [state, setState] = useState(initialValue);
   const onChange = useCallback(() => setState((prev) => !prev), []);
 

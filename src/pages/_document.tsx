@@ -1,4 +1,4 @@
-import { storage } from "@/infra/libs/storage";
+import { localPersistHandler } from "@infra/libs/storage/localPersist";
 import Document, {
   DocumentContext,
   Head,
@@ -15,7 +15,7 @@ export default class CustomDocument extends Document {
     const { locale } = this.props.__NEXT_DATA__;
     const dir = locale === "ar" || locale === "he" ? "rtl" : "ltr";
 
-    storage.set("theme", "light");
+    localPersistHandler.setPersistData("THEME", "light");
 
     return (
       <Html>
