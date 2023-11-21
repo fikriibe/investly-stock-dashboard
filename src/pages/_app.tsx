@@ -5,14 +5,17 @@ import "react-toastify/dist/ReactToastify.css";
 import "../styles/globals.css";
 import { QueryProvider } from "@infra/queries";
 import { localPersistHandler } from "@infra/libs/storage/localPersist";
+import { MyLayout } from "@components/template";
 
 const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   //TODO: WRAP AUTH CONDITIONING
-  const isLogin = false;
+  const isLogin = true;
   return (
     <>
       {isLogin ? (
-        <Component {...pageProps} />
+        <MyLayout {...pageProps}>
+          <Component {...pageProps} />
+        </MyLayout>
       ) : (
         <>
           <Component {...pageProps} />
