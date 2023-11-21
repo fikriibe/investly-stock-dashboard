@@ -36,7 +36,10 @@ const Login = () => {
           width="62"
           className="self-center"
         />
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(mutate)}>
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={handleSubmit((val) => mutate(val))}
+        >
           <div>
             <div className="mb-2 block">
               <Label htmlFor="username" value="Username" />
