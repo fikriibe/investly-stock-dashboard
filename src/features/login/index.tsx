@@ -1,6 +1,8 @@
+import { userAccountService } from "@infra/services";
 import React from "react";
 
 const Login = () => {
+  const { mutate } = userAccountService.login.mutation();
   return (
     <div>
       <h2>Login</h2>
@@ -14,7 +16,9 @@ const Login = () => {
         <input type="password" value={"password"} />
       </label>
       <br />
-      <button>Login</button>
+      <button onClick={() => mutate({ password: "", username: "" })}>
+        Login
+      </button>
     </div>
   );
 };
