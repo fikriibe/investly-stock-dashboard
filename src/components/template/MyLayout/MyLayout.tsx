@@ -10,7 +10,7 @@ const MyLayout: FC<Props> = ({ children }) => {
   return (
     <div>
       <MyHeader />
-      <main>{children}</main>
+      <main className="p-6">{children}</main>
       <MyFooter />
     </div>
   );
