@@ -5,6 +5,7 @@ import { Button, Card, Label, TextInput } from "flowbite-react";
 import Image from "next/image";
 import { userAccountService } from "@infra/services";
 import { useCallback } from "react";
+import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
 
 const loginSchema = z.object({
   username: z.string().min(1),
@@ -19,6 +20,7 @@ const defaultValues: LoginSchema = {
 };
 
 const Login = () => {
+  const { login } = useAuthStore();
   const { mutate } = userAccountService.login.mutation();
   const { register, handleSubmit } = useForm({
     defaultValues,
@@ -28,9 +30,9 @@ const Login = () => {
   const onSubmit = useCallback(
     (val: LoginSchema) =>
       mutate(val, {
-        onSettled: () => console.log("success call"),
+        onSettled: () => login("token"),
       }),
-    [mutate]
+    [login, mutate]
   );
 
   return (

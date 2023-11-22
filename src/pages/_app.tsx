@@ -5,12 +5,27 @@ import "react-toastify/dist/ReactToastify.css";
 import "../styles/globals.css";
 import { QueryProvider } from "@infra/queries";
 import { storage } from "@infra/libs/storage/localPersist";
+import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
+import { authService } from "@infra/services";
+import { useRouter } from "next/router";
+import { ROUTES } from "src/routes";
 
 const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
-  //TODO: WRAP AUTH CONDITIONING
-  const isLogin = false;
+  const { isLogin, setIsLogin } = useAuthStore();
+  const { pathname, replace } = useRouter();
+
+  useEffect(() => {
+    setIsLogin(authService.isAuthenticated());
+    if (isLogin && pathname === ROUTES.LOGIN) {
+      replace(ROUTES.DASHBOARD);
+    } else if (!isLogin && pathname !== ROUTES.LOGIN) {
+      replace(ROUTES.LOGIN);
+    }
+  }, [setIsLogin, isLogin, pathname, replace]);
+
   return (
     <>
+      {String(isLogin)}
       {isLogin ? (
         <Component {...pageProps} />
       ) : (

@@ -1,21 +1,25 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import { AuthenticationState } from "../types/AuthTempTypes";
+import { authService } from "@infra/services";
 
 export const useAuthStore = create<AuthenticationState>()(
   devtools(
-    (set) => ({
-      credentials: null,
-      user: null,
-      setCredentials: async (credentials) => {
-        //TODO: SET CREDENTIAL LATER
-      },
-      setUser: (user) => set((state) => ({ user: { ...state.user, ...user } })),
-      userLogout: async () => {
-        //TODO: CAN LOGOUT HERE
-        set({ credentials: null, user: null });
-      },
-    }),
+    (set) => {
+      const setIsLogin = (isLogin: boolean) => set({ isLogin });
+      return {
+        isLogin: authService.isAuthenticated() ?? false,
+        setIsLogin,
+        login: (token) => {
+          authService.setToken(token);
+          setIsLogin(true);
+        },
+        logout: () => {
+          authService.removeToken();
+          setIsLogin(false);
+        },
+      };
+    },
     {
       name: "credentials",
     }
