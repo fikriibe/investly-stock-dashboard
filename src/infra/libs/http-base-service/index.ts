@@ -8,10 +8,11 @@ import {
   AppUseMutationOptions,
   AppUseInfiniteQueryOptions,
 } from "@infra/types";
+import { BASE_URL } from "@infra/config";
 
 type Config = {
   authService: AuthService;
-  baseUrl: string;
+  baseUrl?: string;
 };
 
 interface RequestConfig extends AxiosRequestConfig {}
@@ -31,7 +32,8 @@ export abstract class HttpBaseClient {
 
   constructor(config: Config) {
     this.client = axios.create({});
-    this._baseUrl = config.baseUrl;
+    this._baseUrl = `${BASE_URL}${config.baseUrl ?? ""}`;
+
     this.authService = config.authService;
     this._initializeRequestInterceptor();
     this._initializeResponseInterceptor();

@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Card, Label, TextInput } from "flowbite-react";
 import Image from "next/image";
+import { userAccountService } from "@infra/services";
 import { useCallback } from "react";
 
 const loginSchema = z.object({
@@ -18,14 +19,19 @@ const defaultValues: LoginSchema = {
 };
 
 const Login = () => {
+  const { mutate } = userAccountService.login.mutation();
   const { register, handleSubmit } = useForm({
     defaultValues,
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = useCallback((values: LoginSchema) => {
-    console.log("success", values);
-  }, []);
+  const onSubmit = useCallback(
+    (val: LoginSchema) =>
+      mutate(val, {
+        onSettled: () => console.log("success call"),
+      }),
+    [mutate]
+  );
 
   return (
     <div className="flex h-screen items-center justify-center">

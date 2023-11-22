@@ -1,3 +1,6 @@
+import { storage, LOCAL_PERSIST_KEY } from "../storage/localPersist";
+
+type Storage = typeof storage;
 export interface AuthService {
   isAuthenticated(): boolean;
   getToken(): string | null;
@@ -10,14 +13,11 @@ export interface AuthService {
 export class AuthService implements AuthService {
   private _storage: Storage;
   private _token: string | null;
-  private _permissions: Array<string> | null;
-  public static tokenKey = "investly-backoffice-token";
-  public static permissionsKey = "investly-backoffice-permissions";
+  public static tokenKey: keyof typeof LOCAL_PERSIST_KEY = "TOKEN";
 
   constructor(s: Storage) {
     this._storage = s;
     this._token = null;
-    this._permissions = null;
     this.getToken();
   }
 
@@ -38,22 +38,9 @@ export class AuthService implements AuthService {
     return this._storage.get(AuthService.tokenKey) ?? "";
   }
 
-  public getPermissions(): Array<string> {
-    if (Array.isArray(this._permissions)) {
-      return this._permissions;
-    }
-
-    return JSON.parse(this._storage.get(AuthService.permissionsKey) ?? "[]");
-  }
-
   public setToken(token: string): void {
     this._token = token;
     this._storage.set(AuthService.tokenKey, token);
-  }
-
-  public setPermissions(permissions: Array<string>): void {
-    this._permissions = permissions;
-    this._storage.set(AuthService.permissionsKey, JSON.stringify(permissions));
   }
 
   public removeToken(): void {
