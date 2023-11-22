@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Card, Label, TextInput } from "flowbite-react";
 import Image from "next/image";
 import { userAccountService } from "@infra/services";
+import { useCallback } from "react";
 
 const loginSchema = z.object({
   username: z.string().min(1),
@@ -18,13 +19,19 @@ const defaultValues: LoginSchema = {
 };
 
 const Login = () => {
-  const { mutate } = userAccountService.login.mutation({
-    onSettled: () => console.log("success call"),
-  });
+  const { mutate } = userAccountService.login.mutation();
   const { register, handleSubmit } = useForm({
     defaultValues,
     resolver: zodResolver(loginSchema),
   });
+
+  const onSubmit = useCallback(
+    (val: LoginSchema) =>
+      mutate(val, {
+        onSettled: () => console.log("success call"),
+      }),
+    [mutate]
+  );
 
   return (
     <div className="flex h-screen items-center justify-center">
@@ -36,10 +43,7 @@ const Login = () => {
           width="62"
           className="self-center"
         />
-        <form
-          className="flex flex-col gap-4"
-          onSubmit={handleSubmit((val) => mutate(val))}
-        >
+        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
           <div>
             <div className="mb-2 block">
               <Label htmlFor="username" value="Username" />
