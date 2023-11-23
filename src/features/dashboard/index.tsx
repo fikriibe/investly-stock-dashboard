@@ -1,3 +1,4 @@
+import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
 import React from "react";
 import { NewsList } from "./components";
 
