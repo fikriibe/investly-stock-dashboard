@@ -9,6 +9,7 @@ import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
 import { authService } from "@infra/services";
 import { useRouter } from "next/router";
 import { ROUTES } from "src/routes";
+import { MyLayout } from "@components/template";
 
 const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   const { isLogin, setIsLogin } = useAuthStore();
@@ -27,7 +28,9 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
     <>
       {String(isLogin)}
       {isLogin ? (
-        <Component {...pageProps} />
+        <MyLayout {...pageProps}>
+          <Component {...pageProps} />
+        </MyLayout>
       ) : (
         <>
           <Component {...pageProps} />

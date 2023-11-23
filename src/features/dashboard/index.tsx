@@ -1,12 +1,11 @@
 import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
 import React from "react";
+import { NewsList } from "./components";
 
 const Dashboard = () => {
-  const { logout } = useAuthStore()
   return (
-    <div>
-      Dashboard
-      <button onClick={logout}>test</button>
+    <div className="flex h-screen mx-60">
+      <NewsList />
     </div>
   );
 };

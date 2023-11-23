@@ -4,7 +4,7 @@ interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label: string;
 }
 
-const Button: FC<Props> = ({ label, onClick }) => {
+const MyButton: FC<Props> = ({ label, onClick }) => {
   return (
     <button onClick={onClick} data-testid="button">
       {label}
@@ -12,4 +12,4 @@ const Button: FC<Props> = ({ label, onClick }) => {
   );
 };
 
-export default Button;
+export default MyButton;
