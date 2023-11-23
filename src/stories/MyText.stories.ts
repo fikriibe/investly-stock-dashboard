@@ -1,21 +1,23 @@
-import { Button } from "../components/atoms/button";
+import { MyText } from "@components/atoms";
 import type { Meta, StoryObj } from "@storybook/react";
 
 const meta = {
-  title: "Components/Atoms/Button",
-  component: Button,
+  title: "Components/Atoms/MyText",
+  component: MyText,
   parameters: {
     layout: "centered",
   },
   tags: ["autodocs"],
   argTypes: {},
-} satisfies Meta<typeof Button>;
+} satisfies Meta<typeof MyText>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    label: "button",
+    children: "Test Text",
+    size: "lg",
+    variant: "heading",
   },
 };
