@@ -26,7 +26,6 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
 
   return (
     <>
-      {String(isLogin)}
       {isLogin ? (
         <MyLayout {...pageProps}>
           <Component {...pageProps} />
