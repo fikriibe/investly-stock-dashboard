@@ -44,8 +44,16 @@ const App: FC<AppProps> = function (props): JSX.Element {
   const [showChild, setShowChild] = useState(false);
   useEffect(() => {
     setShowChild(true);
-    storage.set("COLOR_THEME", "light");
-    storage.set("THEME", "light");
+    console.log(storage.get("THEME"));
+    if (
+      storage.get("THEME") === "dark" ||
+      (storage.get("THEME") === null &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
   }, []);
 
   if (typeof window === "undefined" || !showChild) {

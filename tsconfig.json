@@ -25,7 +25,11 @@
       "@features": ["src/features/"],
       "@features/*": ["src/features/*"],
       "@components": ["src/components/"],
-      "@components/*": ["src/components/*"]
+      "@components/*": ["src/components/*"],
+      "@type": ["src/types/"],
+      "@type/*": ["src/types/*"],
+      "@utils": ["src/utils/"],
+      "@utils/*": ["src/utils/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

@@ -18,3 +18,7 @@ input:disabled.bg-gray-50 {
 .ReactModal__Overlay--before-close {
   pointer-events: none;
 }
+
+body {
+  font-family: "Inter", sans-serif;
+}
