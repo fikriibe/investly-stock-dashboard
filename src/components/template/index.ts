@@ -1,2 +1,2 @@
-import { MyLayout } from "./MyLayout";
-export { MyLayout };
+export { MyLayoutUser } from "./MyLayoutUser";
+export { MyLayout } from "./MyLayout";
