@@ -1,10 +1,10 @@
 //COLOR
 export type ColorVariant =
-  | "purple"
-  | "blue"
-  | "red"
-  | "yellow"
-  | "green"
+  | "primary"
+  | "secondary"
+  | "error"
+  | "warning"
+  | "success"
   | "neutral";
 
 export type ColorWeight = 700 | 600 | 500 | 400 | 300 | 200 | 100;

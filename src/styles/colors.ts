@@ -1,7 +1,7 @@
 import { ColorType } from "@type/general";
 
 const colors: ColorType = {
-  purple: {
+  primary: {
     700: "#3737C4",
     600: "#4343EF",
     500: "#6565F2",
@@ -10,7 +10,7 @@ const colors: ColorType = {
     200: "#CACAFB",
     100: "#ECECFD",
   },
-  blue: {
+  secondary: {
     700: "#3AA6C1",
     600: "#47CAEB",
     500: "#68D4EF",
@@ -19,7 +19,7 @@ const colors: ColorType = {
     200: "#CBF0F9",
     100: "#EDFAFD",
   },
-  red: {
+  error: {
     700: "#C43766",
     600: "#EF437C",
     500: "#F26594",
@@ -28,7 +28,7 @@ const colors: ColorType = {
     200: "#FBCADA",
     100: "#FDECF2",
   },
-  yellow: {
+  warning: {
     700: "#D1A019",
     600: "#FFC31F",
     500: "#FFCE47",
@@ -37,7 +37,7 @@ const colors: ColorType = {
     200: "#FFEEC0",
     100: "#FFF9E9",
   },
-  green: {
+  success: {
     700: "#06A26E",
     600: "#07C586",
     500: "#34CF9C",
