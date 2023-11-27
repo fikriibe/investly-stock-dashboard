@@ -2,7 +2,7 @@ import { MyIcon } from "@components/atoms";
 import type { Meta, StoryObj } from "@storybook/react";
 
 const meta = {
-  title: "Components/Atoms/MyButton",
+  title: "Components/Atoms/MyIcon",
   component: MyIcon,
   parameters: {
     layout: "centered",

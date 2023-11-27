@@ -16,7 +16,7 @@ const MyHeader = () => {
         className="bg-gray-50 dark:bg-neutral-700 border border-neutral-600 rounded-md w-1/2 px-4"
         placeholder="Search Asset"
       />
-      <MyAvatar type="theme" />
+      <MyAvatar type="icon" />
     </div>
   );
 };
