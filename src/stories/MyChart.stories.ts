@@ -6,6 +6,7 @@ const meta = {
   component: MyChart,
   parameters: {
     layout: "centered",
+    className: "",
   },
 } satisfies Meta<typeof MyChart>;
 
@@ -43,6 +44,7 @@ export const Bar: Story = {
       xAxis: { categories },
       series: series.map((item) => ({ type: "bar", ...item })),
     },
+    className: "",
   },
 };
 
@@ -56,6 +58,7 @@ export const Line: Story = {
       xAxis: { categories },
       series: series.map((item) => ({ type: "line", ...item })),
     },
+    className: "",
   },
 };
 
@@ -102,6 +105,7 @@ export const CandleStick: Story = {
         },
       ],
     },
+    className: "",
   },
 };
 
@@ -129,5 +133,6 @@ export const Pie: Story = {
         },
       ],
     },
+    className: "",
   },
 };

@@ -29,7 +29,7 @@ describe("MyChart", () => {
     };
 
     const id = "test-chart";
-    render(<MyChart id={id} options={options} />);
+    render(<MyChart id={id} options={options} className="p-4" />);
 
     // Ensure the chart container is rendered
     const chartContainer = screen.getByTestId(id);
@@ -55,6 +55,6 @@ describe("MyChart", () => {
     };
 
     const id = "test-chart";
-    render(<MyChart id={id} options={options} />);
+    render(<MyChart id={id} options={options} className="p-4" />);
   });
 });

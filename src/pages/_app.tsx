@@ -44,7 +44,6 @@ const App: FC<AppProps> = function (props): JSX.Element {
   const [showChild, setShowChild] = useState(false);
   useEffect(() => {
     setShowChild(true);
-    console.log(storage.get("THEME"));
     if (
       storage.get("THEME") === "dark" ||
       (storage.get("THEME") === null &&

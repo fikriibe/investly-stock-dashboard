@@ -17,12 +17,7 @@ const MyText: FC<MyTextProps> = ({
 }) => {
   const renderVariant = Typograhpy[variant ?? "paragraph-md"];
 
-  const renderColor = useMemo(() => {
-    if (!color) {
-      return "text-neutral-300";
-    }
-    return color;
-  }, [color]);
+  const renderColor = color ?? "text-neutral-300";
 
   const renderContent = useMemo(
     () => (
