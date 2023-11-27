@@ -26,7 +26,11 @@
       "@features/*": ["src/features/*"],
       "@components": ["src/components/"],
       "@components/*": ["src/components/*"]
-    }
+    },
+
+    "sourceMap": true,
+    "inlineSources": true,
+    "sourceRoot": "/static"
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]

@@ -3,15 +3,17 @@
 // Note that this config is unrelated to the Vercel Edge Runtime and is also required when running locally.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
-import { APP_ENV, __DEV__ } from "@infra/config";
+import { APP_ENV, VERSION, __DEV__ } from "@infra/config";
 import * as Sentry from "@sentry/nextjs";
 
 if (!__DEV__) {
   Sentry.init({
-    dsn: "https://a670207fb585882d54d8178b47b4027a@o1153615.ingest.sentry.io/4506296053792768",
+    dsn: "https://f8b2a0a5cd1db3bf76680a045f18a6e1@o1153615.ingest.sentry.io/4506296746573824",
+    release: VERSION,
 
     // Adjust this value in production, or use tracesSampler for greater control
     tracesSampleRate: 1,
+    autoSessionTracking: false,
 
     // Setting this option to true will print useful information to the console while you're setting up Sentry.
     debug: APP_ENV === "staging",

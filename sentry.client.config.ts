@@ -2,12 +2,13 @@
 // The config you add here will be used whenever a users loads a page in their browser.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
-import { APP_ENV, __DEV__ } from "@infra/config";
+import { APP_ENV, VERSION, __DEV__ } from "@infra/config";
 import * as Sentry from "@sentry/nextjs";
 
 if (!__DEV__) {
   Sentry.init({
-    dsn: "https://a670207fb585882d54d8178b47b4027a@o1153615.ingest.sentry.io/4506296053792768",
+    dsn: "https://f8b2a0a5cd1db3bf76680a045f18a6e1@o1153615.ingest.sentry.io/4506296746573824",
+    release: VERSION,
 
     // Adjust this value in production, or use tracesSampler for greater control
     tracesSampleRate: 1,
@@ -21,6 +22,7 @@ if (!__DEV__) {
     // in development and sample at a lower rate in production
     replaysSessionSampleRate: 0.1,
     environment: APP_ENV,
+    autoSessionTracking: false,
 
     // You can remove this option if you're not planning to use the Sentry Session Replay feature:
     integrations:
