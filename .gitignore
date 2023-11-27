@@ -38,3 +38,5 @@ next-env.d.ts
 
 # storybook
 .jest-test-results.json
+# Sentry Config File
+.sentryclirc
