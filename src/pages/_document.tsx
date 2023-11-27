@@ -16,8 +16,11 @@ export default class CustomDocument extends Document {
 
     return (
       <Html className="dark">
-        <Head />
-        <body dir={dir} className="dark:bg-surface">
+        <Head>
+          {/* TODO: CHANGE TO REAL ICON */}
+          <link href="/next.svg" rel="icon" sizes="32x32" />
+        </Head>
+        <body dir={dir}>
           <Main />
           <NextScript />
         </body>
