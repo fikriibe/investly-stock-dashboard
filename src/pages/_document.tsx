@@ -16,7 +16,10 @@ export default class CustomDocument extends Document {
 
     return (
       <Html>
-        <Head />
+        <Head>
+          {/* TODO: CHANGE TO REAL ICON */}
+          <link href="/next.svg" rel="icon" sizes="32x32" />
+        </Head>
         <body dir={dir}>
           <Main />
           <NextScript />
