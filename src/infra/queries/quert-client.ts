@@ -14,7 +14,7 @@ export const queryClient = new QueryClient({
       onError(error) {
         toast.error(
           (error as HttpResponseError<string>).response?.data.messages ??
-            "Internal Server Error"
+            "Unknown Error"
         );
       },
     },
