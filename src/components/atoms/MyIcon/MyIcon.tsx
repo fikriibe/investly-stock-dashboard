@@ -4,7 +4,7 @@ import React, { FC, SVGProps, useMemo } from "react";
 //TODO: ADD ANOTHER ICON NAME
 type IconName = "user";
 
-interface MyIconsProp extends SVGProps<SVGAElement> {
+interface MyIconProp extends SVGProps<SVGElement> {
   name: IconName;
   size?: number;
 }
@@ -13,7 +13,7 @@ const EnumIcon: Record<IconName, React.FC> = {
   user: require("./Icons/IcUser").default,
 };
 
-const MyIcons: FC<MyIconsProp> = ({
+const MyIcon: FC<MyIconProp> = ({
   name,
   size,
   fill,
@@ -27,10 +27,11 @@ const MyIcons: FC<MyIconsProp> = ({
       height: size || height,
       width: size || width,
       fill: getTwColor(fill as string | undefined),
+      role: "my-icon",
     }),
     [fill, height, size, width]
   );
   return <IconComponent {...props} {...extendProps} />;
 };
 
-export default MyIcons;
+export default MyIcon;

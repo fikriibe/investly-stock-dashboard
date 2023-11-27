@@ -1,6 +1,6 @@
 import React, { FC, useMemo } from "react";
-import { MyIcons } from "../MyIcons";
 import Image, { StaticImageData } from "next/image";
+import { MyIcon } from "../MyIcon";
 
 type MyAvatarSize = "xxl" | "xl" | "lg" | "md" | "sm" | "xs";
 
@@ -40,7 +40,7 @@ const MyAvatar: FC<MyAvatarProp> = ({ type, size, source }) => {
       return <Image src={source} alt="my-avatar-photo" fill={true} />;
     }
     return (
-      <MyIcons
+      <MyIcon
         size={EnumIconSize[size ?? "lg"]}
         fill="neutral-100"
         name="user"

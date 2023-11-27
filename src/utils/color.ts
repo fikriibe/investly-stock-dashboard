@@ -1,5 +1,5 @@
+import colors from "@styles/colors";
 import { ColorVariant, ColorWeight } from "@type/general";
-import colors from "src/styles/colors";
 
 export function getTwColor(color?: string) {
   if (!color) {
