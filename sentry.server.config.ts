@@ -2,13 +2,14 @@
 // The config you add here will be used whenever the server handles a request.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
-import { APP_ENV, VERSION, __DEV__ } from "@infra/config";
+import { APP_ENV, __DEV__ } from "@infra/config";
 import * as Sentry from "@sentry/nextjs";
+import packageJson from "./package.json";
 
 if (!__DEV__) {
   Sentry.init({
     dsn: "https://f8b2a0a5cd1db3bf76680a045f18a6e1@o1153615.ingest.sentry.io/4506296746573824",
-    release: VERSION,
+    release: packageJson.version,
 
     // Adjust this value in production, or use tracesSampler for greater control
     tracesSampleRate: 1,
