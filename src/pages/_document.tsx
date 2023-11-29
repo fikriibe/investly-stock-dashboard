@@ -15,12 +15,12 @@ export default class CustomDocument extends Document {
     const dir = locale === "ar" || locale === "he" ? "rtl" : "ltr";
 
     return (
-      <Html>
+      <Html className="dark">
         <Head>
           {/* TODO: CHANGE TO REAL ICON */}
           <link href="/next.svg" rel="icon" sizes="32x32" />
         </Head>
-        <body dir={dir}>
+        <body dir={dir} className="dark:bg-surface">
           <Main />
           <NextScript />
         </body>

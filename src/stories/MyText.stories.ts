@@ -17,7 +17,6 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     children: "Test Text",
-    size: "lg",
-    variant: "heading",
+    variant: "heading-lg",
   },
 };

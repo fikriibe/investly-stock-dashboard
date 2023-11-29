@@ -1,4 +1,4 @@
-import { FC, memo } from "react";
+import { FC, HTMLAttributes, memo } from "react";
 import Highcharts from "highcharts/highstock";
 import HighchartsReact from "highcharts-react-official";
 import accessibility from "highcharts/modules/accessibility";
@@ -6,6 +6,7 @@ import accessibility from "highcharts/modules/accessibility";
 interface Props {
   id: string;
   options: Highcharts.Options;
+  className?: HTMLAttributes<HTMLDivElement>["className"];
 }
 
 export const defaultOptions: Highcharts.Options = {
@@ -23,11 +24,13 @@ export const defaultOptions: Highcharts.Options = {
   },
 };
 
-accessibility(Highcharts);
+if (typeof Highcharts === "object") {
+  accessibility(Highcharts); // Execute the bell curve module
+}
 
-const SDChart: FC<Props> = ({ options, id }) => {
+const SDChart: FC<Props> = ({ options, id, className }) => {
   return (
-    <div data-testid={id}>
+    <div data-testid={id} className={className}>
       <HighchartsReact
         key={id}
         id={id}

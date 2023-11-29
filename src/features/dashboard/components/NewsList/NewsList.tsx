@@ -23,7 +23,7 @@ const dummyNews = [
 const NewsList = () => {
   return (
     <div className="w-full">
-      <MyText containerStyle="mb-4" size="xl" variant="heading">
+      <MyText containerStyle="mb-4" variant="heading-xl">
         Top News
       </MyText>
       {dummyNews.map((item, idx, array) => (

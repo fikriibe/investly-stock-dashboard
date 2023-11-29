@@ -2,25 +2,55 @@ import { MyText } from "@components/atoms";
 import Image from "next/image";
 import React from "react";
 
+//LATER: ADD SECTION KOMINFO AND SHARING SECTION
 const MyFooter = () => {
   return (
-    <div id="section_footer" className="px-40 py-10 bg-blue-100 ">
+    <div
+      id="section_footer"
+      className="flex bg-surface border-y border-neutral-600 flex-col z-20"
+    >
       <Image
         alt="investly-logo"
-        src={"/next.svg"}
-        height={"62"}
-        width={"62"}
-        className="self-center"
+        src={"/logo-white.webp"}
+        height={"28"}
+        width={"106"}
+        className="self-start mt-10 ml-40"
       />
-      <div className="flex-col mt-8">
-        <MyText variant="heading" size="md">
-          PT. Investasi Cerdas Bersama
-        </MyText>
-        <MyText variant="paragraph" size="sm" containerStyle="w-96">
-          Cohive 101 Mega Kuningan Kawasan, Jl. Mega Kuningan Barat No.1,
-          Jakarta, Indonesia
-        </MyText>
+      <div className="grid grid-cols-4 pt-6 pb-10 px-40">
+        <div id="section_footer_1">
+          <MyText variant="heading-sm" containerStyle="mb-2">
+            PT. Investasi Cerdas Bersama
+          </MyText>
+          <MyText variant="paragraph-sm" containerStyle="w-56">
+            Cohive 101 Mega Kuningan Kawasan, Jl. Mega Kuningan Barat No.1,
+            Jakarta, Indonesia
+          </MyText>
+        </div>
+        <div id="section_footer_2">
+          <MyText variant="heading-sm" containerStyle="mb-2">
+            Get investly app
+          </MyText>
+          <div className="flex flex-row gap-2">
+            <Image
+              alt="appstore-logo"
+              src={"/appstore.webp"}
+              height={"32"}
+              width={"110"}
+              className="self-center"
+            />
+            <Image
+              alt="googleplay-logo"
+              src={"/googleplay.webp"}
+              height={"32"}
+              width={"110"}
+              className="self-center"
+            />
+          </div>
+        </div>
       </div>
+      <MyText containerStyle="w-full flex justify-center items-center border-t border-neutral-700 py-8">
+        @ 2023 PT Investasi Cerdas Bersama. All rights reserved
+      </MyText>
     </div>
   );
 };

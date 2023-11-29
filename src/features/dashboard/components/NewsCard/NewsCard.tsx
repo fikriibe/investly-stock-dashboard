@@ -14,17 +14,17 @@ const NewsCard: FC<NewsCardProps> = ({ title, description, source, time }) => {
     <div className="justify-between items-start flex flex-row w-full">
       <div className="flex flex-col w-3/4 justify-between h-full">
         <div>
-          <MyText size="lg" variant="heading">
+          <MyText variant="heading-lg" color="text-neutral-100">
             {title}
           </MyText>
-          <MyText size="md" variant="paragraph">
+          <MyText variant="paragraph-md" color="text-neutral-400">
             {description}
           </MyText>
         </div>
         <div className="flex-row flex items-center mt-4">
-          <MyText size="sm">{source}</MyText>
+          <MyText variant="paragraph-sm">{source}</MyText>
           <div className="h-2 w-2 rounded-full flex mr-2 ml-2 bg-gray-400" />
-          <MyText size="sm">{time}</MyText>
+          <MyText variant="paragraph-sm">{time}</MyText>
         </div>
       </div>
       <Image
