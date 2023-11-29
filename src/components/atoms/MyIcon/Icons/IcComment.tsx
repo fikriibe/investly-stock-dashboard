@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react";
+import React, { SVGProps } from "react"
 
-const IcComment = (props: SVGProps<SVGAElement>) => {
-  const { height, width, fill } = props;
+const IcComment = (props: SVGProps<SVGSVGElement>) => {
+  const { height, width, fill } = props
   return (
     <svg
       width={width}
@@ -9,6 +9,7 @@ const IcComment = (props: SVGProps<SVGAElement>) => {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <g clip-path="url(#clip0_440_10430)">
         <path
@@ -27,13 +28,13 @@ const IcComment = (props: SVGProps<SVGAElement>) => {
         </clipPath>
       </defs>
     </svg>
-  );
-};
+  )
+}
 
 IcComment.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-};
+}
 
-export default IcComment;
+export default IcComment

@@ -1,8 +1,8 @@
-import { getTwColor } from "@utils/color";
-import React, { FC, SVGProps, useMemo } from "react";
+import { getTwColor } from "@utils/color"
+import React, { FC, SVGProps, useMemo } from "react"
 
 //TODO: ADD ANOTHER ICON NAME
-type IconName =
+export type IconName =
   | "android"
   | "apple"
   | "arrow-down"
@@ -48,11 +48,12 @@ type IconName =
   | "search"
   | "times-circle"
   | "times"
-  | "user";
+  | "user"
 
 interface MyIconProp extends SVGProps<SVGElement> {
-  name: IconName;
-  size?: number;
+  name: IconName
+  size?: number
+  className?: string
 }
 
 const EnumIcon: Record<IconName, React.FC> = {
@@ -102,7 +103,7 @@ const EnumIcon: Record<IconName, React.FC> = {
   "times-circle": require("./Icons/IcTimesCircle").default,
   times: require("./Icons/IcTimes").default,
   user: require("./Icons/IcUser").default,
-};
+}
 
 const MyIcon: FC<MyIconProp> = ({
   name,
@@ -112,17 +113,17 @@ const MyIcon: FC<MyIconProp> = ({
   width,
   ...props
 }) => {
-  const IconComponent = EnumIcon[name];
+  const IconComponent = EnumIcon[name]
   const extendProps = useMemo(
     () => ({
       height: size || height,
       width: size || width,
       fill: getTwColor(fill as string | undefined),
-      role: "my-icon",
+      "data-testid": "my-icon",
     }),
     [fill, height, size, width]
-  );
-  return <IconComponent {...props} {...extendProps} />;
-};
+  )
+  return <IconComponent {...props} {...extendProps} />
+}
 
-export default MyIcon;
+export default MyIcon
