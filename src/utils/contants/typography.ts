@@ -1,6 +1,6 @@
-import { TextVariant } from "@type/general";
+import { TextVariant } from "@type/general"
 
-type EnumTypographyType = Record<TextVariant, string>;
+type EnumTypographyType = Record<TextVariant, string>
 
 const EnumTypography: EnumTypographyType = {
   "heading-xxl": "font-bold leading-9 text-xxl",
@@ -21,16 +21,16 @@ const EnumTypography: EnumTypographyType = {
   "button-xs": "font-normal leading-4 text-xs",
   "caption-sm": "font-normal leading-18px text-sm",
   "caption-xs": "font-normal leading-4 text-xs",
-  "label-lg": "font-bold leading-4 text-xxs",
-  "label-md": "font-bold leading-4 text-xxs",
-  "label-sm": "font-bold leading-4 text-xxs",
-  "label-xs": "font-bold leading-4 text-xxs",
+  "label-lg": "font-bold leading-7 text-lg",
+  "label-md": "font-bold leading-6 text-md",
+  "label-sm": "font-bold leading-5 text-sm",
+  "label-xs": "font-bold leading-18px text-xs",
   "label-xxs": "font-bold leading-4 text-xxs",
-  "special-lg": "font-bold leading-4 text-xxs",
-  "special-md": "font-bold leading-4 text-xxs",
-  "special-sm": "font-bold leading-4 text-xxs",
-  "special-xs": "font-bold leading-4 text-xxs",
-  "special-xxs": "font-bold leading-4 text-xxs",
-};
+  "special-lg": "font-normal italic leading-6 text-lg",
+  "special-md": "font-normal italic leading-5 text-md",
+  "special-sm": "font-normal italic leading-18px text-sm",
+  "special-xs": "font-normal italic leading-4 text-xs",
+  "special-xxs": "font-normal italic leading-3 text-xxs",
+}
 
-export default EnumTypography;
+export default EnumTypography

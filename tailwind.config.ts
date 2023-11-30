@@ -1,5 +1,5 @@
-import type { Config } from "tailwindcss";
-const colors = require("./src/styles/colors").default;
+import type { Config } from "tailwindcss"
+const colors = require("./src/styles/colors").default
 
 const config: Config = {
   content: [
@@ -21,7 +21,7 @@ const config: Config = {
       lg: "1.25rem",
       md: "1rem",
       sm: "0.875rem",
-      xs: "0,75rem",
+      xs: "0.75rem",
       xxs: "0.625rem",
     },
     extend: {
@@ -37,5 +37,5 @@ const config: Config = {
   },
   plugins: [require("flowbite/plugin")],
   darkMode: "class",
-};
-export default config;
+}
+export default config

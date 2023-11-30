@@ -29,7 +29,7 @@ const EnumStyle = {
   active: {
     enabled: {
       textColor: "neutral-100",
-      containerStyle: "bg-primary-600",
+      containerStyle: "bg-primary-600 active:bg-primary-700",
     },
     disabled: {
       textColor: "neutral-100",
@@ -39,7 +39,8 @@ const EnumStyle = {
   inactive: {
     enabled: {
       textColor: "neutral-700",
-      containerStyle: "bg-neutral-100 border border-neutral-300",
+      containerStyle:
+        "bg-neutral-100 border border-neutral-300 active:bg-neutral-200",
     },
     disabled: {
       textColor: "neutral-400",
@@ -68,9 +69,9 @@ const MyFilter: FC<MyFilterProps> = ({
     if (typeof children === "string") {
       return (
         <div
-          className={`px-4 inline-block justify-center items-center rounded-full ${containerStyle} ${
-            withIcon ? "py-3" : "py-[10px]"
-          }`}
+          className={`px-4 flex flex-row justify-center items-center rounded-full ${
+            size === "md" ? "h-10" : "h-8"
+          } ${containerStyle}`}
         >
           {leftIcon && (
             <MyIcon
