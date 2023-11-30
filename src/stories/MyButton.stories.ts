@@ -1,5 +1,6 @@
 import { MyButton } from "@components/atoms";
 import type { Meta, StoryObj } from "@storybook/react";
+import "../styles/globals.css";
 
 const meta = {
   title: "Components/Atoms/MyButton",
@@ -16,6 +17,28 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    label: "button",
+    variant: "primary",
+    children: "Button",
+  },
+};
+
+export const Secondary: Story = {
+  args: {
+    variant: "secondary",
+    children: "Button",
+  },
+};
+
+export const Teriary: Story = {
+  args: {
+    variant: "teriary",
+    children: "Button",
+  },
+};
+
+export const Link: Story = {
+  args: {
+    variant: "link",
+    children: "Button",
   },
 };
