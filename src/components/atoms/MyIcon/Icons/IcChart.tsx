@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react";
+import React, { SVGProps } from "react"
 
-const IcChart = (props: SVGProps<SVGAElement>) => {
-  const { height, width, fill } = props;
+const IcChart = (props: SVGProps<SVGSVGElement>) => {
+  const { height, width, fill } = props
   return (
     <svg
       width={width}
@@ -9,19 +9,20 @@ const IcChart = (props: SVGProps<SVGAElement>) => {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <path
         d="M19.8571 2H4.14286C2.95982 2 2 2.95982 2 4.14286V19.8571C2 21.0402 2.95982 22 4.14286 22H19.8571C21.0402 22 22 21.0402 22 19.8571V4.14286C22 2.95982 21.0402 2 19.8571 2ZM9.14286 17C9.14286 17.3946 8.82321 17.7143 8.42857 17.7143H7C6.60536 17.7143 6.28571 17.3946 6.28571 17V11.2857C6.28571 10.8911 6.60536 10.5714 7 10.5714H8.42857C8.82321 10.5714 9.14286 10.8911 9.14286 11.2857V17ZM13.4286 17C13.4286 17.3946 13.1089 17.7143 12.7143 17.7143H11.2857C10.8911 17.7143 10.5714 17.3946 10.5714 17V7C10.5714 6.60536 10.8911 6.28571 11.2857 6.28571H12.7143C13.1089 6.28571 13.4286 6.60536 13.4286 7V17ZM17.7143 17C17.7143 17.3946 17.3946 17.7143 17 17.7143H15.5714C15.1768 17.7143 14.8571 17.3946 14.8571 17V14.1429C14.8571 13.7482 15.1768 13.4286 15.5714 13.4286H17C17.3946 13.4286 17.7143 13.7482 17.7143 14.1429V17Z"
         fill={fill}
       />
     </svg>
-  );
-};
+  )
+}
 
 IcChart.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-};
+}
 
-export default IcChart;
+export default IcChart

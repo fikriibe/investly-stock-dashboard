@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react";
+import React, { SVGProps } from "react"
 
-const IcUser = (props: SVGProps<SVGAElement>) => {
-  const { height, width, fill, role } = props;
+const IcUser = (props: SVGProps<SVGSVGElement>) => {
+  const { height, width, fill } = props
   return (
     <svg
       width={height}
@@ -9,7 +9,7 @@ const IcUser = (props: SVGProps<SVGAElement>) => {
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      role={role}
+      {...props}
     >
       <g clipPath="url(#clip0_442_11828)">
         <path
@@ -28,13 +28,13 @@ const IcUser = (props: SVGProps<SVGAElement>) => {
         </clipPath>
       </defs>
     </svg>
-  );
-};
+  )
+}
 
 IcUser.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-};
+}
 
-export default IcUser;
+export default IcUser

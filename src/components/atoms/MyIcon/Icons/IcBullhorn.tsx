@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react";
+import React, { SVGProps } from "react"
 
-const IcBullhorn = (props: SVGProps<SVGAElement>) => {
-  const { height, width, fill } = props;
+const IcBullhorn = (props: SVGProps<SVGSVGElement>) => {
+  const { height, width, fill } = props
   return (
     <svg
       width={width}
@@ -9,6 +9,7 @@ const IcBullhorn = (props: SVGProps<SVGAElement>) => {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <g clip-path="url(#clip0_406_1442)">
         <path
@@ -27,13 +28,13 @@ const IcBullhorn = (props: SVGProps<SVGAElement>) => {
         </clipPath>
       </defs>
     </svg>
-  );
-};
+  )
+}
 
 IcBullhorn.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-};
+}
 
-export default IcBullhorn;
+export default IcBullhorn

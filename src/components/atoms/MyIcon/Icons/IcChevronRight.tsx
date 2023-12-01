@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react";
+import React, { SVGProps } from "react"
 
-const IcChevronRight = (props: SVGProps<SVGAElement>) => {
-  const { height, width, fill } = props;
+const IcChevronRight = (props: SVGProps<SVGSVGElement>) => {
+  const { height, width, fill } = props
   return (
     <svg
       width={width}
@@ -9,6 +9,7 @@ const IcChevronRight = (props: SVGProps<SVGAElement>) => {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <g clip-path="url(#clip0_418_1869)">
         <path
@@ -27,13 +28,13 @@ const IcChevronRight = (props: SVGProps<SVGAElement>) => {
         </clipPath>
       </defs>
     </svg>
-  );
-};
+  )
+}
 
 IcChevronRight.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-};
+}
 
-export default IcChevronRight;
+export default IcChevronRight

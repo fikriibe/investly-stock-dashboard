@@ -1,0 +1,117 @@
+import React, { FC, useMemo } from "react"
+import MyIcon, { IconName } from "../MyIcon/MyIcon"
+import { MyText } from ".."
+import { TWColor, TextVariant } from "@type/general"
+
+type FilterSize = "sm" | "md"
+
+interface MyFilterProps {
+  active?: boolean
+  disabled?: boolean
+  size?: FilterSize
+  onClick?: () => void
+  children?: React.ReactNode | string
+  leftIcon?: IconName
+  rightIcon?: IconName
+}
+
+const EnumIconSize: Record<FilterSize, number> = {
+  sm: 12,
+  md: 16,
+}
+
+const EnumTextVariant: Record<FilterSize, TextVariant> = {
+  sm: "heading-sm",
+  md: "heading-xs",
+}
+
+const EnumStyle = {
+  active: {
+    enabled: {
+      textColor: "neutral-100",
+      containerStyle: "bg-primary-600 active:bg-primary-700",
+    },
+    disabled: {
+      textColor: "neutral-100",
+      containerStyle: "bg-neutral-400",
+    },
+  },
+  inactive: {
+    enabled: {
+      textColor: "neutral-700",
+      containerStyle:
+        "bg-neutral-100 border border-neutral-300 active:bg-neutral-200",
+    },
+    disabled: {
+      textColor: "neutral-400",
+      containerStyle: "bg-neutral-100 border border-neutral-400",
+    },
+  },
+}
+
+const MyFilter: FC<MyFilterProps> = ({
+  children,
+  leftIcon,
+  rightIcon,
+  size,
+  active,
+  disabled,
+  onClick,
+}) => {
+  const state = active ? "active" : "inactive"
+  const disabledState = disabled ? "disabled" : "enabled"
+  const textVariant = EnumTextVariant[size ?? "md"]
+  const textColor = EnumStyle[state][disabledState].textColor as TWColor
+  const containerStyle = EnumStyle[state][disabledState].containerStyle
+  const withIcon = leftIcon || rightIcon
+
+  const content = useMemo(() => {
+    if (typeof children === "string") {
+      return (
+        <div
+          className={`px-4 flex flex-row justify-center items-center rounded-full ${
+            size === "md" ? "h-10" : "h-8"
+          } ${containerStyle}`}
+        >
+          {leftIcon && (
+            <MyIcon
+              name={leftIcon}
+              size={EnumIconSize[size ?? "md"]}
+              fill={textColor}
+              className="mr-2"
+            />
+          )}
+          <MyText variant={textVariant} color={`text-${textColor}`}>
+            {children}
+          </MyText>
+          {rightIcon && (
+            <MyIcon
+              name={rightIcon}
+              size={EnumIconSize[size ?? "md"]}
+              fill={textColor}
+              className="ml-2"
+            />
+          )}
+        </div>
+      )
+    }
+    return children
+  }, [
+    children,
+    containerStyle,
+    leftIcon,
+    rightIcon,
+    size,
+    textColor,
+    textVariant,
+    withIcon,
+  ])
+
+  return (
+    <button data-testid="my-filter" onClick={onClick} disabled={disabled}>
+      {content}
+    </button>
+  )
+}
+
+export default MyFilter

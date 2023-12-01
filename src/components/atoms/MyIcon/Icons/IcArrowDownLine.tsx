@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react";
+import React, { SVGProps } from "react"
 
-const IcArrowDownLine = (props: SVGProps<SVGAElement>) => {
-  const { height, width, fill } = props;
+const IcArrowDownLine = (props: SVGProps<SVGSVGElement>) => {
+  const { height, width, fill } = props
   return (
     <svg
       width={width}
@@ -9,6 +9,7 @@ const IcArrowDownLine = (props: SVGProps<SVGAElement>) => {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <path
         fill-rule="evenodd"
@@ -17,13 +18,13 @@ const IcArrowDownLine = (props: SVGProps<SVGAElement>) => {
         fill={fill}
       />
     </svg>
-  );
-};
+  )
+}
 
 IcArrowDownLine.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-};
+}
 
-export default IcArrowDownLine;
+export default IcArrowDownLine

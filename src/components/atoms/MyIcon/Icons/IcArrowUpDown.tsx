@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react";
+import React, { SVGProps } from "react"
 
-const IcArrowUpDown = (props: SVGProps<SVGAElement>) => {
-  const { height, width, fill } = props;
+const IcArrowUpDown = (props: SVGProps<SVGSVGElement>) => {
+  const { height, width, fill } = props
   return (
     <svg
       width={width}
@@ -9,19 +9,20 @@ const IcArrowUpDown = (props: SVGProps<SVGAElement>) => {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <path
         d="M7.88273 3.33205C7.39449 2.82716 6.6016 2.82716 6.11337 3.33205L2.36373 7.2096C1.8755 7.71449 1.8755 8.53443 2.36373 9.03932C2.85197 9.54421 3.64486 9.54421 4.13309 9.03932L5.75012 7.36712L5.75012 19.7551C5.75012 20.47 6.30866 21.0476 7 21.0476C7.69134 21.0476 8.24988 20.47 8.24988 19.7551V7.36712L9.86691 9.03932C10.3551 9.54421 11.148 9.54421 11.6363 9.03932C12.1245 8.53443 12.1245 7.71449 11.6363 7.2096L7.88663 3.33205H7.88273ZM21.6314 16.7944C22.1196 16.2895 22.1196 15.4696 21.6314 14.9647C21.1432 14.4598 20.3503 14.4598 19.862 14.9647L18.2489 16.6329V4.24489C18.2489 3.52996 17.6904 2.95237 16.999 2.95237C16.3077 2.95237 15.7491 3.52996 15.7491 4.24489L15.7491 16.6329L14.1321 14.9607C13.6439 14.4558 12.851 14.4558 12.3628 14.9607C11.8745 15.4655 11.8745 16.2855 12.3628 16.7904L16.1124 20.6679C16.6006 21.1728 17.3935 21.1728 17.8818 20.6679L21.6314 16.7904V16.7944Z"
         fill={fill}
       />
     </svg>
-  );
-};
+  )
+}
 
 IcArrowUpDown.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-};
+}
 
-export default IcArrowUpDown;
+export default IcArrowUpDown
