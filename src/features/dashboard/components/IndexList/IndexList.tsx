@@ -1,9 +1,9 @@
-import React, { FC, useMemo } from "react";
-import { IndexCard } from "../IndexCard";
-import { MyText } from "@components/atoms";
+import React, { FC, useMemo } from "react"
+import { IndexCard } from "../IndexCard"
+import { MyText } from "@components/atoms"
 
 interface IndexListProp {
-  data: any[];
+  data: any[]
 }
 
 const IndexList: FC<IndexListProp> = ({ data }) => {
@@ -12,10 +12,10 @@ const IndexList: FC<IndexListProp> = ({ data }) => {
       { id: 1, data },
       { id: 2, data },
       { id: 3, data },
-    ];
-  }, [data]);
+    ]
+  }, [data])
   return (
-    <div className="mb-6 w-full border-b border-neutral-600 pb-8">
+    <div className="w-full max-w-[1232px] mx-auto">
       <MyText containerStyle="mb-4" variant="heading-xl">
         Index
       </MyText>
@@ -25,7 +25,7 @@ const IndexList: FC<IndexListProp> = ({ data }) => {
         ))}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default IndexList;
+export default IndexList

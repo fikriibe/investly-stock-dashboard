@@ -1,6 +1,10 @@
-import React from "react";
-import { NewsCard } from "..";
-import { MyText } from "@components/atoms";
+import React, { FC } from "react"
+import { NewsCard } from ".."
+import { MyDivider, MyText } from "@components/atoms"
+
+interface NewsListProps {
+  className?: string
+}
 
 const dummyNews = [
   {
@@ -18,24 +22,22 @@ const dummyNews = [
     source: "Kompas",
   },
   // Add more objects as needed
-];
+]
 
-const NewsList = () => {
+const NewsList: FC<NewsListProps> = ({ className }) => {
   return (
-    <div className="w-full">
+    <div className={`w-full ${className}`}>
       <MyText containerStyle="mb-4" variant="heading-xl">
         Top News
       </MyText>
       {dummyNews.map((item, idx, array) => (
         <>
           <NewsCard key={idx} {...item} />
-          {idx + 1 !== array.length && (
-            <div className="w-full flex h-0.5 mb-6 mt-6 bg-gray-100" />
-          )}
+          {idx + 1 !== array.length && <MyDivider className="my-6" />}
         </>
       ))}
     </div>
-  );
-};
+  )
+}
 
-export default NewsList;
+export default NewsList

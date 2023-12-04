@@ -2,11 +2,14 @@ import React, { useCallback, useEffect, useState } from "react"
 import { NewsList } from "./components"
 import { IndexList } from "./components/IndexList"
 import { localTemp } from "@infra/libs/storage"
-import { MyBadge, MyFilter } from "@components/atoms"
+import { MyDivider } from "@components/atoms"
 
 const Dashboard = () => {
   const [indexData, setIndexData] = useState([])
   const { logout } = localTemp.useAuthStore()
+
+  // /* TODO: REMOVE DUMMY DATA */
+
   const getData = useCallback(async () => {
     const data = await fetch(
       "https://cdn.jsdelivr.net/gh/highcharts/highcharts@v10.3.3/samples/data/usdeur.json"
@@ -19,17 +22,13 @@ const Dashboard = () => {
   }, [getData])
 
   return (
-    <div className="flex h-screen mx-60 flex-col">
-      <div>
-        <MyBadge variant="tertiary" color="error" leftIcon="user" size="sm">
-          Label
-        </MyBadge>
-        <MyFilter leftIcon="user" size="sm">
-          Label
-        </MyFilter>
-      </div>
+    <div className="flex h-fit flex-col py-6 overflow-y-auto">
       <IndexList data={indexData} />
-      <NewsList />
+      <MyDivider className="mt-6" />
+      <div className="grid grid-cols-2 gap-6 my-6 h-fit max-w-[1232px] items-center self-center">
+        <NewsList />
+        {/* TODO: ADD TAB CONTENT HERE */}
+      </div>
       <button onClick={logout}>logout</button>
     </div>
   )
