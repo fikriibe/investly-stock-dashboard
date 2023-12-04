@@ -11,6 +11,7 @@ import { MyIcon } from "..";
 import { IconName } from "../MyIcon/MyIcon";
 import { storage } from "@infra/libs/storage/localPersist";
 import { getTwColor } from "@utils/color";
+import { myTextInputLabelTheme, myTextInputTheme } from "./config";
 
 type Size = "large" | "medium" | "small";
 
@@ -44,6 +45,7 @@ const MyTextInput = forwardRef<HTMLInputElement, MyTextInputProps>(
       disabled,
       helperText,
       errorText,
+      color,
       ...props
     },
     ref
@@ -80,12 +82,12 @@ const MyTextInput = forwardRef<HTMLInputElement, MyTextInputProps>(
         };
       }
       return {
-        color: "gray",
+        color: color || "gray",
         helperText: helperText ? (
           <span className="text-[12px] leading-[18px]">{helperText}</span>
         ) : undefined,
       };
-    }, [errorText, helperText]);
+    }, [color, errorText, helperText]);
 
     return (
       <div className="gap-2 flex flex-col">
@@ -94,15 +96,17 @@ const MyTextInput = forwardRef<HTMLInputElement, MyTextInputProps>(
             className={`font-bold text-neutral-700 ${labelSize[size]}`}
             htmlFor={id}
             disabled={disabled}
+            theme={myTextInputLabelTheme}
           >
             {label}
           </Label>
         )}
         <div>
           <TextInput
+            {...props}
             ref={ref}
             id={id}
-            {...props}
+            theme={myTextInputTheme}
             className={className}
             sizing={size}
             disabled={disabled}

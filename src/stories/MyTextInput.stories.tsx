@@ -1,17 +1,10 @@
-import { MyTextInput, MyTextInputProps } from "@components/atoms";
+import { MyTextInput } from "@components/atoms";
 import { Meta, StoryObj } from "@storybook/react";
 import "../styles/globals.css";
-import { Flowbite } from "flowbite-react";
-import flowbiteTheme from "@styles/flowbiteTheme";
 
 const meta = {
   title: "Components/Atoms/MyTextInput",
-  component: (props: MyTextInputProps) => (
-    <Flowbite theme={flowbiteTheme}>
-      <MyTextInput {...props} />
-    </Flowbite>
-  ),
-
+  component: MyTextInput,
   parameters: {
     layout: "centered",
   },
