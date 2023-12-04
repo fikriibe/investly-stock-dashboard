@@ -22,3 +22,7 @@ input:disabled.bg-gray-50 {
 body {
   font-family: "Inter", sans-serif;
 }
+
+input::placeholder {
+  color: #bababd;
+}
