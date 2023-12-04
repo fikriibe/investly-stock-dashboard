@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from "react"
 import { NewsList } from "./components"
 import { IndexList } from "./components/IndexList"
 import { localTemp } from "@infra/libs/storage"
-import { MyBadge, MyFilter } from "@components/atoms"
 
 const Dashboard = () => {
   const [indexData, setIndexData] = useState([])
@@ -20,14 +19,6 @@ const Dashboard = () => {
 
   return (
     <div className="flex h-screen mx-60 flex-col">
-      <div>
-        <MyBadge variant="tertiary" color="error" leftIcon="user" size="sm">
-          Label
-        </MyBadge>
-        <MyFilter leftIcon="user" size="sm">
-          Label
-        </MyFilter>
-      </div>
       <IndexList data={indexData} />
       <NewsList />
       <button onClick={logout}>logout</button>
