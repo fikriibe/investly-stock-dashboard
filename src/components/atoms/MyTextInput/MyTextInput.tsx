@@ -1,0 +1,108 @@
+import { Label, TextInput, TextInputProps } from "flowbite-react";
+import { FC, ReactNode, SVGProps, useCallback, useMemo } from "react";
+import { MyIcon } from "..";
+import { IconName } from "../MyIcon/MyIcon";
+import { storage } from "@infra/libs/storage/localPersist";
+import { getTwColor } from "@utils/color";
+
+type Size = "large" | "medium" | "small";
+
+type IconProps = SVGProps<SVGElement>;
+
+export interface MyTextInputProps
+  extends Omit<TextInputProps, "icon" | "rightIcon" | "size" | "color"> {
+  label?: ReactNode;
+  icon?: IconName | FC<IconProps>;
+  rightIcon?: IconName | FC<IconProps>;
+  size?: Size;
+  errorText?: string;
+  color?: "gray" | "failure" | "success";
+}
+
+const labelSize: Record<Size, string> = {
+  large: "text-[16px] leading-[24px]",
+  medium: "text-[14px] leading-[20px]",
+  small: "text-[12px] leading-[18px]",
+};
+
+const MyTextInput: FC<MyTextInputProps> = ({
+  id,
+  label,
+  icon,
+  rightIcon,
+  size = "medium",
+  className,
+  disabled,
+  helperText,
+  errorText,
+  ...props
+}) => {
+  const renderIcon = useCallback((_icon: MyTextInputProps["icon"]) => {
+    if (!_icon) {
+      return undefined;
+    }
+    return function callback(props: IconProps) {
+      if (typeof _icon === "string") {
+        const isDark = storage.get("THEME") === "dark";
+        return (
+          <MyIcon
+            name={_icon}
+            height={20}
+            width={20}
+            fill={getTwColor(`neutral-${isDark ? "400" : "500"} `)}
+          />
+        );
+      }
+      return _icon(props);
+    };
+  }, []);
+
+  const status = useMemo(() => {
+    if (errorText) {
+      return {
+        color: "failure",
+        helperText: (
+          <span className="text-error-500 text-[12px] leading-[18px]">
+            {errorText}
+          </span>
+        ),
+      };
+    }
+    return {
+      color: "gray",
+      helperText: helperText ? (
+        <span className="text-[12px] leading-[18px]">{helperText}</span>
+      ) : undefined,
+    };
+  }, [errorText, helperText]);
+
+  return (
+    <div className="gap-2 flex flex-col">
+      {label && (
+        <Label
+          className={`font-bold text-neutral-700 ${labelSize[size]}`}
+          htmlFor={id}
+          disabled={disabled}
+        >
+          {label}
+        </Label>
+      )}
+      <div>
+        <TextInput
+          id={id}
+          {...props}
+          className={className}
+          sizing={size}
+          disabled={disabled}
+          color={status.color}
+          helperText={status.helperText}
+          icon={renderIcon(icon)}
+          data-testid={id || "input"}
+          rightIcon={renderIcon(rightIcon)}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default MyTextInput;

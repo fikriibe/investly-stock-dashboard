@@ -1,27 +1,30 @@
-import { AppProps } from "next/app"
-import { FC, Suspense, useEffect, useState } from "react"
-import { ToastContainer } from "react-toastify"
-import "react-toastify/dist/ReactToastify.css"
-import "../styles/globals.css"
-import { QueryProvider } from "@infra/queries"
-import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore"
-import { authService } from "@infra/services"
-import { useRouter } from "next/router"
-import { ROUTES } from "src/routes"
-import { MyLayoutUser } from "@components/template"
+import { MyLayoutUser } from "@components/template";
+import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
+import { QueryProvider } from "@infra/queries";
+import { authService } from "@infra/services";
+import { AppProps } from "next/app";
+import { useRouter } from "next/router";
+import { FC, Suspense, useEffect, useState } from "react";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { ROUTES } from "src/routes";
+import "../styles/globals.css";
+
+import flowbiteTheme from "@styles/flowbiteTheme";
+import { Flowbite } from "flowbite-react";
 
 const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
-  const { isLogin, setIsLogin } = useAuthStore()
-  const { pathname, replace } = useRouter()
+  const { isLogin, setIsLogin } = useAuthStore();
+  const { pathname, replace } = useRouter();
 
   useEffect(() => {
-    setIsLogin(authService.isAuthenticated())
+    setIsLogin(authService.isAuthenticated());
     if (isLogin && pathname === ROUTES.LOGIN) {
-      replace(ROUTES.DASHBOARD)
+      replace(ROUTES.DASHBOARD);
     } else if (!isLogin && pathname !== ROUTES.LOGIN) {
-      replace(ROUTES.LOGIN)
+      replace(ROUTES.LOGIN);
     }
-  }, [setIsLogin, isLogin, pathname, replace])
+  }, [setIsLogin, isLogin, pathname, replace]);
 
   return (
     <>
@@ -36,13 +39,13 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
       )}
       <ToastContainer autoClose={2000} />
     </>
-  )
-}
+  );
+};
 
 const App: FC<AppProps> = function (props): JSX.Element {
-  const [showChild, setShowChild] = useState(false)
+  const [showChild, setShowChild] = useState(false);
   useEffect(() => {
-    setShowChild(true)
+    setShowChild(true);
     //TODO: ACTIVATE WHEN THERES WHITE THEME
     // if (
     //   storage.get("THEME") === "dark" ||
@@ -53,11 +56,11 @@ const App: FC<AppProps> = function (props): JSX.Element {
     // } else {
     //   document.documentElement.classList.remove("dark");
     // }
-    document.documentElement.classList.add("dark")
-  }, [])
+    document.documentElement.classList.add("dark");
+  }, []);
 
   if (typeof window === "undefined" || !showChild) {
-    return <></>
+    return <></>;
   }
 
   return (
@@ -68,11 +71,13 @@ const App: FC<AppProps> = function (props): JSX.Element {
         </div>
       }
     >
-      <QueryProvider>
-        <AppAuth {...props} />
-      </QueryProvider>
+      <Flowbite theme={flowbiteTheme}>
+        <QueryProvider>
+          <AppAuth {...props} />
+        </QueryProvider>
+      </Flowbite>
     </Suspense>
-  )
-}
+  );
+};
 
-export default App
+export default App;
