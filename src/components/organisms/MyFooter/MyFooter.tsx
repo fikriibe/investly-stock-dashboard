@@ -1,50 +1,64 @@
-import { MyText } from "@components/atoms";
-import Image from "next/image";
-import React from "react";
+import { MyIcon, MyText } from "@components/atoms"
+import Image from "next/image"
+import React from "react"
 
-//LATER: ADD SECTION KOMINFO AND SHARING SECTION
+//LATER: ADD SECTION KOMINFO
 const MyFooter = () => {
   return (
     <div
       id="section_footer"
       className="flex bg-surface border-y border-neutral-600 flex-col z-20"
     >
-      <Image
-        alt="investly-logo"
-        src={"/logo-white.webp"}
-        height={"28"}
-        width={"106"}
-        className="self-start mt-10 ml-40"
-      />
-      <div className="grid grid-cols-4 pt-6 pb-10 px-40">
-        <div id="section_footer_1">
-          <MyText variant="heading-sm" containerStyle="mb-2">
-            PT. Investasi Cerdas Bersama
-          </MyText>
-          <MyText variant="paragraph-sm" containerStyle="w-56">
-            Cohive 101 Mega Kuningan Kawasan, Jl. Mega Kuningan Barat No.1,
-            Jakarta, Indonesia
-          </MyText>
-        </div>
-        <div id="section_footer_2">
-          <MyText variant="heading-sm" containerStyle="mb-2">
-            Get investly app
-          </MyText>
-          <div className="flex flex-row gap-2">
-            <Image
-              alt="appstore-logo"
-              src={"/appstore.webp"}
-              height={"32"}
-              width={"110"}
-              className="self-center"
-            />
-            <Image
-              alt="googleplay-logo"
-              src={"/googleplay.webp"}
-              height={"32"}
-              width={"110"}
-              className="self-center"
-            />
+      <div className="flex flex-col px-16">
+        <Image
+          alt="investly-logo"
+          src={"/logo-white.webp"}
+          height={"28"}
+          width={"106"}
+          className="self-start mt-10"
+        />
+        <div className="grid grid-cols-4 pt-6 pb-10 gap-4 w-full">
+          <div id="section_footer_1">
+            <MyText variant="heading-sm" containerStyle="mb-2">
+              PT. Investasi Cerdas Bersama
+            </MyText>
+            <MyText variant="paragraph-sm" containerStyle="w-56">
+              Cohive 101 Mega Kuningan Kawasan, Jl. Mega Kuningan Barat No.1,
+              Jakarta, Indonesia
+            </MyText>
+          </div>
+          <div id="section_footer_2">
+            <MyText variant="heading-sm" containerStyle="mb-2">
+              Get investly app
+            </MyText>
+            <div className="flex flex-row gap-2">
+              <Image
+                alt="appstore-logo"
+                src={"/appstore.webp"}
+                height={"32"}
+                width={"110"}
+                className="self-center"
+              />
+              <Image
+                alt="googleplay-logo"
+                src={"/googleplay.webp"}
+                height={"32"}
+                width={"110"}
+                className="self-center"
+              />
+            </div>
+          </div>
+          <div id="section_footer_3">
+            <MyText variant="heading-sm">Follow Us</MyText>
+            <div className="flex-row flex gap-1 mt-2">
+              {/* TODO: LATER ADD INVESTLY INSTAGRAM AND LINKEDIN*/}
+              <button>
+                <MyIcon name="instagram" />
+              </button>
+              <button>
+                <MyIcon name="linkedin" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -52,7 +66,7 @@ const MyFooter = () => {
         @ 2023 PT Investasi Cerdas Bersama. All rights reserved
       </MyText>
     </div>
-  );
-};
+  )
+}
 
-export default MyFooter;
+export default MyFooter

@@ -1,10 +1,10 @@
-import { MyAvatar } from "@components/atoms";
-import Image from "next/image";
-import React from "react";
+import { MyAvatar } from "@components/atoms"
+import Image from "next/image"
+import React from "react"
 
 const MyHeader = () => {
   return (
-    <div className="flex px-10 py-4 dark:bg-surface justify-between sticky top-0 border-b border-neutral-600 z-40">
+    <div className="flex px-6 py-4 dark:bg-surface justify-between sticky top-0 border-b border-neutral-600 z-40">
       <Image
         alt="investly-logo"
         src={"/logo-white.webp"}
@@ -18,7 +18,7 @@ const MyHeader = () => {
       />
       <MyAvatar type="icon" />
     </div>
-  );
-};
+  )
+}
 
-export default MyHeader;
+export default MyHeader

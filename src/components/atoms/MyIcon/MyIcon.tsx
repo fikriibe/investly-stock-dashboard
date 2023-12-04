@@ -49,6 +49,8 @@ export type IconName =
   | "times-circle"
   | "times"
   | "user"
+  | "instagram"
+  | "linkedin"
 
 interface MyIconProp extends SVGProps<SVGElement> {
   name: IconName
@@ -103,6 +105,8 @@ const EnumIcon: Record<IconName, React.FC> = {
   "times-circle": require("./Icons/IcTimesCircle").default,
   times: require("./Icons/IcTimes").default,
   user: require("./Icons/IcUser").default,
+  instagram: require("./Icons/IcInstagram").default,
+  linkedin: require("./Icons/IcLinkedIn").default,
 }
 
 const MyIcon: FC<MyIconProp> = ({

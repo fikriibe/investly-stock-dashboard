@@ -1,12 +1,12 @@
-import React, { FC } from "react";
-import { MyText } from "@components/atoms";
-import Image from "next/image";
+import React, { FC } from "react"
+import { MyText } from "@components/atoms"
+import Image from "next/image"
 
 interface NewsCardProps {
-  title: string;
-  description: string;
-  source: string;
-  time: string;
+  title: string
+  description: string
+  source: string
+  time: string
 }
 
 const NewsCard: FC<NewsCardProps> = ({ title, description, source, time }) => {
@@ -30,13 +30,13 @@ const NewsCard: FC<NewsCardProps> = ({ title, description, source, time }) => {
       <Image
         alt="investly-logo"
         src={"/vercel.svg"}
-        height={200}
-        width={200}
+        height={96}
+        width={96}
         objectFit="cover"
-        className="bg-gray-100 h-40 w-40 rounded-lg p-6"
+        className="bg-gray-100 h-24 w-24 rounded-lg p-6"
       />
     </div>
-  );
-};
+  )
+}
 
-export default NewsCard;
+export default NewsCard
