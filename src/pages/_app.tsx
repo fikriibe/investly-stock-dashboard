@@ -7,7 +7,7 @@ import { useRouter } from "next/router";
 import { FC, Suspense, useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { ROUTES } from "src/routes";
+import { PUBLIC_ROUTES, ROUTES } from "src/routes";
 import "../styles/globals.css";
 
 const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
@@ -16,9 +16,9 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
 
   useEffect(() => {
     setIsLogin(authService.isAuthenticated());
-    if (isLogin && pathname === ROUTES.LOGIN) {
+    if (isLogin && PUBLIC_ROUTES.includes(pathname)) {
       replace(ROUTES.DASHBOARD);
-    } else if (!isLogin && pathname !== ROUTES.LOGIN) {
+    } else if (!isLogin && !PUBLIC_ROUTES.includes(pathname)) {
       replace(ROUTES.LOGIN);
     }
   }, [setIsLogin, isLogin, pathname, replace]);

@@ -13,6 +13,7 @@ interface Props
   variant?: ButtonVariant;
   color?: keyof ColorType;
   isFull?: boolean;
+  isIcon?: boolean;
   href?: string;
   target?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
@@ -28,6 +29,7 @@ const MyButton: FC<Props> = ({
   target,
   disabled,
   onClick,
+  isIcon,
   ...props
 }) => {
   const classWidth = isFull ? "w-full" : "w-fit";
@@ -37,7 +39,9 @@ const MyButton: FC<Props> = ({
   const child = (
     <span
       data-testid="content-button"
-      className={`${BUTTON_SIZES[size]} flex items-center justify-center gap-2 group-[.link]/button:h-[unset]`}
+      className={`${BUTTON_SIZES[size]} ${
+        !isIcon ? "px-[16px]" : ""
+      } flex items-center justify-center gap-2 group-[.link]/button:h-[unset]`}
     >
       {children}
     </span>

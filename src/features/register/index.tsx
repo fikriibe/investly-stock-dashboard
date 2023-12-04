@@ -1,0 +1,102 @@
+import { MyButton, MyText, MyTextInput } from "@components/atoms";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Checkbox } from "flowbite-react";
+import Image from "next/image";
+import { memo } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+const alphanumericWithSpecialCharRegex =
+  /^(?=.*[!@#$%^&*()_+\-=\[\]{}|;':",.<>?\/\\])[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{}|;':",.<>?\/\\]+$/;
+
+const textErrorPassword =
+  "Password does not meet the required format. Please include at least 8 characters, with one number and one special character.";
+
+const registerSchema = z.object({
+  name: z.string().min(1),
+  email: z.string().min(1).email("Invalid email address"),
+  password: z
+    .string()
+    .min(8, textErrorPassword)
+    .refine((val) => alphanumericWithSpecialCharRegex.test(val), {
+      message: textErrorPassword,
+    }),
+  agreement: z.boolean().refine((val) => val),
+});
+
+type RegiterSchema = z.infer<typeof registerSchema>;
+
+const defaultValues: RegiterSchema = {
+  email: "",
+  name: "",
+  password: "",
+  agreement: false,
+};
+
+const Register = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isValid },
+  } = useForm({
+    defaultValues,
+    resolver: zodResolver(registerSchema),
+    mode: "onTouched",
+  });
+
+  return (
+    <div className="grid place-content-center py-12">
+      <form
+        className="flex flex-col gap-4 max-w-[320px]"
+        onSubmit={handleSubmit(console.log)}
+      >
+        <Image
+          className="self-center"
+          src="/logo-white.webp"
+          alt=""
+          width={120}
+          height={25}
+          quality={50}
+        />
+        <MyText
+          variant="heading-xl"
+          containerStyle="py-4 text-center"
+          color="text-neutral-100"
+        >
+          Create your account
+        </MyText>
+        <MyTextInput
+          label="Name"
+          placeholder="e.g. Budi Prakasa"
+          {...register("name")}
+          errorText={errors.name?.message}
+        />
+        <MyTextInput
+          label="Email"
+          placeholder="name@company.com"
+          {...register("email")}
+          errorText={errors.email?.message}
+        />
+        <MyTextInput
+          label="Password"
+          placeholder="Password"
+          helperText="Ensure passwords are alphanumeric and include at least one special symbol to enhance security."
+          {...register("password")}
+          errorText={errors.password?.message}
+        />
+        <div className="pt-4 flex gap-4">
+          <Checkbox {...register("agreement")} />
+          <MyText variant="paragraph-sm" color="text-neutral-500">
+            By creating an account, you are agreeing to our Terms of Service and
+            Privasi Police.
+          </MyText>
+        </div>
+        <MyButton isFull type="submit" disabled={!isValid}>
+          Register
+        </MyButton>
+      </form>
+    </div>
+  );
+};
+
+export default memo(Register);
