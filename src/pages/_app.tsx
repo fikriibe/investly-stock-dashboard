@@ -10,9 +10,6 @@ import "react-toastify/dist/ReactToastify.css";
 import { ROUTES } from "src/routes";
 import "../styles/globals.css";
 
-import flowbiteTheme from "@styles/flowbiteTheme";
-import { Flowbite } from "flowbite-react";
-
 const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   const { isLogin, setIsLogin } = useAuthStore();
   const { pathname, replace } = useRouter();
@@ -71,11 +68,9 @@ const App: FC<AppProps> = function (props): JSX.Element {
         </div>
       }
     >
-      <Flowbite theme={flowbiteTheme}>
-        <QueryProvider>
-          <AppAuth {...props} />
-        </QueryProvider>
-      </Flowbite>
+      <QueryProvider>
+        <AppAuth {...props} />
+      </QueryProvider>
     </Suspense>
   );
 };
