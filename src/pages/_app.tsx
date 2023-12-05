@@ -15,15 +15,23 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   const { pathname, replace } = useRouter();
 
   useEffect(() => {
-    if (isLogin && PUBLIC_ROUTES.includes(pathname)) {
-      if (authService.isEmailVerify()) {
-        replace(ROUTES.DASHBOARD);
-        return;
+    function checkPermission() {
+      if (!isLogin && !PUBLIC_ROUTES.includes(pathname)) {
+        return replace(ROUTES.LOGIN);
       }
-      replace(ROUTES.VERIFY_EMAIL);
-    } else if (!isLogin && !PUBLIC_ROUTES.includes(pathname)) {
-      replace(ROUTES.LOGIN);
+      if (isLogin) {
+        if (!authService.isEmailVerify() && pathname !== ROUTES.VERIFY_EMAIL) {
+          return replace(ROUTES.VERIFY_EMAIL);
+        }
+        if (authService.isEmailVerify() && pathname == ROUTES.VERIFY_EMAIL) {
+          return replace(ROUTES.DASHBOARD);
+        }
+        if (PUBLIC_ROUTES.includes(pathname)) {
+          return replace(ROUTES.DASHBOARD);
+        }
+      }
     }
+    checkPermission();
   }, [isLogin, pathname, replace]);
 
   return (

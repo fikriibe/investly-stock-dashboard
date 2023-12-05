@@ -21,4 +21,8 @@ export namespace UserAccountServiceType {
     export type Request = Record<"hash" | "user_id" | "token", string>;
     export type Response = InvestlyApiResponse;
   }
+
+  export namespace ResendVerification {
+    export type Response = InvestlyApiResponse;
+  }
 }
