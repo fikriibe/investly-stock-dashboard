@@ -30,10 +30,7 @@ const Login = () => {
   const onSubmit = useCallback(
     (val: LoginSchema) =>
       mutate(val, {
-        onSuccess: ({ data }) => {
-          authService.setCredential(data);
-          login(data);
-        },
+        onSuccess: ({ data }) => login(data),
       }),
     [login, mutate]
   );
