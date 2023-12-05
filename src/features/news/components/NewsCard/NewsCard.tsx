@@ -4,6 +4,7 @@ import Image from "next/image"
 import { shortMonth } from "@utils/dateFormat"
 import { fixNumber } from "@utils/numberFormat"
 import { TWColor } from "@type/general"
+import Link from "next/link"
 
 type TagProps = {
   code: string
@@ -31,6 +32,7 @@ const NewsCard: FC<NewsCardProps> = ({
   image,
   tag,
   className,
+  link,
 }) => {
   const renderTag = useMemo(() => {
     if (!!tag?.stock?.length) {
@@ -58,38 +60,45 @@ const NewsCard: FC<NewsCardProps> = ({
     return <></>
   }, [tag?.stock])
   return (
-    <div
-      className={`justify-between border-b border-neutral-700 items-start flex flex-row w-full pb-4 ${className}`}
-    >
-      <div className="flex flex-col w-3/4 justify-between h-full">
-        <div>
-          <MyText
-            variant="heading-md"
-            color="text-neutral-100"
-            textClass="line-clamp-2"
-            containerStyle="mb-2"
-          >
-            {title}
-          </MyText>
-          <MyText
-            variant="paragraph-md"
-            color="text-neutral-400"
-            textClass="line-clamp-2"
-          >
-            {description}
-          </MyText>
+    <Link href={link} rel="noopener noreferrer" target="_blank">
+      <div
+        className={`justify-between border-b border-neutral-700 items-start flex flex-row w-full pb-4 ${className}`}
+      >
+        <div className="flex flex-col w-3/4 justify-between h-full">
+          <div>
+            <MyText
+              variant="heading-md"
+              color="text-neutral-100"
+              textClass="line-clamp-2"
+              containerStyle="mb-2"
+            >
+              {title}
+            </MyText>
+            <MyText
+              variant="paragraph-md"
+              color="text-neutral-400"
+              textClass="line-clamp-2"
+            >
+              {description}
+            </MyText>
+          </div>
+          <div className="flex-row flex items-center mt-4">
+            <MyText variant="paragraph-sm">{source}</MyText>
+            <div className="h-1 w-1 rounded-full flex mr-2 ml-2 bg-gray-400" />
+            <MyText variant="paragraph-sm">{shortMonth(published_date)}</MyText>
+          </div>
+          {renderTag}
         </div>
-        <div className="flex-row flex items-center mt-4">
-          <MyText variant="paragraph-sm">{source}</MyText>
-          <div className="h-1 w-1 rounded-full flex mr-2 ml-2 bg-gray-400" />
-          <MyText variant="paragraph-sm">{shortMonth(published_date)}</MyText>
+        <div className="relative bg-neutral-700 h-24 w-24 rounded-lg p-6 overflow-hidden">
+          <Image
+            alt="investly-logo"
+            src={image}
+            objectFit="cover"
+            fill={true}
+          />
         </div>
-        {renderTag}
       </div>
-      <div className="relative bg-neutral-700 h-24 w-24 rounded-lg p-6 overflow-hidden">
-        <Image alt="investly-logo" src={image} objectFit="cover" fill={true} />
-      </div>
-    </div>
+    </Link>
   )
 }
 
