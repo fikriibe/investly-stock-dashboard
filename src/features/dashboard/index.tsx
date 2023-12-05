@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react"
-import { NewsList } from "./components"
-import { IndexList } from "./components/IndexList"
+import { IndexList } from "../news/components/IndexList"
 import { localTemp } from "@infra/libs/storage"
 import { MyDivider } from "@components/atoms"
+import { NewsList } from "@features/news/components"
 
 const Dashboard = () => {
   const [indexData, setIndexData] = useState([])

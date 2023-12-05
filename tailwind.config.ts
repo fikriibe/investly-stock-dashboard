@@ -23,6 +23,7 @@ const config: Config = {
       sm: "0.875rem",
       xs: "0.75rem",
       xxs: "0.625rem",
+      xxxs: "0.5rem",
     },
     extend: {
       backgroundImage: {
