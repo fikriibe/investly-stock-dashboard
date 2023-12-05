@@ -140,4 +140,16 @@ describe("MyButton", () => {
     expect(button).toHaveTextContent("Custom Text");
     expect(button).toContainHTML("<svg>Custom Icon</svg>");
   });
+
+  // Render icon button
+  it("should render a icon button", () => {
+    render(
+      <MyButton isIcon size="x-small">
+        <svg>Custom Icon</svg>
+      </MyButton>
+    );
+    const button = screen.getByTestId("button");
+    expect(button).toBeInTheDocument();
+    expect(screen.getByTestId("content-button")).toHaveClass("px-[6px]");
+  });
 });
