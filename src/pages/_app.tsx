@@ -8,6 +8,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PUBLIC_ROUTES, ROUTES } from "src/routes";
 import "../styles/globals.css";
+import { authService } from "@infra/services";
 
 const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   const { isLogin } = useAuthStore();
@@ -15,7 +16,11 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
 
   useEffect(() => {
     if (isLogin && PUBLIC_ROUTES.includes(pathname)) {
-      replace(ROUTES.DASHBOARD);
+      if (authService.isEmailVerify()) {
+        replace(ROUTES.DASHBOARD);
+        return;
+      }
+      replace(ROUTES.VERIFY_EMAIL);
     } else if (!isLogin && !PUBLIC_ROUTES.includes(pathname)) {
       replace(ROUTES.LOGIN);
     }
@@ -23,7 +28,7 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
 
   return (
     <>
-      {isLogin ? (
+      {isLogin && pathname !== ROUTES.VERIFY_EMAIL ? (
         <MyLayoutUser {...pageProps}>
           <Component {...pageProps} />
         </MyLayoutUser>

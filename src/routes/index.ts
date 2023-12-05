@@ -2,7 +2,7 @@ export const ROUTES = {
   DASHBOARD: "/dashboard",
   LOGIN: "/login",
   REGISTER: "/register",
-  NEED_VERIFICATION: "/need-verification",
+  VERIFY_EMAIL: "/verify-email",
 };
 
 export const PUBLIC_ROUTES: string[] = [ROUTES.LOGIN, ROUTES.REGISTER];

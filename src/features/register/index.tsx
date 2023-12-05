@@ -46,10 +46,10 @@ const Register = () => {
     mode: "onTouched",
   });
   const { login } = useAuthStore();
-  const { mutate } = userAccountService.register.mutation();
+  const { mutate, isLoading } = userAccountService.register.mutation();
 
   const onSubmit = useCallback(
-    (params: RegiterSchema) => {
+    ({ agreement, ...params }: RegiterSchema) => {
       mutate(params, { onSuccess: ({ data }) => login(data) });
     },
     [login, mutate]
@@ -91,6 +91,7 @@ const Register = () => {
         <MyTextInput
           label="Password"
           placeholder="Password"
+          type="password"
           helperText="Ensure passwords are alphanumeric and include at least one special symbol to enhance security."
           {...register("password")}
           errorText={errors.password?.message}
@@ -102,7 +103,12 @@ const Register = () => {
             Privasi Police.
           </MyText>
         </div>
-        <MyButton isFull type="submit" disabled={!isValid}>
+        <MyButton
+          isFull
+          type="submit"
+          disabled={!isValid}
+          isLoading={isLoading}
+        >
           Register
         </MyButton>
       </form>

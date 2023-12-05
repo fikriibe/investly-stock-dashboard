@@ -13,10 +13,7 @@ export namespace UserAccountServiceType {
   }
 
   export namespace Register {
-    export interface Request
-      extends Record<"name" | "email" | "password", string> {
-      agreement: boolean;
-    }
+    export type Request = Record<"name" | "email" | "password", string>;
     export type Response = InvestlyApiResponse<UserCredential>;
   }
 
