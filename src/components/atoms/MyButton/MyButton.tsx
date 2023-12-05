@@ -49,6 +49,7 @@ const MyButton: FC<Props> = ({
     >
       {isLoading ? (
         <Spinner
+          data-testid="spinner-button"
           color="success"
           size={["large", "medium"].includes(size) ? "md" : "sm"}
         />
