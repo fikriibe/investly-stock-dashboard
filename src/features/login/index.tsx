@@ -3,19 +3,19 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Card, Label, TextInput } from "flowbite-react";
 import Image from "next/image";
-import { userAccountService } from "@infra/services";
+import { authService, userAccountService } from "@infra/services";
 import { useCallback } from "react";
 import { localTemp } from "@infra/libs/storage";
 
 const loginSchema = z.object({
-  username: z.string().min(1),
+  email: z.string().min(1).email(),
   password: z.string().min(1),
 });
 
 type LoginSchema = z.infer<typeof loginSchema>;
 
 const defaultValues: LoginSchema = {
-  username: "",
+  email: "",
   password: "",
 };
 
@@ -30,7 +30,10 @@ const Login = () => {
   const onSubmit = useCallback(
     (val: LoginSchema) =>
       mutate(val, {
-        onSettled: () => login("token"),
+        onSuccess: ({ data }) => {
+          authService.setCredential(data);
+          login(data);
+        },
       }),
     [login, mutate]
   );
@@ -48,13 +51,13 @@ const Login = () => {
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
           <div>
             <div className="mb-2 block">
-              <Label htmlFor="username" value="Username" />
+              <Label htmlFor="email" value="Email" />
             </div>
             <TextInput
-              id="username"
-              placeholder="username"
+              id="email"
+              placeholder="email"
               required
-              {...register("username")}
+              {...register("email")}
             />
           </div>
           <div>

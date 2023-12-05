@@ -1,6 +1,27 @@
+import { InvestlyApiResponse } from "@type/api";
+
 export namespace UserAccountServiceType {
+  export interface UserCredential {
+    access_token: string;
+    refresh_token: string;
+    expired_at: string;
+    is_email_verified: boolean;
+  }
   export namespace Login {
-    export type Request = Record<"username" | "password", string>;
-    export interface Response {}
+    export type Request = Record<"email" | "password", string>;
+    export type Response = InvestlyApiResponse<UserCredential>;
+  }
+
+  export namespace Register {
+    export interface Request
+      extends Record<"name" | "email" | "password", string> {
+      agreement: boolean;
+    }
+    export type Response = InvestlyApiResponse<UserCredential>;
+  }
+
+  export namespace Verification {
+    export type Request = Record<"hash" | "user_id" | "token", string>;
+    export type Response = InvestlyApiResponse;
   }
 }
