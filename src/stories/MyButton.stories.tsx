@@ -1,4 +1,4 @@
-import { MyButton } from "@components/atoms";
+import { MyButton, MyIcon } from "@components/atoms";
 import type { Meta, StoryObj } from "@storybook/react";
 import "../styles/globals.css";
 
@@ -40,5 +40,12 @@ export const Link: Story = {
   args: {
     variant: "link",
     children: "Button",
+  },
+};
+
+export const IconButton: Story = {
+  args: {
+    isIcon: true,
+    children: <MyIcon name="android" />,
   },
 };
