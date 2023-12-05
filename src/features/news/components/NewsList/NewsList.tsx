@@ -1,11 +1,15 @@
-import React, { FC } from "react"
+import React, { FC, useMemo, useCallback } from "react"
 import { NewsCard } from ".."
-import { MyDivider, MyText } from "@components/atoms"
+import { MyButton, MyText } from "@components/atoms"
+import { useRouter } from "next/navigation"
+import { ROUTES } from "src/routes"
 
 interface NewsListProps {
   className?: string
+  showButton?: boolean
 }
 
+// TODO: CHANGE INTO REAL DATA - INTEGRATION
 const dummyNews = [
   {
     title:
@@ -58,18 +62,46 @@ const dummyNews = [
   // Add more objects as needed
 ]
 
-const NewsList: FC<NewsListProps> = ({ className }) => {
+const NewsList: FC<NewsListProps> = ({ className, showButton = true }) => {
+  const router = useRouter()
+  const navigateToNews = useCallback(() => {
+    router.push(ROUTES.NEWS_LIST)
+  }, [router])
+
+  const renderButton = useMemo(() => {
+    if (showButton) {
+      return (
+        <MyButton
+          onClick={navigateToNews}
+          type="button"
+          color="primary"
+          variant="teriary"
+          size="small"
+        >
+          Load More News
+        </MyButton>
+      )
+    }
+    return <></>
+  }, [showButton, navigateToNews])
+
   return (
     <div className={`w-full ${className}`}>
       <MyText containerStyle="mb-4" variant="heading-lg">
         Top News
       </MyText>
-      {dummyNews.map(({ desc, side_name, ...item }, idx, array) => (
-        <>
-          <NewsCard key={idx} description={desc} source={side_name} {...item} />
-          {idx + 1 !== array.length && <MyDivider className="my-6" />}
-        </>
+      {dummyNews.map(({ desc, side_name, ...item }, idx) => (
+        <NewsCard
+          key={idx}
+          description={desc}
+          source={side_name}
+          className="mb-4"
+          {...item}
+        />
       ))}
+      <div className="flex items-center w-full justify-center mt-8">
+        {renderButton}
+      </div>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import React, { FC, useMemo } from "react"
 import { MyBadge, MyText } from "@components/atoms"
 import Image from "next/image"
-import { fullMonth } from "@utils/dateFormat"
+import { shortMonth } from "@utils/dateFormat"
 import { fixNumber } from "@utils/numberFormat"
 import { TWColor } from "@type/general"
 
@@ -20,6 +20,7 @@ interface NewsCardProps {
   tag: {
     stock: TagProps[] | []
   }
+  className?: string
 }
 
 const NewsCard: FC<NewsCardProps> = ({
@@ -29,30 +30,37 @@ const NewsCard: FC<NewsCardProps> = ({
   published_date,
   image,
   tag,
+  className,
 }) => {
   const renderTag = useMemo(() => {
     if (!!tag?.stock?.length) {
-      return tag?.stock.map(({ code, change_percentage }, idx) => (
-        <MyBadge variant="secondary" color="neutral" key={idx}>
-          <div className="flex flex-row items-center gap-2">
-            <MyText variant="heading-xs">{code}</MyText>{" "}
-            <MyText
-              variant="heading-xs"
-              color={formatValue(change_percentage).color}
-            >
-              {
-                formatValue(Number(fixNumber(change_percentage, 2)))
-                  .formatedValue
-              }
-            </MyText>
-          </div>
-        </MyBadge>
-      ))
+      return (
+        <div className="flex flex-row items-center gap-3 mt-4">
+          {tag?.stock.map(({ code, change_percentage }, idx) => (
+            <MyBadge variant="secondary" color="neutral" key={idx}>
+              <div className="flex flex-row items-center gap-2">
+                <MyText variant="heading-xs">{code}</MyText>{" "}
+                <MyText
+                  variant="heading-xs"
+                  color={formatValue(change_percentage).color}
+                >
+                  {
+                    formatValue(Number(fixNumber(change_percentage, 2)))
+                      .formatedValue
+                  }
+                </MyText>
+              </div>
+            </MyBadge>
+          ))}
+        </div>
+      )
     }
     return <></>
   }, [tag?.stock])
   return (
-    <div className="justify-between items-start flex flex-row w-full">
+    <div
+      className={`justify-between border-b border-neutral-700 items-start flex flex-row w-full pb-4 ${className}`}
+    >
       <div className="flex flex-col w-3/4 justify-between h-full">
         <div>
           <MyText
@@ -74,9 +82,9 @@ const NewsCard: FC<NewsCardProps> = ({
         <div className="flex-row flex items-center mt-4">
           <MyText variant="paragraph-sm">{source}</MyText>
           <div className="h-1 w-1 rounded-full flex mr-2 ml-2 bg-gray-400" />
-          <MyText variant="paragraph-sm">{fullMonth(published_date)}</MyText>
+          <MyText variant="paragraph-sm">{shortMonth(published_date)}</MyText>
         </div>
-        <div className="mt-4 flex-row gap-3">{renderTag}</div>
+        {renderTag}
       </div>
       <div className="relative bg-neutral-700 h-24 w-24 rounded-lg p-6 overflow-hidden">
         <Image alt="investly-logo" src={image} objectFit="cover" fill={true} />

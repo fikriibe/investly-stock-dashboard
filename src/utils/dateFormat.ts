@@ -7,3 +7,10 @@ export const fullMonth = (date?: string) => {
   }
   return moment().format("LL")
 }
+
+export const shortMonth = (date?: string) => {
+  if (date) {
+    return moment(date).format("ll")
+  }
+  return moment().format("ll")
+}
