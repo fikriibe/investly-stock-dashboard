@@ -3,6 +3,7 @@ export const ROUTES = {
   LOGIN: "/login",
   REGISTER: "/register",
   VERIFY_EMAIL: "/verify-email",
-};
+  NEWS_LIST: "/news",
+}
 
-export const PUBLIC_ROUTES: string[] = [ROUTES.LOGIN, ROUTES.REGISTER];
+export const PUBLIC_ROUTES: string[] = [ROUTES.LOGIN, ROUTES.REGISTER]

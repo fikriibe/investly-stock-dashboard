@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react"
-import { NewsList } from "./components"
-import { IndexList } from "./components/IndexList"
+import { IndexList } from "../news/components/IndexList"
 import { localTemp } from "@infra/libs/storage"
 import { MyDivider } from "@components/atoms"
+import { NewsList } from "@features/news/components"
 
 const Dashboard = () => {
   const [indexData, setIndexData] = useState([])
@@ -26,7 +26,7 @@ const Dashboard = () => {
       <IndexList data={indexData} />
       <MyDivider className="mt-6" />
       <div className="grid grid-cols-2 gap-6 my-6 h-fit max-w-[1232px] items-center self-center">
-        <NewsList />
+        <NewsList showButton={true} />
         {/* TODO: ADD TAB CONTENT HERE */}
       </div>
       <button onClick={logout}>logout</button>
