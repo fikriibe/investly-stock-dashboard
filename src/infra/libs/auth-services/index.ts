@@ -5,6 +5,7 @@ type Storage = typeof storage;
 export interface AuthService {
   isAuthenticated(): boolean;
   setCredential(credetial: UserAccountServiceType.UserCredential): void;
+  setIsEmailVerify(status: boolean): void;
   removeCredential(): void;
   getToken(): string | null;
   getRefreshToken(): string | null;
@@ -48,12 +49,16 @@ export class AuthService implements AuthService {
     if (this._email_verify != null) {
       return this._email_verify;
     }
-
-    return Boolean(this._storage.get(AuthService.emailVerifyKey) ?? false);
+    return this._storage.get(AuthService.emailVerifyKey) !== "false" ?? false;
   }
 
   public getRefreshToken(): string {
     return this._storage.get(AuthService.refreshTokenKey) ?? "";
+  }
+
+  public setIsEmailVerify(status: boolean): void {
+    this._email_verify = status;
+    this._storage.set(AuthService.emailVerifyKey, String(status));
   }
 
   public setCredential({

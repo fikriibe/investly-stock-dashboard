@@ -20,8 +20,13 @@ export class UserAccountService extends HttpBaseClient {
   verification = this.withQuery(
     "verification-email",
     (
-      body: UserAccountServiceType.Verification.Request
+      params: UserAccountServiceType.Verification.Request
     ): Promise<UserAccountServiceType.Verification.Response> =>
-      this.post("v1/email/verify", body)
+      this.get("v1/email/verify", { params })
+  );
+  resend = this.withQuery(
+    "resend-verification-email",
+    (): Promise<UserAccountServiceType.ResendVerification.Response> =>
+      this.post("v1/email/resend")
   );
 }

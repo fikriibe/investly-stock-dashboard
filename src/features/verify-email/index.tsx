@@ -1,7 +1,35 @@
 import { MyButton, MyText } from "@components/atoms";
-import { memo } from "react";
+import { authService, userAccountService } from "@infra/services";
+import { useRouter } from "next/router";
+import { memo, useEffect } from "react";
+import { toast } from "react-toastify";
+import { ROUTES } from "src/routes";
 
 const NeedVerification = () => {
+  const { query, replace } = useRouter();
+  const { mutate, isLoading } = userAccountService.verification.mutation();
+  const resend = userAccountService.resend.mutation({
+    onSuccess: ({ messages }) =>
+      toast.success(messages || "Success resend email"),
+  });
+  const hash = (query?.hash as string) ?? "";
+  const user_id = (query?.user_id as string) ?? "";
+  const token = (query?.token as string) ?? "";
+
+  useEffect(() => {
+    if (hash && user_id && token) {
+      mutate(
+        { hash, user_id, token },
+        {
+          onSuccess: () => {
+            authService.setIsEmailVerify(true);
+            replace(ROUTES.DASHBOARD);
+          },
+        }
+      );
+    }
+  }, [hash, replace, token, user_id, mutate]);
+
   return (
     <div className="grid place-content-center py-12">
       <div className="max-w-[475px] w-full text-center items-center flex flex-col gap-6">
@@ -20,7 +48,12 @@ const NeedVerification = () => {
         <MyText variant="paragraph-md" color="text-neutral-100">
           Still can’t find the email? No problem.
         </MyText>
-        <MyButton>Resend Verification Email</MyButton>
+        <MyButton
+          onClick={resend.mutate}
+          isLoading={resend.isLoading || isLoading}
+        >
+          Resend Verification Email
+        </MyButton>
       </div>
     </div>
   );
