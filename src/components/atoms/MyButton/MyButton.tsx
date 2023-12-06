@@ -6,6 +6,7 @@ import {
   ButtonSize,
   ButtonVariant,
 } from "./config";
+import { Spinner } from "flowbite-react";
 
 interface Props
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick"> {
@@ -16,6 +17,7 @@ interface Props
   isIcon?: boolean;
   href?: string;
   target?: string;
+  isLoading?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
 }
 
@@ -30,11 +32,13 @@ const MyButton: FC<Props> = ({
   disabled,
   onClick,
   isIcon,
+  isLoading,
   ...props
 }) => {
   const classWidth = isFull ? "w-full" : "w-fit";
   const classBorder = variant === "secondary" ? "border" : "";
   const classes = `disabled:opacity-90 rounded-3xl font-bold ${variant} ${classWidth} ${classBorder} ${BUTTON_CLASS[variant][color]}`;
+  const _disabled = disabled || isLoading;
 
   const child = (
     <span
@@ -43,11 +47,19 @@ const MyButton: FC<Props> = ({
         !isIcon ? "px-[16px]" : ""
       } flex items-center justify-center gap-2 group-[.link]/button:h-[unset]`}
     >
-      {children}
+      {isLoading ? (
+        <Spinner
+          data-testid="spinner-button"
+          color="success"
+          size={["large", "medium"].includes(size) ? "md" : "sm"}
+        />
+      ) : (
+        children
+      )}
     </span>
   );
 
-  if (href && !disabled) {
+  if (href && !_disabled) {
     return (
       <a
         href={href}
@@ -66,7 +78,7 @@ const MyButton: FC<Props> = ({
       onClick={onClick}
       data-testid="button"
       className={classes}
-      disabled={disabled}
+      disabled={_disabled}
       {...props}
     >
       {child}

@@ -1,8 +1,10 @@
 import { MyButton, MyText, MyTextInput } from "@components/atoms";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useAuthStore } from "@infra/libs/storage/localTemp/store";
+import { userAccountService } from "@infra/services";
 import { Checkbox } from "flowbite-react";
 import Image from "next/image";
-import { memo } from "react";
+import { memo, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -43,12 +45,21 @@ const Register = () => {
     resolver: zodResolver(registerSchema),
     mode: "onTouched",
   });
+  const { login } = useAuthStore();
+  const { mutate, isLoading } = userAccountService.register.mutation();
+
+  const onSubmit = useCallback(
+    ({ agreement, ...params }: RegiterSchema) => {
+      mutate(params, { onSuccess: ({ data }) => login(data) });
+    },
+    [login, mutate]
+  );
 
   return (
     <div className="grid place-content-center py-12">
       <form
         className="flex flex-col gap-4 max-w-[320px]"
-        onSubmit={handleSubmit(console.log)}
+        onSubmit={handleSubmit(onSubmit)}
       >
         <Image
           className="self-center"
@@ -80,6 +91,7 @@ const Register = () => {
         <MyTextInput
           label="Password"
           placeholder="Password"
+          type="password"
           helperText="Ensure passwords are alphanumeric and include at least one special symbol to enhance security."
           {...register("password")}
           errorText={errors.password?.message}
@@ -91,7 +103,12 @@ const Register = () => {
             Privasi Police.
           </MyText>
         </div>
-        <MyButton isFull type="submit" disabled={!isValid}>
+        <MyButton
+          isFull
+          type="submit"
+          disabled={!isValid}
+          isLoading={isLoading}
+        >
           Register
         </MyButton>
       </form>

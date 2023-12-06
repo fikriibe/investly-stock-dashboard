@@ -2,7 +2,7 @@ export const ROUTES = {
   DASHBOARD: "/dashboard",
   LOGIN: "/login",
   REGISTER: "/register",
-  NEED_VERIFICATION: "/need-verification",
+  VERIFY_EMAIL: "/verify-email",
   NEWS_LIST: "/news",
 }
 

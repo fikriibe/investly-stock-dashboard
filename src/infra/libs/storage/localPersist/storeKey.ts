@@ -1,7 +1,7 @@
 export const LOCAL_PERSIST_KEY = {
   TOKEN: "token",
   REFRESH_TOKEN: "refresh_token",
-  EXPIRED_TOKEN: "expired_token",
+  EMAIL_VERIFY: "email_verify",
   USER_DATA: "user_data",
   UTM: "utm_source",
   COLOR_THEME: "color-theme",

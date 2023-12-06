@@ -10,12 +10,12 @@ export const useAuthStore = create<AuthenticationState>()(
       return {
         isLogin: authService.isAuthenticated() ?? false,
         setIsLogin,
-        login: (token) => {
-          authService.setToken(token);
+        login: (credentials) => {
+          authService.setCredential(credentials);
           setIsLogin(true);
         },
         logout: () => {
-          authService.removeToken();
+          authService.removeCredential();
           setIsLogin(false);
         },
       };

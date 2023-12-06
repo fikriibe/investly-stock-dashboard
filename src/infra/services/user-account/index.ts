@@ -7,7 +7,21 @@ export class UserAccountService extends HttpBaseClient {
     (
       body: UserAccountServiceType.Login.Request
     ): Promise<UserAccountServiceType.Login.Response> => {
-      return this.post("/login", body);
+      return this.post("v1/login", body);
     }
+  );
+  register = this.withQuery(
+    "register",
+    (
+      body: UserAccountServiceType.Register.Request
+    ): Promise<UserAccountServiceType.Register.Response> =>
+      this.post("v1/register", body)
+  );
+  verification = this.withQuery(
+    "verification-email",
+    (
+      body: UserAccountServiceType.Verification.Request
+    ): Promise<UserAccountServiceType.Verification.Response> =>
+      this.post("v1/email/verify", body)
   );
 }
