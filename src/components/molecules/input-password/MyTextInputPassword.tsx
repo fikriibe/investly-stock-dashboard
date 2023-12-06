@@ -24,6 +24,7 @@ const MyTextInputPassword = forwardRef<HTMLInputElement, Props>(
           rightIcon={({ fontSize, ...propsIcon }) => (
             <MyButton
               type="button"
+              data-testid="button-visible"
               isIcon
               variant="link"
               size={fontSize as ButtonSize}
