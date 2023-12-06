@@ -11,7 +11,7 @@ const NeedVerification = () => {
         <MyText variant="paragraph-sm" color="text-neutral-100">
           You’re almost there! We sent an email to <br />
           {/* TODO: dynamic email */}
-          <strong>syauqi@abc.com</strong> 
+          <strong>syauqi@abc.com</strong>
         </MyText>
         <MyText variant="paragraph-sm" color="text-neutral-100">
           Just click on the link in that email to complete your sign up. If you

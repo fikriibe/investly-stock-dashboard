@@ -1,6 +1,5 @@
 import type { AxiosInstance } from "axios";
 import axios, { AxiosError, AxiosRequestConfig } from "axios";
-import { toast } from "react-toastify";
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { AuthService } from "../auth-services";
 import {
@@ -8,7 +7,7 @@ import {
   AppUseMutationOptions,
   AppUseInfiniteQueryOptions,
 } from "@infra/types";
-import { BASE_URL } from "@infra/config";
+import { API_URL } from "@infra/config";
 
 type Config = {
   authService: AuthService;
@@ -23,7 +22,7 @@ export interface HttpResponseError<Data = any>
     status: string;
   }> {}
 
-const handleError = (error: AxiosError): void => {};
+// const handleError = (error: AxiosError): void => {};
 
 export abstract class HttpBaseClient {
   protected client: AxiosInstance;
@@ -32,7 +31,7 @@ export abstract class HttpBaseClient {
 
   constructor(config: Config) {
     this.client = axios.create({});
-    this._baseUrl = `${BASE_URL}${config.baseUrl ?? ""}`;
+    this._baseUrl = `${API_URL}${config.baseUrl ?? ""}`;
 
     this.authService = config.authService;
     this._initializeRequestInterceptor();
@@ -80,26 +79,11 @@ export abstract class HttpBaseClient {
         }
       },
       (error: AxiosError) => {
-        if (error?.request) {
-          handleError(error);
-        }
+        // if (error?.request) {
+        //   handleError(error);
+        // }
         if (error?.response?.status === 401) {
           //DO LOGOUT
-        }
-        if (
-          error?.response?.status === 422 ||
-          error?.response?.status === 404 ||
-          error?.response?.status === 400
-        ) {
-          // @ts-ignore
-          if (typeof error.response?.data?.messages === "string") {
-            // @ts-ignore
-            toast.error(error.response?.data?.messages);
-          }
-        }
-        if (error?.response?.status === 500) {
-          // @ts-ignore
-          toast.error(error.response?.data?.messages);
         }
         return Promise.reject(error);
       }
