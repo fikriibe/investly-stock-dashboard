@@ -3,7 +3,7 @@ import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
 import { QueryProvider } from "@infra/queries";
 import { AppProps } from "next/app";
 import { useRouter } from "next/router";
-import { FC, Suspense, useEffect, useState } from "react";
+import { FC, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PUBLIC_ROUTES, ROUTES } from "src/routes";
@@ -14,7 +14,7 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   const { isLogin } = useAuthStore();
   const { pathname, replace } = useRouter();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     function checkPermission() {
       if (!isLogin && !PUBLIC_ROUTES.includes(pathname)) {
         return replace(ROUTES.LOGIN);
