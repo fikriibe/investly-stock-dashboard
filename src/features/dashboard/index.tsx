@@ -26,7 +26,7 @@ const Dashboard = () => {
       <IndexList data={indexData} />
       <MyDivider className="mt-6" />
       <div className="grid grid-cols-2 gap-6 my-6 h-fit max-w-[1232px] items-center self-center">
-        <NewsList footerButton="load-more" />
+        <NewsList showButton={true} />
         {/* TODO: ADD TAB CONTENT HERE */}
       </div>
       <button onClick={logout}>logout</button>
