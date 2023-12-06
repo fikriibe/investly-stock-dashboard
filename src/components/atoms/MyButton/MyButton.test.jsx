@@ -152,4 +152,11 @@ describe("MyButton", () => {
     expect(button).toBeInTheDocument();
     expect(screen.getByTestId("content-button")).toHaveClass("px-[6px]");
   });
+
+  // Render button state loading
+  it("should render a button state loading", () => {
+    render(<MyButton isLoading>test loading</MyButton>);
+    const spinnerButton = screen.getByTestId("spinner-button");
+    expect(spinnerButton).toBeInTheDocument();
+  });
 });

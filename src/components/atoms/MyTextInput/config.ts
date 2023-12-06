@@ -4,7 +4,7 @@ const myTextInputFocusClass =
 export const myTextInputTheme = {
   field: {
     input: {
-      base: "px-4 text-neutral-700 block w-full border focus:outline-none",
+      base: "px-4 text-neutral-700 dark:text-neutral-100 block w-full border focus:outline-none",
       colors: {
         gray: `bg-neutral-200 border-neutral-300 dark:bg-neutral-700 dark:border-neutral-600 ${myTextInputFocusClass}`,
         success: `bg-success-100 border-success-300 dark:bg-neutral-700 dark:border-success-300 ${myTextInputFocusClass}`,
