@@ -1,10 +1,11 @@
 import { MyButton, MyText } from "@components/atoms";
 import { MySearchInput } from "@components/molecules";
-import React, { FC, useEffect, useMemo, useState, useCallback } from "react";
+import React, { FC, useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { debounce } from "lodash";
 import { Spinner } from "flowbite-react";
 import IndexAddItem from "./components/IndexAddItem";
+import { usePopupIndex } from "@features/dashboard/hooks";
 
 interface FormData {
   searchIndex: string;
@@ -119,44 +120,5 @@ const PopupIndex: FC<PopupIndexProps> = ({
     </div>
   );
 };
-
-//HOOKS
-function usePopupIndex() {
-  const [selectedIndex, setSelectedIndex] = useState<string[]>([]);
-  const saveAddedIndex = useCallback(() => {
-    //TODO: CALL API SAVE INDEX
-    console.log(selectedIndex);
-  }, [selectedIndex]);
-
-  const getStateSelected = useCallback(
-    (id: string) => {
-      return selectedIndex.includes(id);
-    },
-    [selectedIndex]
-  );
-
-  const actionItemIndex = useCallback(
-    (id: string) => {
-      if (getStateSelected(id)) {
-        setSelectedIndex((prev) => prev.filter((item) => item !== id));
-        return;
-      }
-      setSelectedIndex((prev) => [...prev, id]);
-    },
-    [getStateSelected]
-  );
-
-  const isButtonSaveValid = useMemo(
-    () => !!selectedIndex.length,
-    [selectedIndex.length]
-  );
-
-  return {
-    isButtonSaveValid,
-    actionItemIndex,
-    saveAddedIndex,
-    getStateSelected,
-  };
-}
 
 export default PopupIndex;
