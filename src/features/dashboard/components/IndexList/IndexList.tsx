@@ -1,30 +1,26 @@
-import React, { FC, useMemo, useRef, useState } from "react";
+import React, { FC, useRef } from "react";
 import { IndexCard } from "../IndexCard";
 import { MyButton, MyIcon, MyText } from "@components/atoms";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import { IndexEditCard } from "../IndexEditCard";
+import { TimeSeriesDataPoint } from "@type/general";
 
+type IndexProps = {
+  id: string;
+  name: string;
+  price: string;
+  priceMovement: string;
+  timeSeries: TimeSeriesDataPoint[];
+};
 interface IndexListProp {
-  data: any[];
+  data: IndexProps[];
   handleClickEdit: () => void;
-  // TODo: CHANGE TYPE WHEN API READY
+  // TODO: CHANGE TYPE WHEN API READY
 }
 
 const IndexList: FC<IndexListProp> = ({ data, handleClickEdit }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
-  // TODO: CHANGE INTO REAL DATA (INTEGRATION)
-  const dummy = useMemo(() => {
-    return [
-      { id: 1, data },
-      { id: 2, data },
-      { id: 3, data },
-      { id: 4, data },
-      { id: 5, data },
-      { id: 6, data },
-    ];
-  }, [data]);
 
   const injectSwiperStyle = { paddingTop: "16px" };
   const buttonStyle =
@@ -68,9 +64,9 @@ const IndexList: FC<IndexListProp> = ({ data, handleClickEdit }) => {
             }
           }}
         >
-          {dummy.map((item, idx) => (
+          {data.map(({ timeSeries, ...props }, idx) => (
             <SwiperSlide key={idx}>
-              <IndexCard data={item.data} />
+              <IndexCard timeSeries={timeSeries} {...props} />
             </SwiperSlide>
           ))}
         </Swiper>

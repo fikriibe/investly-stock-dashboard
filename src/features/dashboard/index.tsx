@@ -1,14 +1,64 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { IndexList } from "../news/components/IndexList";
+import React, { useCallback, useEffect, useState, useMemo } from "react";
+import { IndexList } from "./components/IndexList";
 import { localTemp } from "@infra/libs/storage";
-import { MyDivider } from "@components/atoms";
+import { MyButton, MyDivider } from "@components/atoms";
 import { NewsList } from "@features/news/components";
-import { IndexEditCard } from "./components/IndexEditCard";
+import { PopupIndex } from "./components/PopupIndex";
 
 const Dashboard = () => {
   const [indexData, setIndexData] = useState([]);
+  // TODO: REMOVE SEARCH INDEXES
+  const [searchIndexes, setSearchIndexes] = useState<any[]>([]);
   const [showEditModal, setShowEditModal] = useState(false);
   const { logout } = localTemp.useAuthStore();
+
+  // TODO: CHANGE INTO REAL DATA (INTEGRATION)
+  const dummyIndex = useMemo(() => {
+    return [
+      {
+        id: "1",
+        name: "IHSG",
+        price: "7,991.06",
+        priceMovement: "+9.76 (0.15%)",
+        timeSeries: indexData,
+      },
+      {
+        id: "2",
+        name: "LQ45",
+        price: "7,991.06",
+        priceMovement: "+9.76 (0.15%)",
+        timeSeries: indexData,
+      },
+      {
+        id: "3",
+        name: "Kompas 100",
+        price: "7,991.06",
+        priceMovement: "+9.76 (0.15%)",
+        timeSeries: indexData,
+      },
+      {
+        id: "4",
+        name: "JII",
+        price: "7,991.06",
+        priceMovement: "+9.76 (0.15%)",
+        timeSeries: indexData,
+      },
+      {
+        id: "5",
+        name: "MBX",
+        price: "7,991.06",
+        priceMovement: "+9.76 (0.15%)",
+        timeSeries: indexData,
+      },
+      {
+        id: "6",
+        name: "IHSG",
+        price: "7,991.06",
+        priceMovement: "+9.76 (0.15%)",
+        timeSeries: indexData,
+      },
+    ];
+  }, [indexData]);
 
   // /* TODO: REMOVE DUMMY DATA */
   const getData = useCallback(async () => {
@@ -23,9 +73,29 @@ const Dashboard = () => {
   };
 
   const onSearchIndex = (index?: string) => {
-    // TODO: ADD CALL API SEARCH INDEX HERE
-    console.log(index);
+    if (index) {
+      // TODO: ADD CALL API SEARCH INDEX HERE
+      setSearchIndexes((prev) => [
+        ...prev,
+        { name: index, code: index, id: "1" },
+      ]);
+    } else {
+      setSearchIndexes([]);
+    }
   };
+
+  const renderPopupEdit = useMemo(() => {
+    return showEditModal ? (
+      <PopupIndex
+        className="absolute z-20 top-8 right-0"
+        onCancel={onEdit}
+        onDebounce={onSearchIndex}
+        searchedIndexes={searchIndexes}
+      />
+    ) : (
+      <></>
+    );
+  }, [searchIndexes, showEditModal]);
 
   useEffect(() => {
     getData();
@@ -34,23 +104,15 @@ const Dashboard = () => {
   return (
     <div className="flex h-fit flex-col py-6 overflow-y-auto">
       <div className="w-full max-w-[1232px] self-center relative flex">
-        {showEditModal ? (
-          <IndexEditCard
-            onCancel={onEdit}
-            className="absolute z-20 top-8 right-0"
-            onDebounce={onSearchIndex}
-          />
-        ) : (
-          <></>
-        )}
+        {renderPopupEdit}
       </div>
-      <IndexList data={indexData} handleClickEdit={onEdit} />
+      <IndexList data={dummyIndex} handleClickEdit={onEdit} />
       <MyDivider className="mt-6" />
       <div className="grid grid-cols-2 gap-6 my-6 h-fit max-w-[1232px] items-center self-center">
         <NewsList showButton={true} />
         {/* TODO: ADD TAB CONTENT HERE */}
       </div>
-      <button onClick={logout}>logout</button>
+      <MyButton onClick={logout}>logout</MyButton>
     </div>
   );
 };

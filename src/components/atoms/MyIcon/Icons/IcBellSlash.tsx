@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react"
+import React, { SVGProps } from "react";
 
 const IcBellSlash = (props: SVGProps<SVGSVGElement>) => {
-  const { height, width, fill } = props
+  const { height, width, fill } = props;
   return (
     <svg
       width={width}
@@ -11,7 +11,7 @@ const IcBellSlash = (props: SVGProps<SVGSVGElement>) => {
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <g clip-path="url(#clip0_406_1383)">
+      <g clipPath="url(#clip0_406_1383)">
         <path
           d="M21.8069 18.3156L18.975 16.1266C18.9809 16.0835 19 16.0435 19 15.9997C19.0016 15.7638 18.9184 15.5225 18.7309 15.3213C18.1272 14.6725 16.9975 13.6966 16.9975 10.4997C16.9975 8.07157 15.295 6.12782 12.9994 5.65094V5C12.9994 4.44781 12.5519 4 12 4C11.4481 4 11.0006 4.44781 11.0006 5V5.65125C9.74029 5.91313 8.66748 6.62219 7.95092 7.60657L3.42091 4.10531C3.20279 3.93594 2.88841 3.975 2.71904 4.19313L2.10528 4.98281C1.93591 5.20063 1.97497 5.51469 2.1931 5.68438L20.5791 19.8947C20.7972 20.0644 21.1112 20.025 21.2809 19.8069L21.8947 19.0172C22.0641 18.7994 22.025 18.4853 21.8069 18.3156ZM6.91342 11.8606C6.64435 13.9844 5.7756 14.7772 5.26904 15.3216C5.08154 15.5231 4.99841 15.7641 4.99998 16C5.00341 16.5125 5.4056 17 6.0031 17H13.5631L6.91342 11.8606ZM12 20C13.1037 20 13.999 19.1047 13.999 18H10.0009C10.0009 19.1047 10.8962 20 12 20Z"
           fill={fill}
@@ -28,13 +28,13 @@ const IcBellSlash = (props: SVGProps<SVGSVGElement>) => {
         </clipPath>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 IcBellSlash.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-}
+};
 
-export default IcBellSlash
+export default IcBellSlash;
