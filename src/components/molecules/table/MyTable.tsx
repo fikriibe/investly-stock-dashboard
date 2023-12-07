@@ -1,102 +1,102 @@
-import * as React from "react";
-
-import {
-  Table,
-  Header,
-  HeaderRow,
-  Body,
-  Row,
-  HeaderCell,
-  Cell,
-} from "@table-library/react-table-library/table";
+import { MyIcon } from "@components/atoms";
+import { CompactTable } from "@table-library/react-table-library/compact";
+import { useSort } from "@table-library/react-table-library/sort";
 import { useTheme } from "@table-library/react-table-library/theme";
+import {
+  MyTableColumn,
+  myTableCreateTemplate,
+  myTableGenerateStyleColumn,
+} from "./config";
 
-const list = [
-  {
-    id: "1",
-    name: "VSCode",
-    deadline: new Date(2020, 1, 17),
-    type: "SETUP",
-    isComplete: true,
-  },
-  {
-    id: "2",
-    name: "JavaScript",
-    deadline: new Date(2020, 2, 28),
-    type: "LEARN",
-    isComplete: true,
-  },
-  {
-    id: "3",
-    name: "React",
-    deadline: new Date(2020, 3, 8),
-    type: "LEARN",
-    isComplete: false,
-  },
-];
+interface Props<T> {
+  data: T[];
+  columns: MyTableColumn<T>[];
+  sorting?: (data: T[], onSort: (data: T[]) => void) => void;
 
-const TableExample = () => {
-  const data = { nodes: list };
-  const theme = useTheme({
+  // sorting: {
+  //   sort: "asc" | "desc";
+  //   order_by: null | string;
+  //   onClick: (selector: string) => void;
+  // };
+}
+
+function TableExample<T extends { id: string; [x: string]: unknown }>({
+  data,
+  columns,
+  sorting,
+}: Props<T>) {
+  const themes = useTheme({
+    HeaderCell: `
+      font-family: Inter;
+      font-size: 12px;
+      font-weight: 400;
+      text-align:center;
+      height: 42px;
+      &:active: {
+        font-weight: 400;
+      }
+    `,
+    Cell: `
+      min-height: 42px
+    `,
     Table: `
-        --data-table-library_grid-template-columns:  250px 150px 25% 25% 50%;
-      `,
+    --data-table-library_grid-template-columns:  ${myTableCreateTemplate(
+      columns
+    )};
+    `,
     BaseCell: `
-        &:nth-of-type(1) {
-          left: 0px;
-        }
-
-        &:nth-of-type(2) {
-          left: 250px;
-        }
-      `,
+    border-bottom: 1px solid #383842;
+    padding-right: 16px;
+    padding-left: 16px;
+    ${myTableGenerateStyleColumn(columns)}
+    `,
   });
+
+  const sort = useSort(
+    { nodes: data },
+    {
+      onChange: ({ payload: { options, value } }) =>
+        sorting?.(data, options.sortFns[value.sortKey]),
+    },
+    {
+      sortIcon: {
+        iconDefault: <MyIcon name="arrow-up-down" width={16} height={16} />,
+        iconDown: (
+          <MyIcon name="ascending" width={16} height={16} fill="white" />
+        ),
+        iconUp: (
+          <MyIcon name="descending" width={16} height={16} fill="white" />
+        ),
+      },
+      sortFns: columns.reduce((acc, data) => {
+        if (!data.onSort) {
+          return acc;
+        }
+        return { ...acc, [data.label]: data.onSort };
+      }, {}),
+    }
+  );
+
+  const _columns = columns.map(({ width, onSort, label, ...other }) => ({
+    ...other,
+    label,
+    sort: !!onSort ? { sortKey: label } : undefined,
+  }));
 
   return (
     <div
-      style={{
-        height: "100px",
-      }}
+      data-testid="myTable-container"
+      className="[&_td]:dark:bg-surface [&_th]:dark:bg-surface [&_th]:text-neutral-500"
     >
-      <Table
-        data={data}
-        theme={theme}
+      <CompactTable
+        data={{ nodes: data }}
+        columns={_columns}
+        theme={themes}
+        sort={sort}
         layout={{ custom: true, horizontalScroll: true, fixedHeader: true }}
-      >
-        {(tableList: any) => (
-          <>
-            <Header>
-              <HeaderRow className="!bg-blue-200 sm:hover:!tw-font-bold">
-                <HeaderCell pinLeft>Task</HeaderCell>
-                <HeaderCell pinLeft>Deadline</HeaderCell>
-                <HeaderCell>Type</HeaderCell>
-                <HeaderCell>Complete</HeaderCell>
-                <HeaderCell>Tasks</HeaderCell>
-              </HeaderRow>
-            </Header>
-
-            <Body>
-              {tableList.map((item: any) => (
-                <Row key={item?.id} item={item}>
-                  <Cell pinLeft>{item?.name}</Cell>
-                  <Cell pinLeft>
-                    {item?.deadline.toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "2-digit",
-                      day: "2-digit",
-                    })}
-                  </Cell>
-                  <Cell>{item?.type}</Cell>
-                  <Cell>{item?.isComplete?.toString()}</Cell>
-                  <Cell>{item?.nodes?.length}</Cell>
-                </Row>
-              ))}
-            </Body>
-          </>
-        )}
-      </Table>
+      />
     </div>
   );
-};
+}
 
 export default TableExample;
