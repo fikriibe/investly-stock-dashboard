@@ -27,6 +27,7 @@
     "highcharts-react-official": "^3.2.1",
     "jest-environment-jsdom": "^29.7.0",
     "lodash": "^4.17.21",
+    "moment": "^2.29.4",
     "next": "14.0.2",
     "react": "^18",
     "react-dom": "^18",

@@ -4,7 +4,7 @@ import { QueryProvider } from "@infra/queries";
 import { authService } from "@infra/services";
 import { AppProps } from "next/app";
 import { useRouter } from "next/router";
-import { FC, Suspense, useEffect, useState } from "react";
+import { FC, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PUBLIC_ROUTES, ROUTES } from "src/routes";
@@ -20,16 +20,24 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   const { isLogin } = useAuthStore();
   const { pathname, replace } = useRouter();
 
-  useEffect(() => {
-    if (isLogin && PUBLIC_ROUTES.includes(pathname)) {
-      if (authService.isEmailVerify()) {
-        replace(ROUTES.DASHBOARD);
-        return;
+  useLayoutEffect(() => {
+    function checkPermission() {
+      if (!isLogin && !PUBLIC_ROUTES.includes(pathname)) {
+        return replace(ROUTES.LOGIN);
       }
-      replace(ROUTES.VERIFY_EMAIL);
-    } else if (!isLogin && !PUBLIC_ROUTES.includes(pathname)) {
-      replace(ROUTES.LOGIN);
+      if (isLogin) {
+        if (!authService.isEmailVerify() && pathname !== ROUTES.VERIFY_EMAIL) {
+          return replace(ROUTES.VERIFY_EMAIL);
+        }
+        if (authService.isEmailVerify() && pathname == ROUTES.VERIFY_EMAIL) {
+          return replace(ROUTES.DASHBOARD);
+        }
+        if (PUBLIC_ROUTES.includes(pathname)) {
+          return replace(ROUTES.DASHBOARD);
+        }
+      }
     }
+    checkPermission();
   }, [isLogin, pathname, replace]);
 
   return (
