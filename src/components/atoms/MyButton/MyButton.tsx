@@ -1,5 +1,11 @@
 import { ColorType } from "@type/general";
-import React, { ButtonHTMLAttributes, FC, MouseEventHandler } from "react";
+import React, {
+  ButtonHTMLAttributes,
+  FC,
+  MouseEventHandler,
+  forwardRef,
+  Ref,
+} from "react";
 import {
   BUTTON_CLASS,
   BUTTON_SIZES,
@@ -19,71 +25,80 @@ interface Props
   target?: string;
   isLoading?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
+  ref?: Ref<HTMLButtonElement>;
 }
 
-const MyButton: FC<Props> = ({
-  children,
-  size = "medium",
-  variant = "primary",
-  color = "primary",
-  isFull,
-  href,
-  target,
-  disabled,
-  onClick,
-  isIcon,
-  isLoading,
-  ...props
-}) => {
-  const classWidth = isFull ? "w-full" : "w-fit";
-  const classBorder = variant === "secondary" ? "border" : "";
-  const classes = `disabled:opacity-90 rounded-3xl font-bold ${variant} ${classWidth} ${classBorder} ${BUTTON_CLASS[variant][color]}`;
-  const _disabled = disabled || isLoading;
+const MyButton: FC<Props> = forwardRef(
+  (
+    {
+      children,
+      size = "medium",
+      variant = "primary",
+      color = "primary",
+      isFull,
+      href,
+      target,
+      disabled,
+      onClick,
+      isIcon,
+      isLoading,
+      ...props
+    },
+    ref: Ref<HTMLButtonElement>
+  ) => {
+    const classWidth = isFull ? "w-full" : "w-fit";
+    const classBorder = variant === "secondary" ? "border" : "";
+    const classes = `disabled:opacity-90 rounded-3xl font-bold ${variant} ${classWidth} ${classBorder} ${BUTTON_CLASS[variant][color]}`;
+    const _disabled = disabled || isLoading;
 
-  const child = (
-    <span
-      data-testid="content-button"
-      className={`${BUTTON_SIZES[size]} ${
-        !isIcon ? "px-[16px]" : ""
-      } flex items-center justify-center gap-2 group-[.link]/button:h-[unset]`}
-    >
-      {isLoading ? (
-        <Spinner
-          data-testid="spinner-button"
-          color="success"
-          size={["large", "medium"].includes(size) ? "md" : "sm"}
-        />
-      ) : (
-        children
-      )}
-    </span>
-  );
+    const child = (
+      <span
+        data-testid="content-button"
+        className={`${BUTTON_SIZES[size]} ${
+          !isIcon ? "px-[16px]" : ""
+        } flex items-center justify-center gap-2 group-[.link]/button:h-[unset]`}
+      >
+        {isLoading ? (
+          <Spinner
+            data-testid="spinner-button"
+            color="success"
+            size={["large", "medium"].includes(size) ? "md" : "sm"}
+          />
+        ) : (
+          children
+        )}
+      </span>
+    );
 
-  if (href && !_disabled) {
+    if (href && !_disabled) {
+      return (
+        <a
+          href={href}
+          target={target}
+          className={classes}
+          onClick={onClick}
+          data-testid="button"
+        >
+          {child}
+        </a>
+      );
+    }
+
     return (
-      <a
-        href={href}
-        target={target}
-        className={classes}
+      <button
         onClick={onClick}
         data-testid="button"
+        className={classes}
+        disabled={_disabled}
+        ref={ref}
+        {...props}
       >
         {child}
-      </a>
+      </button>
     );
   }
+);
 
-  return (
-    <button
-      onClick={onClick}
-      data-testid="button"
-      className={classes}
-      disabled={_disabled}
-      {...props}
-    >
-      {child}
-    </button>
-  );
-};
+MyButton.displayName = "MyButton";
 
 export default MyButton;

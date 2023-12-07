@@ -1,5 +1,6 @@
-import { MyChart } from "./chart"
-import { MyTable } from "./table"
-import { MyTabs } from "./tabs"
+import { MyChart } from "./chart";
+import { MyTable } from "./table";
+import { MyTabs } from "./tabs";
+import { MySearchInput } from "./search";
 
-export { MyChart, MyTable, MyTabs }
+export { MyChart, MyTable, MyTabs, MySearchInput };
