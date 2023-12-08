@@ -10,3 +10,8 @@ export interface InvestlyApiResponse<D = any> {
   messages: string;
   data: D;
 }
+
+export interface InvestlyRequestPagination {
+  perpage: number;
+  page: number;
+}
