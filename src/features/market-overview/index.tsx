@@ -5,7 +5,7 @@ import {
   MyTable,
   MyTabs,
 } from "@components/molecules";
-import { marketOverColumn, data } from "src/pages/market-overview/config";
+import { marketOverColumn, data } from "./config";
 
 const MarketOverview = () => {
   return (
