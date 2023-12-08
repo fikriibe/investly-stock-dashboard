@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react"
+import React, { SVGProps } from "react";
 
 const IcArrowDown = (props: SVGProps<SVGSVGElement>) => {
-  const { height, width, fill } = props
+  const { height, width, fill } = props;
   return (
     <svg
       width={width}
@@ -11,7 +11,7 @@ const IcArrowDown = (props: SVGProps<SVGSVGElement>) => {
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <g clip-path="url(#clip0_391_11101)">
+      <g clipPath="url(#clip0_391_11101)">
         <path
           d="M20.4439 10.5035L21.4352 11.4945C21.8549 11.9141 21.8549 12.5926 21.4352 13.0077L12.7591 21.6853C12.3394 22.1049 11.6606 22.1049 11.2454 21.6853L2.5648 13.0077C2.14507 12.5881 2.14507 11.9096 2.5648 11.4945L3.5561 10.5035C3.98031 10.0795 4.67243 10.0884 5.0877 10.5214L10.2139 15.9002V3.07131C10.2139 2.47763 10.6917 2 11.2856 2H12.7144C13.3083 2 13.7861 2.47763 13.7861 3.07131V15.9002L18.9123 10.5214C19.3276 10.0839 20.0197 10.075 20.4439 10.5035Z"
           fill={fill}
@@ -28,13 +28,13 @@ const IcArrowDown = (props: SVGProps<SVGSVGElement>) => {
         </clipPath>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 IcArrowDown.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-}
+};
 
-export default IcArrowDown
+export default IcArrowDown;
