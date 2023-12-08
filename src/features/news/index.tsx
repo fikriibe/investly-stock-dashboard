@@ -1,27 +1,27 @@
-import React, { useState } from "react"
-import { NewsList } from "./components"
-import { MyBreadCrumbs, MyPagination } from "@components/molecules"
-import { usePathname } from "next/navigation"
+import React from "react";
+import { NewsList } from "./components";
+import { MyBreadCrumbs, MyPagination } from "@components/molecules";
+import { usePathname } from "next/navigation";
+import { useNews } from "./hooks/useNews";
 
 const News = () => {
-  const paths = usePathname()
-  const [activePage, setActivePage] = useState<number>(1)
-  const handlePageChange = (page: number) => {
-    setActivePage(page)
-  }
+  const paths = usePathname();
+  const { data, isLoading, currentPage, handlePageChange, totalPage } =
+    useNews();
+
   return (
     <div className="min-h-screen max-w-[604px] self-center mx-auto py-6">
       <MyBreadCrumbs className="mb-6" paths={paths} />
-      <NewsList showButton={false} />
+      <NewsList news={data?.data} showButton={false} isLoading={isLoading} />
       <div className="w-full flex justify-center items-center">
         <MyPagination
-          totalPages={15}
-          currentPage={activePage}
+          totalPages={totalPage}
+          currentPage={currentPage}
           onPageChange={handlePageChange}
         />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default News
+export default News;

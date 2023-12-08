@@ -4,6 +4,7 @@ import { localTemp } from "@infra/libs/storage";
 import { MyButton, MyDivider } from "@components/atoms";
 import { NewsList } from "@features/news/components";
 import { PopupIndex } from "./components/PopupIndex";
+import { useNews } from "@features/news/hooks/useNews";
 
 const Dashboard = () => {
   const [indexData, setIndexData] = useState([]);
@@ -11,6 +12,7 @@ const Dashboard = () => {
   const [searchIndexes, setSearchIndexes] = useState<any[]>([]);
   const [showEditModal, setShowEditModal] = useState(false);
   const { logout } = localTemp.useAuthStore();
+  const { data: newsData, isLoading: newsLoading } = useNews();
 
   // TODO: CHANGE INTO REAL DATA (INTEGRATION)
   const dummyIndex = useMemo(() => {
@@ -108,8 +110,12 @@ const Dashboard = () => {
       </div>
       <IndexList data={dummyIndex} handleClickEdit={onEdit} />
       <MyDivider className="mt-6" />
-      <div className="grid grid-cols-2 gap-6 my-6 h-fit max-w-[1232px] items-center self-center">
-        <NewsList showButton={true} />
+      <div className="grid grid-cols-2 gap-6 my-6 w-full h-fit max-w-[1232px] items-center self-center">
+        <NewsList
+          news={newsData?.data}
+          isLoading={newsLoading}
+          showButton={true}
+        />
         {/* TODO: ADD TAB CONTENT HERE */}
       </div>
       <MyButton onClick={logout}>logout</MyButton>
