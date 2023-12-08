@@ -46,3 +46,5 @@ export type TextVariant =
   | "special-sm"
   | "special-xs"
   | "special-xxs";
+
+export type TimeSeriesDataPoint = [Date, number];

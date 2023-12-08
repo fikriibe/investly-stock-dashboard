@@ -1,7 +1,7 @@
-import React, { SVGProps } from "react"
+import React, { SVGProps } from "react";
 
 const IcArrowUpLine = (props: SVGProps<SVGSVGElement>) => {
-  const { height, width, fill } = props
+  const { height, width, fill } = props;
   return (
     <svg
       width={width}
@@ -12,19 +12,19 @@ const IcArrowUpLine = (props: SVGProps<SVGSVGElement>) => {
       {...props}
     >
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M4.74221 9.87914L5.50492 10.6224C5.83131 10.9438 6.36383 10.9371 6.68335 10.609L10.6275 6.57482V16.1965C10.6275 16.6418 10.9951 17 11.452 17H12.5514C13.0084 17 13.376 16.6418 13.376 16.1965V6.57482L17.3167 10.6056C17.6362 10.9304 18.1687 10.9371 18.4951 10.619L19.2578 9.8758C19.5807 9.56445 19.5807 9.05557 19.2578 8.74088L12.5823 2.23602C12.2628 1.92133 11.7406 1.92133 11.4177 2.23602L4.74221 8.74423C4.41926 9.05557 4.41926 9.56445 4.74221 9.87914ZM2 16.625V19C2 20.6569 3.34315 22 5 22H19C20.6569 22 22 20.6569 22 19V16.625C22 16.1418 21.6082 15.75 21.125 15.75H20.375C19.8918 15.75 19.5 16.1418 19.5 16.625V17.75C19.5 18.7165 18.7165 19.5 17.75 19.5H6.25C5.2835 19.5 4.5 18.7165 4.5 17.75V16.625C4.5 16.1418 4.10825 15.75 3.625 15.75H2.875C2.39175 15.75 2 16.1418 2 16.625Z"
         fill={fill}
       />
     </svg>
-  )
-}
+  );
+};
 
 IcArrowUpLine.defaultProps = {
   height: 24,
   width: 24,
   fill: "#68686F",
-}
+};
 
-export default IcArrowUpLine
+export default IcArrowUpLine;
