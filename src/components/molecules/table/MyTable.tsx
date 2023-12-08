@@ -20,7 +20,7 @@ interface Props<T> {
   // };
 }
 
-function TableExample<T extends { id: string; [x: string]: unknown }>({
+function TableExample<T extends { id: string; [x: string]: any }>({
   data,
   columns,
   sorting,
