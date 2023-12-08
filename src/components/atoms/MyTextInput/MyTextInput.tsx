@@ -9,11 +9,12 @@ import {
 } from "react";
 import { MyIcon } from "..";
 import { IconName } from "../MyIcon/MyIcon";
-import { storage } from "@infra/libs/storage/localPersist";
-import { getTwColor } from "@utils/color";
-import { myTextInputLabelTheme, myTextInputTheme } from "./config";
-
-type Size = "large" | "medium" | "small";
+import {
+  MyTextInputSize,
+  myTextInputLabelTheme,
+  myTextInputTheme,
+  textInputGeneratePropsIcon,
+} from "./config";
 
 type IconProps = SVGProps<SVGElement>;
 
@@ -22,12 +23,14 @@ export interface MyTextInputProps
   label?: ReactNode;
   icon?: IconName | FC<IconProps>;
   rightIcon?: IconName | FC<IconProps>;
-  size?: Size;
+  isIconButton?: boolean;
+  isRightIconButton?: boolean;
+  size?: MyTextInputSize;
   errorText?: string;
   color?: "gray" | "failure" | "success";
 }
 
-const labelSize: Record<Size, string> = {
+const labelSize: Record<MyTextInputSize, string> = {
   large: "text-[16px] leading-[24px]",
   medium: "text-[14px] leading-[20px]",
   small: "text-[12px] leading-[18px]",
@@ -46,29 +49,37 @@ const MyTextInput = forwardRef<HTMLInputElement, MyTextInputProps>(
       helperText,
       errorText,
       color,
+      isRightIconButton = false,
+      isIconButton = false,
       ...props
     },
     ref
   ) {
-    const renderIcon = useCallback((_icon: MyTextInputProps["icon"]) => {
-      if (!_icon) {
-        return undefined;
-      }
-      return function callback(props: IconProps) {
-        if (typeof _icon === "string") {
-          const isDark = storage.get("THEME") === "dark";
-          return (
-            <MyIcon
-              name={_icon}
-              height={20}
-              width={20}
-              fill={getTwColor(`neutral-${isDark ? "400" : "500"} `)}
-            />
-          );
+    const renderIcon = useCallback(
+      (_icon: MyTextInputProps["icon"]) => {
+        if (!_icon) {
+          return undefined;
         }
-        return _icon(props);
-      };
-    }, []);
+        return function callback() {
+          const _props = textInputGeneratePropsIcon(size);
+          if (typeof _icon === "string") {
+            return <MyIcon {..._props} name={_icon} />;
+          }
+          return _icon(_props);
+        };
+      },
+      [size]
+    );
+
+    const setClassIcon = useCallback(
+      (where: "icon" | "right-icon", status: boolean) => {
+        if (status) {
+          return "";
+        }
+        return where;
+      },
+      []
+    );
 
     const status = useMemo(() => {
       if (errorText) {
@@ -90,7 +101,12 @@ const MyTextInput = forwardRef<HTMLInputElement, MyTextInputProps>(
     }, [color, errorText, helperText]);
 
     return (
-      <div className="gap-2 flex flex-col">
+      <div
+        className={`gap-2 flex flex-col group/input ${setClassIcon(
+          "icon",
+          isIconButton
+        )} ${setClassIcon("right-icon", isRightIconButton)}`}
+      >
         {label && (
           <Label
             className={`font-bold text-neutral-700 ${labelSize[size]}`}

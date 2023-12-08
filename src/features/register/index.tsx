@@ -1,4 +1,5 @@
 import { MyButton, MyText, MyTextInput } from "@components/atoms";
+import { MyTextInputPassword } from "@components/molecules/input-password";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuthStore } from "@infra/libs/storage/localTemp/store";
 import { userAccountService } from "@infra/services";
@@ -88,10 +89,9 @@ const Register = () => {
           {...register("email")}
           errorText={errors.email?.message}
         />
-        <MyTextInput
+        <MyTextInputPassword
           label="Password"
           placeholder="Password"
-          type="password"
           helperText="Ensure passwords are alphanumeric and include at least one special symbol to enhance security."
           {...register("password")}
           errorText={errors.password?.message}
