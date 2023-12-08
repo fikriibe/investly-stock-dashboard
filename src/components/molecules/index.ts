@@ -1,7 +1,8 @@
-import { MyChart } from "./chart"
-import { MyTable } from "./table"
-import { MyTabs } from "./tabs"
-import { MyBreadCrumbs } from "./breadcrumbs"
-import { MyPagination } from "./pagination"
+import { MyChart } from "./chart";
+import { MyTable } from "./table";
+import { MyTabs } from "./tabs";
+import { MyBreadCrumbs } from "./breadcrumbs";
+import { MyPagination } from "./pagination";
+import { MySearchInput } from "./search";
 
-export { MyChart, MyTable, MyTabs, MyBreadCrumbs, MyPagination }
+export { MyChart, MyTable, MyTabs, MyBreadCrumbs, MyPagination, MySearchInput };
