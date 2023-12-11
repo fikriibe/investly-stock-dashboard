@@ -7,37 +7,59 @@ import {
   formatSymbolPercentage,
 } from "@utils/string";
 import Link from "next/link";
+import { FC } from "react";
 
 export type MarketOverviewItem = StockType.MarketOverview.Item & {
   id: string;
 };
 
-function getColorPercentage(
-  num: number
-): "text-success-300" | "text-error-300" {
-  return num > 0 ? "text-success-300" : "text-error-300";
-}
-
-function generateSort<T>(diffFn: (item: T) => number) {
-  return (arr: T[]) => arr.sort((a, b) => diffFn(a) - diffFn(b));
+function generateColumnNumber<T>({
+  selector,
+  renderCell,
+  ...params
+}: Omit<MyTableColumn<T>, "renderCell" | "onSort"> & {
+  selector: (item: T) => number | undefined;
+  renderCell: FC<number>;
+}): MyTableColumn<T> {
+  return {
+    ...params,
+    onSort: (arr) =>
+      arr.sort((a, b) => (selector(a) || 0) - (selector(b) || 0)),
+    renderCell: (item) => {
+      const val = selector(item);
+      if (!val) {
+        return <span className="text-neutral-500">-</span>;
+      }
+      return renderCell(val);
+    },
+  };
 }
 
 function generateSortAndCellPerformance(
   key: keyof StockType.MarketOverview.Item["performance"]
 ): MyTableColumn<StockType.MarketOverview.Item> {
-  return {
+  return generateColumnNumber({
     label: `PC ${key.toUpperCase()}`,
     align: "right",
-    onSort: generateSort((item) => item.performance[key]),
-    renderCell: ({ performance }) => (
-      <MyText
-        variant="paragraph-md"
-        color={getColorPercentage(performance[key])}
-      >
-        {formatSymbolPercentage(performance[key])}
-      </MyText>
-    ),
-  };
+    selector: (item) => item.performance[key],
+    renderCell: renderCellPercentage,
+  });
+}
+
+function renderCellPercentage(val: number) {
+  return (
+    <MyText
+      color={
+        !val
+          ? "text-neutral-300"
+          : val > 0
+          ? "text-success-300"
+          : "text-error-300"
+      }
+    >
+      {formatSymbolPercentage(val)}
+    </MyText>
+  );
 }
 
 const overviewColumn: MyTableColumn<MarketOverviewItem>[] = [
@@ -51,48 +73,36 @@ const overviewColumn: MyTableColumn<MarketOverviewItem>[] = [
     pinLeft: true,
     width: "112px",
   },
-  {
+  generateColumnNumber({
     label: "Closed Price",
     align: "right",
-    onSort: generateSort((item) => item.overview.closed_price),
-    renderCell: (item) => (
-      <MyText variant="paragraph-md">
-        Rp{formatNumber(item.overview.closed_price)}
-      </MyText>
-    ),
-  },
-  {
+    selector: (item) => item.overview.closed_price,
+    renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "Market Cap",
     align: "right",
-    onSort: generateSort((item) => item.overview.market_cap),
-    renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.overview.market_cap)}</MyText>
-    ),
-  },
-  {
+    selector: (item) => item.overview.market_cap,
+    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "PC 1D",
     align: "right",
-    onSort: generateSort((item) => item.overview.change_percentage),
-    renderCell: ({ overview: { change_percentage } }) => (
-      <MyText color={getColorPercentage(change_percentage)}>
-        {formatSymbolPercentage(change_percentage)}
-      </MyText>
-    ),
-  },
-  {
+    selector: (item) => item.overview.change_percentage,
+    renderCell: renderCellPercentage,
+  }),
+  generateColumnNumber({
     label: "Volume 1D",
     align: "right",
-    onSort: generateSort((item) => item.overview.volume),
-    renderCell: (item) => (
-      <MyText>Rp{formatNumber(item.overview.volume)}</MyText>
-    ),
-  },
-  {
+    selector: (item) => item.overview.volume,
+    renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "PE",
     align: "right",
-    onSort: generateSort((item) => item.overview.pe),
-    renderCell: (item) => <MyText>{formatNumber(item.overview.pe)}x</MyText>,
-  },
+    selector: (item) => item.overview.pe,
+    renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
+  }),
   {
     label: "Sector",
     renderCell: (item) => <MyText>{item.overview.sector}</MyText>,
@@ -101,16 +111,12 @@ const overviewColumn: MyTableColumn<MarketOverviewItem>[] = [
 
 const performanceColumn: MyTableColumn<MarketOverviewItem>[] = [
   overviewColumn[0],
-  {
+  generateColumnNumber({
     label: "Price",
     align: "right",
-    onSort: generateSort((item) => item.performance.price),
-    renderCell: (item) => (
-      <MyText variant="paragraph-md">
-        Rp{formatNumber(item.performance.price)}
-      </MyText>
-    ),
-  },
+    selector: (item) => item.performance.price,
+    renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
+  }),
   generateSortAndCellPerformance("1d"),
   generateSortAndCellPerformance("1m"),
   generateSortAndCellPerformance("3m"),
@@ -123,122 +129,96 @@ const performanceColumn: MyTableColumn<MarketOverviewItem>[] = [
 
 export const incomeStatementColumn: MyTableColumn<MarketOverviewItem>[] = [
   overviewColumn[0],
-  {
+  generateColumnNumber({
     label: "Total Revenue",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement?.revenue),
-    renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement?.revenue)}</MyText>
-    ),
-  },
-  {
+    selector: (item) => item.incomeStatement?.revenue,
+    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "Rev. Growth",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement.revenue_growth),
-    renderCell: ({ incomeStatement }) => (
-      <MyText color={getColorPercentage(incomeStatement?.revenue_growth)}>
-        {formatSymbolPercentage(incomeStatement?.revenue_growth)}
-      </MyText>
-    ),
-  },
-  {
+    selector: (item) => item.incomeStatement?.revenue_growth,
+    renderCell: renderCellPercentage,
+  }),
+  generateColumnNumber({
     label: "Gross Profit",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement?.gross_profit),
-    renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement?.gross_profit)}</MyText>
-    ),
-  },
-  {
+    selector: (item) => item.incomeStatement?.gross_profit,
+    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "Op. Income",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement?.operating_income),
-    renderCell: (item) => (
-      <MyText>
-        Rp{formatNumberShort(item.incomeStatement?.operating_income)}
-      </MyText>
-    ),
-  },
-  {
+    selector: (item) => item.incomeStatement?.operating_income,
+    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "Net Income",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement?.net_income),
-    renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement?.net_income)}</MyText>
-    ),
-  },
-  {
+    selector: (item) => item.incomeStatement?.net_income,
+    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "EBITDA",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement?.ebitda),
-    renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement?.ebitda)}</MyText>
-    ),
-  },
-  {
+    selector: (item) => item.incomeStatement?.ebitda,
+    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "EPS Diluted",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement?.eps_diluted),
-    renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement?.eps_diluted)}</MyText>
-    ),
-  },
-  {
+    selector: (item) => item.incomeStatement?.eps_diluted,
+    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+  }),
+  generateColumnNumber({
     label: "EPS Diluted Growth",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement?.eps_diluted_growth),
-    renderCell: ({ incomeStatement }) => (
-      <MyText color={getColorPercentage(incomeStatement?.eps_diluted_growth)}>
-        {formatSymbolPercentage(incomeStatement?.eps_diluted_growth)}
-      </MyText>
-    ),
-  },
+    selector: (item) => item.incomeStatement?.eps_diluted_growth,
+    renderCell: renderCellPercentage,
+  }),
 ];
 
 const valuationColumn: MyTableColumn<MarketOverviewItem>[] = [
   overviewColumn[0],
   overviewColumn[2],
   overviewColumn[5],
-  {
+  generateColumnNumber({
     label: "PEG",
     align: "right",
-    onSort: generateSort((item) => item.valuation.peg),
-    renderCell: (item) => <MyText>{formatNumber(item.valuation.peg)}x</MyText>,
-  },
-  {
+    selector: (item) => item.valuation.peg,
+    renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
+  }),
+  generateColumnNumber({
     label: "PS",
     align: "right",
-    onSort: generateSort((item) => item.valuation.ps),
-    renderCell: (item) => <MyText>{formatNumber(item.valuation.ps)}x</MyText>,
-  },
-  {
+    selector: (item) => item.valuation.ps,
+    renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
+  }),
+  generateColumnNumber({
     label: "PB",
     align: "right",
-    onSort: generateSort((item) => item.valuation.pb),
-    renderCell: (item) => <MyText>{formatNumber(item.valuation.pb)}x</MyText>,
-  },
-  {
+    selector: (item) => item.valuation.pb,
+    renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
+  }),
+  generateColumnNumber({
     label: "PCF",
     align: "right",
-    onSort: generateSort((item) => item.valuation.pcf),
-    renderCell: (item) => <MyText>{formatNumber(item.valuation.pcf)}x</MyText>,
-  },
-  {
+    selector: (item) => item.valuation.pcf,
+    renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
+  }),
+  generateColumnNumber({
     label: "PFCF",
     align: "right",
-    onSort: generateSort((item) => item.valuation.pfcf),
-    renderCell: (item) => <MyText>{formatNumber(item.valuation.pfcf)}x</MyText>,
-  },
-  {
+    selector: (item) => item.valuation.pfcf,
+    renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
+  }),
+  generateColumnNumber({
     label: "Enterprise Value",
     align: "right",
-    onSort: generateSort((item) => item.valuation.enterprise_value),
-    renderCell: (item) => (
-      <MyText variant="paragraph-md">
-        Rp{formatNumber(item.valuation.enterprise_value)}
-      </MyText>
-    ),
-  },
+    selector: (item) => item.valuation.enterprise_value,
+    renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
+  }),
 ];
 
 export const marketOverColumn = {
