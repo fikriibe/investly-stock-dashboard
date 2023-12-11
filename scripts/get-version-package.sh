@@ -20,4 +20,4 @@ export APP_VERSION="$version"
 
 # Print the version for verification
 echo "export VERSION=$APP_VERSION"
-echo "export SENTRY_PROJECT=$SENTRY_PROJECT"
+echo "export PROJECT=$SENTRY_PROJECT"
