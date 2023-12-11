@@ -1,3 +1,9 @@
+import { storage } from "@infra/libs/storage/localPersist";
+import { getTwColor } from "@utils/color";
+import { SVGProps } from "react";
+
+export type MyTextInputSize = "large" | "medium" | "small";
+
 const myTextInputFocusClass =
   "focus:bg-primary-100 focus:border-primary-600 dark:focus:bg-neutral-700 dark:focus:border-primary-300";
 
@@ -16,6 +22,12 @@ export const myTextInputTheme = {
         small: "text-[12px] leading-[16px] py-[7px]",
       },
     },
+    rightIcon: {
+      base: "absolute inset-y-0 right-0 flex items-center pr-2 group-[.right-icon]/input:pointer-events-none  group-[.right-icon]/input:pr-4",
+    },
+    icon: {
+      base: "absolute inset-y-0 left-0 flex items-center pl-2 group-[.icon]/input:pointer-events-none group-[.icon]/input:pl-4",
+    },
   },
 };
 
@@ -24,3 +36,22 @@ export const myTextInputLabelTheme = {
     disabled: "opacity-50",
   },
 };
+
+export function textInputGeneratePropsIcon(
+  size: MyTextInputSize
+): SVGProps<SVGElement> {
+  const isDark = storage.get("THEME") === "dark";
+  const BASE_SIZE: Record<MyTextInputSize, string> = {
+    large: "20px",
+    medium: "16px",
+    small: "12px",
+  };
+
+  return {
+    width: BASE_SIZE[size],
+    height: BASE_SIZE[size],
+    fontSize: size,
+    fill: getTwColor(`neutral-${isDark ? "400" : "500"} `),
+    className: `w-${BASE_SIZE[size]} h-${BASE_SIZE[size]} text-neutral-500 dark:text-neutral-400`,
+  };
+}

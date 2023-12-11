@@ -52,7 +52,9 @@ export type IconName =
   | "instagram"
   | "linkedin"
   | "redo"
-  | "wind";
+  | "wind"
+  | "eye"
+  | "eye-slash";
 
 interface MyIconProp extends SVGProps<SVGElement> {
   name: IconName;
@@ -111,6 +113,8 @@ const EnumIcon: Record<IconName, React.FC> = {
   linkedin: require("./Icons/IcLinkedIn").default,
   redo: require("./Icons/IcRedo").default,
   wind: require("./Icons/IcWind").default,
+  eye: require("./Icons/IcEye").default,
+  "eye-slash": require("./Icons/IcEyeSlash").default,
 };
 
 const MyIcon: FC<MyIconProp> = ({
