@@ -1,0 +1,77 @@
+on:
+  push:
+    branches:
+      - main
+
+name: deploy-to-prod
+
+jobs:
+  build:
+    name: Build Manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 16
+          cache: "yarn"
+
+      - name: NPM Install
+        run: yarn
+
+      - name: Copy ENV Staging
+        run: echo "${{ secrets.ENV_PROD }}" > .env
+
+      - name: Bundle App
+        run: yarn build
+
+      - name: "Google Cloud Auth"
+        uses: "google-github-actions/auth@v0"
+        with:
+          credentials_json: "${{ secrets.GCP_SERVICE_ACCOUNT_KEY }}"
+
+      - name: "Set up Cloud SDK"
+        uses: "google-github-actions/setup-gcloud@v0"
+
+      - name: Configure docker for GCP
+        run: gcloud auth configure-docker
+
+      - name: Build docker image
+        run: docker build -t asia.gcr.io/${{ secrets.GCP_PROJECT_ID }}/stock-dashboard/prod:latest .
+
+      - name: Push to Google Container Registry
+        run: docker push asia.gcr.io/${{ secrets.GCP_PROJECT_ID }}/stock-dashboard/prod:latest
+
+  restart-compose:
+    name: Restart Compose
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install OpenVPN
+        run: |
+          sudo apt-get install openvpn
+          echo "${{ secrets.OVPN_PROFILE }}" > ./vpn.ovpn
+
+      - name: Connect to VPN
+        uses: "kota65535/github-openvpn-connect-action@v2"
+        with:
+          config_file: ./vpn.ovpn
+          username: ${{ secrets.OVPN_USERNAME }}
+          password: ${{ secrets.OVPN_PASSWORD }}
+
+      - name: Restart Docker Compose
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.GCP_INTERNAL_HOST }}
+          username: ${{ secrets.GCP_USERNAME }}
+          key: ${{ secrets.GCP_KEY }}
+          port: 22
+          script: |
+            cd /opt/infra/cms/stock-dashboard
+            sudo docker pull asia.gcr.io/${{ secrets.GCP_PROJECT_ID }}/stock-dashboard/prod:latest
+            sudo make run env=prod
+
+      - name: kill vpn
+        if: always()
+        run: sudo killall openvpn
