@@ -11,15 +11,17 @@ interface WatchListProp {
   data?: WatchlistServiceType.WatchList.Response["data"];
   isLoading?: boolean;
   onRefresh?: () => void;
-  handleClickEdit: () => void;
+  onEditClicked: () => void;
+  onItemDelete?: (code: string, type?: "add" | "remove") => void;
   // TODO: CHANGE TYPE WHEN API READY
 }
 
 const WatchList: FC<WatchListProp> = ({
   data,
-  handleClickEdit,
   isLoading,
   onRefresh,
+  onItemDelete,
+  onEditClicked,
 }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
@@ -79,13 +81,13 @@ const WatchList: FC<WatchListProp> = ({
         >
           {data?.map(({ ...props }, idx) => (
             <SwiperSlide key={idx}>
-              <IndexCard {...props} />
+              <IndexCard onDelete={onItemDelete} {...props} />
             </SwiperSlide>
           ))}
         </Swiper>
       </div>
     );
-  }, [data, isLoading, onRefresh]);
+  }, [data, isLoading, onItemDelete, onRefresh]);
 
   return (
     <div className="w-full max-w-[1232px] mx-auto relative">
@@ -95,7 +97,7 @@ const WatchList: FC<WatchListProp> = ({
           variant="link"
           color="primary"
           size="small"
-          onClick={handleClickEdit}
+          onClick={onEditClicked}
         >
           Edit
         </MyButton>

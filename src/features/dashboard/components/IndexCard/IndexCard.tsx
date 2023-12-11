@@ -7,7 +7,7 @@ import { WatchlistServiceType } from "@infra/services/watchlist/type";
 
 interface IndexCardProp extends WatchlistServiceType.IndexItem {
   containerStyle?: string;
-  onDelete?: (id: string) => void;
+  onDelete?: (id: string, type?: "add" | "remove") => void;
   // TODO: ADJUST TYPE WHEN API READY
 }
 
@@ -37,7 +37,7 @@ const IndexCard: FC<IndexCardProp> = ({
   }, [timeSeries]);
 
   const handleDelete = useCallback(() => {
-    onDelete?.(code ?? "");
+    onDelete?.(code ?? "", "remove");
   }, [code, onDelete]);
 
   return (

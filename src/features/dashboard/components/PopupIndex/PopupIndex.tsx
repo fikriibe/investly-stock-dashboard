@@ -29,7 +29,9 @@ const PopupIndex: FC<PopupIndexProps> = ({
     isButtonSaveValid,
     setKeyword,
     searchIndexResult,
-  } = usePopupIndex();
+  } = usePopupIndex({
+    closePopup: onCancel,
+  });
 
   const {
     register,

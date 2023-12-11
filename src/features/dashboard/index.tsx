@@ -6,6 +6,7 @@ import { NewsList } from "@features/news/components";
 import { PopupIndex } from "./components/PopupIndex";
 import { useNews } from "@features/news/hooks";
 import { watchListService } from "@infra/services";
+import useWatchlist from "./hooks/useWatchlist";
 
 const Dashboard = () => {
   const [showEditModal, setShowEditModal] = useState(false);
@@ -22,6 +23,8 @@ const Dashboard = () => {
     isLoading: watchlistLoading,
     refetch: refecthWatchList,
   } = watchListService.getWatchlist.query({});
+
+  const { addOrRemoveIndex } = useWatchlist();
 
   const onEdit = () => {
     setShowEditModal((prev) => !prev);
@@ -42,8 +45,9 @@ const Dashboard = () => {
       <WatchList
         data={watchList?.data}
         isLoading={watchlistLoading}
-        handleClickEdit={onEdit}
+        onEditClicked={onEdit}
         onRefresh={refecthWatchList}
+        onItemDelete={addOrRemoveIndex}
       />
       <MyDivider className="mt-6" />
       <div className="grid grid-cols-2 gap-6 my-6 w-full h-fit max-w-[1232px] items-center self-center">

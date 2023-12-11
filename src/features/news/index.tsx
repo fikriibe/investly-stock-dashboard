@@ -2,7 +2,7 @@ import React from "react";
 import { NewsList } from "./components";
 import { MyBreadCrumbs, MyPagination } from "@components/molecules";
 import { usePathname } from "next/navigation";
-import { useNews } from "./hooks/useNews";
+import { useNews } from "./hooks";
 
 const News = () => {
   const paths = usePathname();

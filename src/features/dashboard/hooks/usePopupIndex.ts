@@ -1,21 +1,34 @@
 import { watchListService } from "@infra/services";
 import { useMemo, useState, useCallback, useEffect } from "react";
-export default function usePopupIndex() {
+import { toast } from "react-toastify";
+import useWatchlist from "./useWatchlist";
+export default function usePopupIndex({
+  closePopup,
+}: {
+  closePopup?: () => void;
+}) {
   const [selectedIndex, setSelectedIndex] = useState<string[]>([]);
   const [keyword, setKeyword] = useState<string>();
 
-  const { isLoading: loadingSaveWatchlist, mutate } =
-    watchListService.addRemoveWatchlist.mutation();
+  const onSuccess = () => {
+    setKeyword("");
+    setSelectedIndex([]);
+  };
+
+  const { addOrRemoveIndex, loadingSaveWatchlist } = useWatchlist(
+    onSuccess,
+    closePopup
+  );
+
+  const saveAddedIndex = () => {
+    addOrRemoveIndex(selectedIndex[0], "add");
+  };
 
   const { refetch: searchIndex, data: searchIndexResult } =
     watchListService.searchIndex.query(
       { q: keyword, type: "INDEX" },
       { enabled: false }
     );
-
-  const saveAddedIndex = useCallback(() => {
-    mutate({ stock_code: selectedIndex[0] });
-  }, [mutate, selectedIndex]);
 
   const getStateSelected = useCallback(
     (code: string) => {
@@ -30,7 +43,14 @@ export default function usePopupIndex() {
         setSelectedIndex((prev) => prev.filter((item) => item !== code));
         return;
       }
-      setSelectedIndex((prev) => [...prev, code]);
+      setSelectedIndex((prev) => {
+        //TODO: IF LATER CAN ADD MULTIPLE INDEX, REMOVE THIS CONDITION
+        if (prev.length === 1) {
+          toast.info("Can only choose one index at a time");
+          return prev;
+        }
+        return [...prev, code];
+      });
     },
     [getStateSelected]
   );
@@ -39,8 +59,6 @@ export default function usePopupIndex() {
     () => !!selectedIndex.length,
     [selectedIndex.length]
   );
-
-  console.log(selectedIndex, "RENDER");
 
   useEffect(() => {
     if (keyword) {
