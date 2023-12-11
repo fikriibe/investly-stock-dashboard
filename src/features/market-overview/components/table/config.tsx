@@ -8,7 +8,9 @@ import {
 } from "@utils/string";
 import Link from "next/link";
 
-type Item = StockType.MarketOverview.Item & { id: string };
+export type MarketOverviewItem = StockType.MarketOverview.Item & {
+  id: string;
+};
 
 function getColorPercentage(
   num: number
@@ -38,7 +40,7 @@ function generateSortAndCellPerformance(
   };
 }
 
-const overviewColumn: MyTableColumn<Item>[] = [
+const overviewColumn: MyTableColumn<MarketOverviewItem>[] = [
   {
     label: "Company",
     renderCell: ({ stock }) => (
@@ -47,6 +49,7 @@ const overviewColumn: MyTableColumn<Item>[] = [
       </Link>
     ),
     pinLeft: true,
+    width: "112px",
   },
   {
     label: "Closed Price",
@@ -96,7 +99,7 @@ const overviewColumn: MyTableColumn<Item>[] = [
   },
 ];
 
-const performanceColumn: MyTableColumn<Item>[] = [
+const performanceColumn: MyTableColumn<MarketOverviewItem>[] = [
   overviewColumn[0],
   {
     label: "Price",
@@ -118,81 +121,81 @@ const performanceColumn: MyTableColumn<Item>[] = [
   generateSortAndCellPerformance("max"),
 ];
 
-export const incomeStatementColumn: MyTableColumn<Item>[] = [
+export const incomeStatementColumn: MyTableColumn<MarketOverviewItem>[] = [
   overviewColumn[0],
   {
     label: "Total Revenue",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement.revenue),
+    onSort: generateSort((item) => item.incomeStatement?.revenue),
     renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement.revenue)}</MyText>
+      <MyText>Rp{formatNumberShort(item.incomeStatement?.revenue)}</MyText>
     ),
   },
   {
     label: "Rev. Growth",
     align: "right",
     onSort: generateSort((item) => item.incomeStatement.revenue_growth),
-    renderCell: ({ incomeStatement: { revenue_growth } }) => (
-      <MyText color={getColorPercentage(revenue_growth)}>
-        {formatSymbolPercentage(revenue_growth)}
+    renderCell: ({ incomeStatement }) => (
+      <MyText color={getColorPercentage(incomeStatement.revenue_growth)}>
+        {formatSymbolPercentage(incomeStatement.revenue_growth)}
       </MyText>
     ),
   },
   {
     label: "Gross Profit",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement.gross_profit),
+    onSort: generateSort((item) => item.incomeStatement?.gross_profit),
     renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement.gross_profit)}</MyText>
+      <MyText>Rp{formatNumberShort(item.incomeStatement?.gross_profit)}</MyText>
     ),
   },
   {
     label: "Op. Income",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement.operating_income),
+    onSort: generateSort((item) => item.incomeStatement?.operating_income),
     renderCell: (item) => (
       <MyText>
-        Rp{formatNumberShort(item.incomeStatement.operating_income)}
+        Rp{formatNumberShort(item.incomeStatement?.operating_income)}
       </MyText>
     ),
   },
   {
     label: "Net Income",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement.net_income),
+    onSort: generateSort((item) => item.incomeStatement?.net_income),
     renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement.net_income)}</MyText>
+      <MyText>Rp{formatNumberShort(item.incomeStatement?.net_income)}</MyText>
     ),
   },
   {
     label: "EBITDA",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement.ebitda),
+    onSort: generateSort((item) => item.incomeStatement?.ebitda),
     renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement.ebitda)}</MyText>
+      <MyText>Rp{formatNumberShort(item.incomeStatement?.ebitda)}</MyText>
     ),
   },
   {
     label: "EPS Diluted",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement.eps_diluted),
+    onSort: generateSort((item) => item.incomeStatement?.eps_diluted),
     renderCell: (item) => (
-      <MyText>Rp{formatNumberShort(item.incomeStatement.eps_diluted)}</MyText>
+      <MyText>Rp{formatNumberShort(item.incomeStatement?.eps_diluted)}</MyText>
     ),
   },
   {
     label: "EPS Diluted Growth",
     align: "right",
-    onSort: generateSort((item) => item.incomeStatement.eps_diluted_growth),
-    renderCell: ({ incomeStatement: { eps_diluted_growth } }) => (
-      <MyText color={getColorPercentage(eps_diluted_growth)}>
-        {formatSymbolPercentage(eps_diluted_growth)}
+    onSort: generateSort((item) => item.incomeStatement?.eps_diluted_growth),
+    renderCell: ({ incomeStatement }) => (
+      <MyText color={getColorPercentage(incomeStatement?.eps_diluted_growth)}>
+        {formatSymbolPercentage(incomeStatement?.eps_diluted_growth)}
       </MyText>
     ),
   },
 ];
 
-const valuationColumn: MyTableColumn<Item>[] = [
+const valuationColumn: MyTableColumn<MarketOverviewItem>[] = [
   overviewColumn[0],
   overviewColumn[2],
   overviewColumn[5],

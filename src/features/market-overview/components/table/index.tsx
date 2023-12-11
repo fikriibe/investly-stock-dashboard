@@ -1,32 +1,63 @@
+import { MyButton, MyIcon, MyText } from "@components/atoms";
 import { MyTabs } from "@components/molecules";
 import { MyTable } from "@components/molecules/table";
-import { stockService } from "@infra/services";
-import { InvestlyRequestPagination } from "@type/api";
-import { FC, useMemo } from "react";
-import { marketOverColumn } from "./config";
+import { MyTableColumn } from "@components/molecules/table/config";
+import { StockType } from "@infra/services/stock/type";
+import { getTwColor } from "@utils/color";
+import { FC, useCallback, useMemo } from "react";
+import { MarketOverviewItem, marketOverColumn } from "./config";
 
-interface Props {}
+interface Props {
+  data: StockType.MarketOverview.Item[];
+  isLoading: boolean;
+  isError: boolean;
+  refetch: () => void;
+}
 
-const MarketOverviewTable: FC<InvestlyRequestPagination> = ({
-  page,
-  perpage,
+const MarketOverviewTable: FC<Props> = ({
+  data: response,
+  isLoading,
+  isError,
+  refetch,
 }) => {
-  const { data: response, isLoading } = stockService.marketOverview.query({
-    page,
-    perpage,
-  });
-
   const data = useMemo(() => {
-    if (response?.data.length) {
-      return response.data.map((item) => ({ id: item.stock.id, ...item }));
+    if (isLoading) {
+      return Array(10)
+        .fill("")
+        .map((_, id) => ({ id } as unknown as MarketOverviewItem));
     }
-    // if (isLoading) {
-    //   return Array(10)
-    //     .fill("")
-    //     .map((_, id) => ({ id }));
-    // }
+    if (response.length) {
+      return response.map((item) => ({ id: item.stock.id, ...item }));
+    }
     return [];
-  }, [response]);
+  }, [isLoading, response]);
+
+  const renderTable = useCallback(
+    (column: MyTableColumn<MarketOverviewItem>[]) => {
+      if (isError) {
+        return (
+          <div className="flex flex-col items-center gap-3 my-12">
+            <MyIcon name="wind" width={32} height={32} fill="white" />
+            <MyText variant="paragraph-sm">
+              Whoops, system hiccup! No worries, we’ll have it up ASAP. Thanks
+              for your patience!
+            </MyText>
+            <MyButton variant="teriary" onClick={() => refetch()}>
+              <MyIcon
+                name="redo"
+                width={16}
+                height={16}
+                fill={getTwColor("primary-300")}
+              />
+              Refresh
+            </MyButton>
+          </div>
+        );
+      }
+      return <MyTable data={data} columns={column} isLoading={isLoading} />;
+    },
+    [data, isError, isLoading, refetch]
+  );
 
   return (
     <MyTabs
@@ -34,43 +65,19 @@ const MarketOverviewTable: FC<InvestlyRequestPagination> = ({
       data={[
         {
           title: "OverView",
-          children: (
-            <MyTable
-              data={data}
-              columns={marketOverColumn.overview}
-              isLoading={isLoading}
-            />
-          ),
+          children: renderTable(marketOverColumn.overview),
         },
         {
           title: "Performance",
-          children: (
-            <MyTable
-              data={data}
-              columns={marketOverColumn.performance}
-              isLoading={isLoading}
-            />
-          ),
+          children: renderTable(marketOverColumn.performance),
         },
         {
           title: "Income Statement",
-          children: (
-            <MyTable
-              data={data}
-              columns={marketOverColumn.incomeStatement}
-              isLoading={isLoading}
-            />
-          ),
+          children: renderTable(marketOverColumn.incomeStatement),
         },
         {
           title: "Valuation",
-          children: (
-            <MyTable
-              data={data}
-              columns={marketOverColumn.valuation}
-              isLoading={isLoading}
-            />
-          ),
+          children: renderTable(marketOverColumn.valuation),
         },
       ]}
     />
