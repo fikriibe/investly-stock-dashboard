@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { ROUTES } from "src/routes";
 import { NewsServiceType } from "@infra/services/news/type";
 import NewsSkeleton from "./components/NewsSkeleton";
+import { MyEmptyList } from "@components/molecules";
 
 interface NewsListProps {
   className?: string;
   showButton?: boolean;
   news?: NewsServiceType.NewsList.Response["data"];
   isLoading?: boolean;
+  onRefresh?: () => void;
 }
 
 const NewsList: FC<NewsListProps> = ({
@@ -18,6 +20,7 @@ const NewsList: FC<NewsListProps> = ({
   className,
   showButton = true,
   isLoading = false,
+  onRefresh,
 }) => {
   const router = useRouter();
   const navigateToNews = useCallback(() => {
@@ -25,7 +28,7 @@ const NewsList: FC<NewsListProps> = ({
   }, [router]);
 
   const renderButton = useMemo(() => {
-    if (showButton) {
+    if (showButton && !!news?.length) {
       return (
         <MyButton
           onClick={navigateToNews}
@@ -39,7 +42,7 @@ const NewsList: FC<NewsListProps> = ({
       );
     }
     return <></>;
-  }, [showButton, navigateToNews]);
+  }, [showButton, news?.length, navigateToNews]);
 
   const renderContent = useMemo(() => {
     if (isLoading) {
@@ -47,10 +50,17 @@ const NewsList: FC<NewsListProps> = ({
         (_item, idx) => <NewsSkeleton key={idx} />
       );
     }
+    if (!isLoading && !news?.length) {
+      return (
+        <div className="w-full max-h-80 h-80 border items-center justify-center flex border-neutral-700 rounded-lg">
+          <MyEmptyList onRefresh={onRefresh} />
+        </div>
+      );
+    }
     return news?.map(({ ...item }, idx) => (
       <NewsCard key={idx} className="mb-4" {...item} />
     ));
-  }, [isLoading, news]);
+  }, [isLoading, news, onRefresh]);
 
   return (
     <div className={`w-full ${className}`}>

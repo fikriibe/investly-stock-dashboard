@@ -1,8 +1,8 @@
 import { newsService } from "@infra/services";
 import { NewsServiceType } from "@infra/services/news/type";
-import { useCallback, useMemo, useState, useEffect } from "react";
+import { useCallback, useMemo, useState } from "react";
 
-export function useNews() {
+export default function useNews() {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPage, setTotalPage] = useState<number>(1);
   const params = useMemo<NewsServiceType.NewsList.Request>(() => {
@@ -13,7 +13,7 @@ export function useNews() {
       sort: "desc",
     };
   }, [currentPage]);
-  const { data, isLoading } = newsService.newsList.query(params, {
+  const { data, isLoading, refetch } = newsService.newsList.query(params, {
     onSuccess: (data) => {
       setTotalPage(data.meta.last_page);
     },
@@ -29,5 +29,6 @@ export function useNews() {
     currentPage,
     handlePageChange,
     totalPage,
+    refetch,
   };
 }

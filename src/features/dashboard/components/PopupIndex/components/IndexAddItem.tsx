@@ -29,8 +29,8 @@ const IndexAddItem: FC<IndexAddItemProp> = ({
   onAdd,
 }) => {
   const handleAdd = useCallback(() => {
-    onAdd?.(id);
-  }, [id, onAdd]);
+    onAdd?.(code);
+  }, [code, onAdd]);
   const icon = isSelected ? "selected" : "unselected";
   return (
     <div className="flex flex-row justify-between items-center">
