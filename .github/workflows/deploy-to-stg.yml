@@ -32,8 +32,8 @@ jobs:
       - name: Bundle App
         run: yarn build
 
-      - name: Upload Sourcemap
-        run: sentry-cli releases files $APP_VERSION upload-sourcemaps ./.next/static --project $SENTRY_PROJECT --auth-token $SENTRY_AUTH_TOKEN --release $APP_VERSION
+      # - name: Upload Sourcemap
+      #   run: sentry-cli releases files $APP_VERSION upload-sourcemaps ./.next/static --project $SENTRY_PROJECT --auth-token $SENTRY_AUTH_TOKEN --release $APP_VERSION
 
       - name: "Google Cloud Auth"
         uses: "google-github-actions/auth@v0"
