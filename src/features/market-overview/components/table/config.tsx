@@ -136,8 +136,8 @@ export const incomeStatementColumn: MyTableColumn<MarketOverviewItem>[] = [
     align: "right",
     onSort: generateSort((item) => item.incomeStatement.revenue_growth),
     renderCell: ({ incomeStatement }) => (
-      <MyText color={getColorPercentage(incomeStatement.revenue_growth)}>
-        {formatSymbolPercentage(incomeStatement.revenue_growth)}
+      <MyText color={getColorPercentage(incomeStatement?.revenue_growth)}>
+        {formatSymbolPercentage(incomeStatement?.revenue_growth)}
       </MyText>
     ),
   },
