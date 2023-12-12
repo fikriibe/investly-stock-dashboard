@@ -5,10 +5,9 @@ export type InvestlyApiMeta = {
   is_load_more: boolean;
 };
 
-export interface InvestlyApiResponse<D = any, M = undefined> {
+export interface InvestlyApiResponse<D = any> {
   status: boolean;
   messages: string;
-  meta: M;
   data: D;
 }
 

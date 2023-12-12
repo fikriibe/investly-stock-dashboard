@@ -26,6 +26,8 @@ export namespace NewsServiceType {
 
   export namespace NewsList {
     export type Request = NewsRequest;
-    export type Response = InvestlyApiResponse<NewsItem[], InvestlyApiMeta>;
+    export interface Response extends InvestlyApiResponse<NewsItem[]> {
+      meta: InvestlyApiMeta;
+    }
   }
 }

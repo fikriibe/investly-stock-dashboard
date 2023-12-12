@@ -117,8 +117,6 @@ const EnumIcon: Record<IconName, React.FC> = {
   wind: require("./Icons/IcWind").default,
   eye: require("./Icons/IcEye").default,
   "eye-slash": require("./Icons/IcEyeSlash").default,
-  wind: require("./Icons/IcWind").default,
-  redo: require("./Icons/IcRedo").default,
 };
 
 const MyIcon: FC<MyIconProp> = ({

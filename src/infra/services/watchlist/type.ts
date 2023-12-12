@@ -13,7 +13,8 @@ export namespace WatchlistServiceType {
     export type Request = {
       stock_code: string;
     };
-    export type Response = InvestlyApiResponse<IndexItem>;
+    export type Response = InvestlyApiResponse<IndexItem[]>;
+    export type AddRemoveResponse = InvestlyApiResponse<IndexItem>;
   }
 
   export namespace SearchIndex {
