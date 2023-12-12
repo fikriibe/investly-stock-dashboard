@@ -66,7 +66,7 @@ const Dashboard = () => {
           onRefresh={refetchNews}
         />
         <div>
-          <div className="border border-neutral-600 rounded-lg py-4 min-h-[612px]">
+          <div className="border border-neutral-600 rounded-lg py-4">
             <div className="flex justify-between items-center px-4">
               <MyText variant="heading-md" color="text-neutral-100">
                 Market overview
