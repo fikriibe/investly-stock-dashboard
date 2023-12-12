@@ -17,7 +17,6 @@ const MarketOverviewTable = dynamic(
 
 const Dashboard = () => {
   const [showEditModal, setShowEditModal] = useState(false);
-  const { logout } = localTemp.useAuthStore();
   const { data, isError, isLoading, refetch } =
     stockService.marketOverview.query({ page: 1, perpage: 10 });
 
@@ -59,7 +58,7 @@ const Dashboard = () => {
         onItemDelete={addOrRemoveIndex}
       />
       <MyDivider className="mt-6" />
-      <div className="grid grid-cols-2 gap-6 my-6 w-full h-fit max-w-[1232px] items-center self-center">
+      <div className="grid grid-cols-2 gap-6 my-6 w-full h-fit max-w-[1232px] items-start self-center">
         <NewsList
           news={newsData?.data}
           isLoading={newsLoading}
@@ -90,7 +89,6 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
-      <MyButton onClick={logout}>logout</MyButton>
     </div>
   );
 };

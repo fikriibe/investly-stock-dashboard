@@ -1,8 +1,11 @@
-import { MyAvatar } from "@components/atoms"
-import Image from "next/image"
-import React from "react"
+import { MyAvatar, MyText } from "@components/atoms";
+import { localTemp } from "@infra/libs/storage";
+import Image from "next/image";
+import React, { useState } from "react";
 
 const MyHeader = () => {
+  const [showDropdown, setShowDropdown] = useState(false);
+  const { logout } = localTemp.useAuthStore();
   return (
     <div className="flex px-6 py-4 dark:bg-surface justify-between sticky top-0 border-b border-neutral-600 z-40">
       <Image
@@ -16,9 +19,23 @@ const MyHeader = () => {
         className="bg-gray-50 dark:bg-neutral-700 border border-neutral-600 rounded-md w-1/2 px-4"
         placeholder="Search Asset"
       />
-      <MyAvatar type="icon" />
+      <div className="relative">
+        <MyAvatar
+          type="icon"
+          onClick={() => setShowDropdown((prev) => !prev)}
+        />
+        <div
+          className={`h-fit absolute w-40 flex flex-col bg-neutral-700 shadow-2xl rounded-lg right-0 ${
+            showDropdown ? "visible" : "hidden"
+          }`}
+        >
+          <button onClick={logout}>
+            <MyText containerStyle="px-4 py-4 text-left">Logout</MyText>
+          </button>
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default MyHeader
+export default MyHeader;

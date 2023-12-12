@@ -17,12 +17,17 @@ const MyEmptyList: FC<MyEmptyListProps> = ({ onRefresh, description }) => {
         variant="paragraph-sm"
         color="text-neutral-500"
         containerStyle="my-3"
+        testId="description-empty-list"
       >
         {content}
       </MyText>
       <MyButton variant="teriary" onClick={onRefresh} size="small">
         <MyIcon name="redo" fill="primary-300" size={12} />
-        <MyText variant="button-sm" color="text-primary-300">
+        <MyText
+          variant="button-sm"
+          color="text-primary-300"
+          testId="refresh-button-empty-list"
+        >
           Refresh
         </MyText>
       </MyButton>

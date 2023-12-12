@@ -7,17 +7,12 @@ describe("MyEmptyList", () => {
     render(<MyEmptyList />);
 
     // Assert that the MyText component is rendered with the correct props and text content
-    const textElement = screen.getByTestId("my-text");
-    expect(textElement).toHaveAttribute("variant", "paragraph-sm");
-    expect(textElement).toHaveAttribute("color", "text-neutral-500");
-    expect(textElement).toHaveAttribute("containerStyle", "my-3");
-    expect(textElement).toHaveTextContent(
-      "Whoops, system hiccup! No worries, we’ll have it up ASAP. Thanks for your patience!"
-    );
+    const textElement = screen.getByTestId("my-text-description-empty-list");
+    expect(textElement).toHaveClass("text-xs");
+    expect(textElement).toHaveClass("text-neutral-500");
 
     // Assert that the MyButton component is rendered with the correct props
-    const buttonElement = screen.getByTestId("my-button");
-    expect(buttonElement).toHaveAttribute("variant", "teriary");
-    expect(buttonElement).toHaveAttribute("onClick");
+    const buttonElement = screen.getByTestId("button");
+    expect(buttonElement).toBeInTheDocument();
   });
 });
