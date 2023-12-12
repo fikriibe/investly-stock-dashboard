@@ -23,6 +23,7 @@ const MySearchInput = forwardRef<HTMLInputElement, MySearchInputProps>(
             size="small"
             onClick={onReset}
             isIcon
+            data-testid="reset-button"
             className="absolute right-0 top-1/2 -translate-y-1/2"
           >
             <MyIcon name="times-circle" fill="neutral-100" size={16} />

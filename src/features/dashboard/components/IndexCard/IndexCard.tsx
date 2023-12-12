@@ -3,28 +3,25 @@ import { MyIcon, MyText } from "@components/atoms";
 import { MyChart } from "@components/molecules/chart";
 import { config } from "./config";
 import { SeriesOptionsType } from "highcharts";
-import { TimeSeriesDataPoint } from "@type/general";
+import { WatchlistServiceType } from "@infra/services/watchlist/type";
 
-interface IndexCardProp {
+interface IndexCardProp extends WatchlistServiceType.IndexItem {
   containerStyle?: string;
-  timeSeries?: TimeSeriesDataPoint[];
-  name?: string;
-  price?: string;
-  priceMovement?: string;
-  id?: string;
-  onDelete?: (id: string) => void;
+  onDelete?: (id: string, type?: "add" | "remove") => void;
   // TODO: ADJUST TYPE WHEN API READY
 }
 
 const IndexCard: FC<IndexCardProp> = ({
   containerStyle,
-  timeSeries,
-  name = "USD to EUR",
-  price = 0,
-  priceMovement = 0,
-  id,
+  change = 0,
+  change_percentage = 0,
+  code,
+  chart,
   onDelete,
 }) => {
+  const timeSeries = useMemo(() => {
+    return chart?.map((item) => [item.date, item.price]);
+  }, [chart]);
   const options = useMemo(() => {
     return {
       ...config,
@@ -40,8 +37,8 @@ const IndexCard: FC<IndexCardProp> = ({
   }, [timeSeries]);
 
   const handleDelete = useCallback(() => {
-    onDelete?.(id ?? "");
-  }, [id, onDelete]);
+    onDelete?.(code ?? "", "remove");
+  }, [code, onDelete]);
 
   return (
     <div
@@ -54,10 +51,10 @@ const IndexCard: FC<IndexCardProp> = ({
         <MyIcon name="times" size={12} fill="neutral-400" />
       </button>
       <div>
-        <MyText variant="paragraph-md">{name}</MyText>
-        <MyText variant="heading-md">{price}</MyText>
+        <MyText variant="paragraph-md">{code}</MyText>
+        <MyText variant="heading-md">{change}</MyText>
         <MyText variant="paragraph-md" color="text-success-300">
-          {priceMovement}
+          {change_percentage}
         </MyText>
       </div>
       <MyChart

@@ -1,29 +1,29 @@
-import React, { FC, useMemo } from "react"
-import MyIcon, { IconName } from "../MyIcon/MyIcon"
-import { MyText } from ".."
-import { TWColor, TextVariant } from "@type/general"
+import React, { FC, useMemo } from "react";
+import MyIcon, { IconName } from "../MyIcon/MyIcon";
+import { MyText } from "..";
+import { TWColor, TextVariant } from "@type/general";
 
-type FilterSize = "sm" | "md"
+type FilterSize = "sm" | "md";
 
 interface MyFilterProps {
-  active?: boolean
-  disabled?: boolean
-  size?: FilterSize
-  onClick?: () => void
-  children?: React.ReactNode | string
-  leftIcon?: IconName
-  rightIcon?: IconName
+  active?: boolean;
+  disabled?: boolean;
+  size?: FilterSize;
+  onClick?: () => void;
+  children?: React.ReactNode | string;
+  leftIcon?: IconName;
+  rightIcon?: IconName;
 }
 
 const EnumIconSize: Record<FilterSize, number> = {
   sm: 12,
   md: 16,
-}
+};
 
 const EnumTextVariant: Record<FilterSize, TextVariant> = {
   sm: "heading-sm",
   md: "heading-xs",
-}
+};
 
 const EnumStyle = {
   active: {
@@ -47,7 +47,7 @@ const EnumStyle = {
       containerStyle: "bg-neutral-100 border border-neutral-400",
     },
   },
-}
+};
 
 const MyFilter: FC<MyFilterProps> = ({
   children,
@@ -58,12 +58,12 @@ const MyFilter: FC<MyFilterProps> = ({
   disabled,
   onClick,
 }) => {
-  const state = active ? "active" : "inactive"
-  const disabledState = disabled ? "disabled" : "enabled"
-  const textVariant = EnumTextVariant[size ?? "md"]
-  const textColor = EnumStyle[state][disabledState].textColor as TWColor
-  const containerStyle = EnumStyle[state][disabledState].containerStyle
-  const withIcon = leftIcon || rightIcon
+  const state = active ? "active" : "inactive";
+  const disabledState = disabled ? "disabled" : "enabled";
+  const textVariant = EnumTextVariant[size ?? "md"];
+  const textColor = EnumStyle[state][disabledState].textColor as TWColor;
+  const containerStyle = EnumStyle[state][disabledState].containerStyle;
+  const withIcon = leftIcon || rightIcon;
 
   const content = useMemo(() => {
     if (typeof children === "string") {
@@ -93,9 +93,9 @@ const MyFilter: FC<MyFilterProps> = ({
             />
           )}
         </div>
-      )
+      );
     }
-    return children
+    return children;
   }, [
     children,
     containerStyle,
@@ -104,14 +104,13 @@ const MyFilter: FC<MyFilterProps> = ({
     size,
     textColor,
     textVariant,
-    withIcon,
-  ])
+  ]);
 
   return (
     <button data-testid="my-filter" onClick={onClick} disabled={disabled}>
       {content}
     </button>
-  )
-}
+  );
+};
 
-export default MyFilter
+export default MyFilter;

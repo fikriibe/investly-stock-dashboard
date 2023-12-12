@@ -54,7 +54,9 @@ export type IconName =
   | "redo"
   | "wind"
   | "eye"
-  | "eye-slash";
+  | "eye-slash"
+  | "wind"
+  | "redo";
 
 interface MyIconProp extends SVGProps<SVGElement> {
   name: IconName;

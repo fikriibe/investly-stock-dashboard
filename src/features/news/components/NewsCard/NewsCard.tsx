@@ -1,33 +1,20 @@
-import React, { FC, useMemo } from "react"
-import { MyBadge, MyText } from "@components/atoms"
-import Image from "next/image"
-import { shortMonth } from "@utils/dateFormat"
-import { fixNumber } from "@utils/numberFormat"
-import { TWColor } from "@type/general"
-import Link from "next/link"
+import React, { FC, useMemo } from "react";
+import { MyBadge, MyText } from "@components/atoms";
+import Image from "next/image";
+import { findTimeDiff, shortMonth } from "@utils/dateFormat";
+import { fixNumber } from "@utils/numberFormat";
+import { TWColor } from "@type/general";
+import Link from "next/link";
+import { NewsServiceType } from "@infra/services/news/type";
 
-type TagProps = {
-  code: string
-  change_percentage: number
-}
-
-interface NewsCardProps {
-  title: string
-  description: string
-  source: string
-  link: string
-  image: string
-  published_date: string
-  tag: {
-    stock: TagProps[] | []
-  }
-  className?: string
+interface NewsCardProps extends NewsServiceType.NewsItem {
+  className?: string;
 }
 
 const NewsCard: FC<NewsCardProps> = ({
   title,
-  description,
-  source,
+  desc,
+  site_name,
   published_date,
   image,
   tag,
@@ -55,10 +42,18 @@ const NewsCard: FC<NewsCardProps> = ({
             </MyBadge>
           ))}
         </div>
-      )
+      );
     }
-    return <></>
-  }, [tag?.stock])
+    return <></>;
+  }, [tag?.stock]);
+
+  const renderDate = useMemo(() => {
+    const timeDiff = findTimeDiff(published_date);
+    return timeDiff < 24
+      ? `${timeDiff} jam yang lalu`
+      : shortMonth(published_date);
+  }, [published_date]);
+
   return (
     <Link href={link} rel="noopener noreferrer" target="_blank">
       <div
@@ -79,13 +74,13 @@ const NewsCard: FC<NewsCardProps> = ({
               color="text-neutral-400"
               textClass="line-clamp-2"
             >
-              {description}
+              {desc}
             </MyText>
           </div>
           <div className="flex-row flex items-center mt-4">
-            <MyText variant="paragraph-sm">{source}</MyText>
+            <MyText variant="paragraph-sm">{site_name}</MyText>
             <div className="h-1 w-1 rounded-full flex mr-2 ml-2 bg-gray-400" />
-            <MyText variant="paragraph-sm">{shortMonth(published_date)}</MyText>
+            <MyText variant="paragraph-sm">{renderDate}</MyText>
           </div>
           {renderTag}
         </div>
@@ -99,23 +94,26 @@ const NewsCard: FC<NewsCardProps> = ({
         </div>
       </div>
     </Link>
-  )
-}
+  );
+};
 
 const formatValue = (value: number) => {
-  let color: `text-${TWColor}` = "text-neutral-300"
-  let formatedValue: string = "0"
+  let color: `text-${TWColor}` = "text-neutral-300";
+  let formatedValue: string = "0";
   if (value > 0) {
-    color = "text-success-300"
-    formatedValue = `+${value}%`
+    color = "text-success-300";
+    formatedValue = `+${value}%`;
+  } else if (value < 0) {
+    color = "text-error-300";
+    formatedValue = `${value}%`;
   } else {
-    color = "text-error-300"
-    formatedValue = `${value}%`
+    color = "text-neutral-100";
+    formatedValue = `${value}%`;
   }
   return {
     color,
     formatedValue,
-  }
-}
+  };
+};
 
-export default NewsCard
+export default NewsCard;
