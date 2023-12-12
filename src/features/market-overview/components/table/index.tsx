@@ -36,7 +36,7 @@ const MarketOverviewTable: FC<Props> = ({
     (column: MyTableColumn<MarketOverviewItem>[]) => {
       if (isError) {
         return (
-          <div className="flex flex-col items-center gap-3 my-12">
+          <div className="flex flex-col items-center gap-3 my-[60px]">
             <MyIcon name="wind" width={32} height={32} fill="white" />
             <MyText variant="paragraph-sm">
               Whoops, system hiccup! No worries, we’ll have it up ASAP. Thanks
