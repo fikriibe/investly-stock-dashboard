@@ -8,6 +8,12 @@ import {
   AppUseInfiniteQueryOptions,
 } from "@infra/types";
 import { API_URL } from "@infra/config";
+import { InvestlyApiResponse } from "@type/api";
+import { UserAccountServiceType } from "@infra/services/user-account/type";
+import EventEmitter from "events";
+import { ROUTES } from "src/routes";
+
+const emitter = new EventEmitter();
 
 type Config = {
   authService: AuthService;
@@ -28,25 +34,68 @@ export abstract class HttpBaseClient {
   protected client: AxiosInstance;
   private _baseUrl: string;
   public authService: AuthService;
+  private _isGetNewToken: boolean;
 
   constructor(config: Config) {
     this.client = axios.create({});
     this._baseUrl = `${API_URL}${config.baseUrl ?? ""}`;
-
+    this._isGetNewToken = false;
     this.authService = config.authService;
     this._initializeRequestInterceptor();
     this._initializeResponseInterceptor();
+  }
+
+  private async _getNewToken() {
+    this._isGetNewToken = true;
+    try {
+      const refresh_token = await this.authService.getRefreshToken();
+      const response = await this.post<
+        InvestlyApiResponse<UserAccountServiceType.UserCredential>
+      >("" /** url refresh token */, { refresh_token });
+
+      this.authService.setCredential(response.data);
+      emitter.emit("FINISH-GET-TOKEN", true);
+    } catch (e) {
+      emitter.emit("FINISH-GET-TOKEN", false);
+      this.authService.removeCredential();
+      // TODO: NEED TEST
+      window.location.href = ROUTES.LOGIN;
+    } finally {
+      this._isGetNewToken = false;
+    }
   }
 
   private _initializeRequestInterceptor() {
     this.client.interceptors.request.use(
       // @ts-ignore
       async (config) => {
-        const accessToken = await this.authService.getToken();
         const url = config.url;
         const params = config.params;
         const data = config.data;
         const timeout = config.timeout || 15000;
+        const expiredAt = (await this.authService.getExpiredAt()) ?? "";
+
+        //#region get refresh token
+        if (
+          !url?.includes("refresh-token") &&
+          new Date().getTime() >= new Date(expiredAt).getTime()
+        ) {
+          try {
+            if (!this._isGetNewToken) {
+              this._getNewToken();
+            } else {
+              await new Promise((resolve, reject) =>
+                emitter.addListener("FINISH-GET-TOKEN", (status) =>
+                  status ? resolve("") : reject()
+                )
+              );
+            }
+          } catch (err) {}
+        }
+        //#endregion
+
+        // GET TOKEN
+        const accessToken = await this.authService.getToken();
 
         return {
           ...config,
