@@ -51,6 +51,8 @@ export type IconName =
   | "user"
   | "instagram"
   | "linkedin"
+  | "redo"
+  | "wind"
   | "eye"
   | "eye-slash"
   | "wind"
@@ -111,6 +113,8 @@ const EnumIcon: Record<IconName, React.FC> = {
   user: require("./Icons/IcUser").default,
   instagram: require("./Icons/IcInstagram").default,
   linkedin: require("./Icons/IcLinkedIn").default,
+  redo: require("./Icons/IcRedo").default,
+  wind: require("./Icons/IcWind").default,
   eye: require("./Icons/IcEye").default,
   "eye-slash": require("./Icons/IcEyeSlash").default,
   wind: require("./Icons/IcWind").default,

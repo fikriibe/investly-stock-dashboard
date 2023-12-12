@@ -3,6 +3,7 @@ import { storage } from "@infra/libs/storage/localPersist/handler";
 import { UserAccountService } from "./user-account";
 import { NewsService } from "./news";
 import { WatchlistService } from "./watchlist";
+import { StockService } from "./stock";
 
 const authService = new AuthService(storage);
 
@@ -18,4 +19,15 @@ const watchListService = new WatchlistService({
   authService,
 });
 
-export { authService, userAccountService, newsService, watchListService };
+const stockService = new StockService({
+  authService,
+  baseUrl: "v1/stock/",
+});
+
+export {
+  authService,
+  userAccountService,
+  newsService,
+  watchListService,
+  stockService,
+};

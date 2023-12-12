@@ -11,3 +11,8 @@ export interface InvestlyApiResponse<D = any, M = undefined> {
   meta: M;
   data: D;
 }
+
+export interface InvestlyRequestPagination {
+  perpage: number;
+  page: number;
+}
