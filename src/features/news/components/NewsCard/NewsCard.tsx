@@ -2,10 +2,10 @@ import React, { FC, useMemo } from "react";
 import { MyBadge, MyText } from "@components/atoms";
 import Image from "next/image";
 import { findTimeDiff, shortMonth } from "@utils/dateFormat";
-import { fixNumber } from "@utils/numberFormat";
 import { TWColor } from "@type/general";
 import Link from "next/link";
 import { NewsServiceType } from "@infra/services/news/type";
+import { formatNumber } from "@utils/string";
 
 interface NewsCardProps extends NewsServiceType.NewsItem {
   className?: string;
@@ -34,7 +34,7 @@ const NewsCard: FC<NewsCardProps> = ({
                   color={formatValue(change_percentage).color}
                 >
                   {
-                    formatValue(Number(fixNumber(change_percentage, 2)))
+                    formatValue(Number(formatNumber(change_percentage)))
                       .formatedValue
                   }
                 </MyText>

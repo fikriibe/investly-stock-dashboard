@@ -2,6 +2,9 @@ import { watchListService } from "@infra/services";
 import { useMemo, useState, useCallback, useEffect } from "react";
 import { toast } from "react-toastify";
 import useWatchlist from "./useWatchlist";
+import { useQueryClient } from "@tanstack/react-query";
+import { API_URL } from "@infra/config";
+import { WatchlistServiceType } from "@infra/services/watchlist/type";
 export default function usePopupIndex({
   closePopup,
 }: {
@@ -9,6 +12,12 @@ export default function usePopupIndex({
 }) {
   const [selectedIndex, setSelectedIndex] = useState<string[]>([]);
   const [keyword, setKeyword] = useState<string>();
+  const queryClient = useQueryClient();
+  const currentList =
+    queryClient.getQueryData<WatchlistServiceType.WatchList.Response>([
+      `Q_${API_URL}_watch-list`,
+      {},
+    ]);
 
   const onSuccess = () => {
     setKeyword("");
@@ -24,11 +33,14 @@ export default function usePopupIndex({
     addOrRemoveIndex(selectedIndex[0], "add");
   };
 
-  const { refetch: searchIndex, data: searchIndexResult } =
-    watchListService.searchIndex.query(
-      { q: keyword, type: "INDEX" },
-      { enabled: false }
-    );
+  const {
+    refetch: searchIndex,
+    data: searchIndexResult,
+    isFetching,
+  } = watchListService.searchIndex.query(
+    { q: keyword, type: "INDEX" },
+    { enabled: false }
+  );
 
   const getStateSelected = useCallback(
     (code: string) => {
@@ -43,6 +55,10 @@ export default function usePopupIndex({
         setSelectedIndex((prev) => prev.filter((item) => item !== code));
         return;
       }
+      if (currentList?.data.find((item) => item?.code === code)) {
+        toast.info("Already added to watchlist");
+        return;
+      }
       setSelectedIndex((prev) => {
         //TODO: IF LATER CAN ADD MULTIPLE INDEX, REMOVE THIS CONDITION
         if (prev.length === 1) {
@@ -52,7 +68,7 @@ export default function usePopupIndex({
         return [...prev, code];
       });
     },
-    [getStateSelected]
+    [currentList?.data, getStateSelected]
   );
 
   const isButtonSaveValid = useMemo(
@@ -69,6 +85,7 @@ export default function usePopupIndex({
   return {
     isButtonSaveValid,
     loadingSaveWatchlist,
+    isFetching,
     actionItemIndex,
     searchIndexResult,
     saveAddedIndex,

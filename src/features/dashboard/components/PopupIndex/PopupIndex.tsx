@@ -13,15 +13,10 @@ interface FormData {
 
 interface PopupIndexProps {
   className?: string;
-  isLoading?: boolean;
   onCancel?: () => void;
 }
 
-const PopupIndex: FC<PopupIndexProps> = ({
-  className,
-  isLoading,
-  onCancel,
-}) => {
+const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
   const {
     actionItemIndex,
     saveAddedIndex,
@@ -29,6 +24,7 @@ const PopupIndex: FC<PopupIndexProps> = ({
     isButtonSaveValid,
     setKeyword,
     searchIndexResult,
+    isFetching,
   } = usePopupIndex({
     closePopup: onCancel,
   });
@@ -43,8 +39,12 @@ const PopupIndex: FC<PopupIndexProps> = ({
   });
 
   const searchContent = useMemo(() => {
-    if (isLoading) {
-      return <Spinner data-testid="spinner-button" color="success" size="md" />;
+    if (isFetching) {
+      return (
+        <div className="w-full items-center flex justify-center py-3">
+          <Spinner data-testid="spinner-button" color="purple" size="md" />;
+        </div>
+      );
     }
     if (!!searchIndexResult?.data.length) {
       return (
@@ -66,7 +66,7 @@ const PopupIndex: FC<PopupIndexProps> = ({
       );
     }
     return <></>;
-  }, [isLoading, searchIndexResult, getStateSelected, actionItemIndex]);
+  }, [isFetching, searchIndexResult?.data, getStateSelected, actionItemIndex]);
 
   useEffect(() => {
     const debouncedCb = debounce((formValue) => {
