@@ -34,7 +34,7 @@ export namespace StockType {
         "10y": number;
         max: number;
       };
-      incomeStatement: {
+      income_statement: {
         revenue: number;
         revenue_growth: number;
         gross_profit: number;
