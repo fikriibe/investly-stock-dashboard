@@ -64,7 +64,7 @@ const MarketOverviewTable: FC<Props> = ({
       className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
       data={[
         {
-          title: "OverView",
+          title: "Overview",
           children: renderTable(marketOverColumn.overview),
         },
         {
