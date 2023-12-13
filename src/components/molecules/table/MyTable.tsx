@@ -7,11 +7,13 @@ import {
   myTableCreateTemplate,
   myTableGenerateStyleColumn,
 } from "./config";
+import { useCallback } from "react";
 
 interface Props<T> {
   data: T[];
   columns: MyTableColumn<T>[];
   sorting?: (data: T[], onSort: (data: T[]) => void) => void;
+  isLoading?: boolean;
 
   // sorting: {
   //   sort: "asc" | "desc";
@@ -24,6 +26,7 @@ function TableExample<T extends { id: string; [x: string]: any }>({
   data,
   columns,
   sorting,
+  isLoading,
 }: Props<T>) {
   const themes = useTheme({
     HeaderCell: `
@@ -77,11 +80,21 @@ function TableExample<T extends { id: string; [x: string]: any }>({
     }
   );
 
-  const _columns = columns.map(({ width, onSort, label, ...other }) => ({
-    ...other,
-    label,
-    sort: !!onSort ? { sortKey: label } : undefined,
-  }));
+  const renderLoading = useCallback(
+    () => (
+      <div className="animate-pulse w-full h-5 rounded-sm bg-neutral-300" />
+    ),
+    []
+  );
+
+  const _columns = columns.map(
+    ({ width, onSort, label, renderCell, ...other }) => ({
+      ...other,
+      label,
+      sort: !!onSort ? { sortKey: label } : undefined,
+      renderCell: isLoading ? renderLoading : renderCell,
+    })
+  );
 
   return (
     <div

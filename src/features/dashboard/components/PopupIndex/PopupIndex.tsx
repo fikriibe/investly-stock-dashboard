@@ -13,26 +13,25 @@ interface FormData {
 
 interface PopupIndexProps {
   className?: string;
-  // TODO: CHANGE INDEXES TYPE
-  searchedIndexes?: any[];
   isLoading?: boolean;
   onCancel?: () => void;
-  onDebounce?: (index: string) => void;
 }
 
 const PopupIndex: FC<PopupIndexProps> = ({
   className,
   isLoading,
-  searchedIndexes,
   onCancel,
-  onDebounce,
 }) => {
   const {
     actionItemIndex,
     saveAddedIndex,
     getStateSelected,
     isButtonSaveValid,
-  } = usePopupIndex();
+    setKeyword,
+    searchIndexResult,
+  } = usePopupIndex({
+    closePopup: onCancel,
+  });
 
   const {
     register,
@@ -47,11 +46,11 @@ const PopupIndex: FC<PopupIndexProps> = ({
     if (isLoading) {
       return <Spinner data-testid="spinner-button" color="success" size="md" />;
     }
-    if (!!searchedIndexes?.length) {
+    if (!!searchIndexResult?.data.length) {
       return (
         <div className="flex flex-col gap-3 w-full border-b border-neutral-600 py-4">
-          {searchedIndexes?.map(({ name, code, id }, idx) => {
-            const isSelected = getStateSelected(id);
+          {searchIndexResult?.data.map(({ name, code, id }, idx) => {
+            const isSelected = getStateSelected(code);
             return (
               <IndexAddItem
                 key={idx}
@@ -67,19 +66,19 @@ const PopupIndex: FC<PopupIndexProps> = ({
       );
     }
     return <></>;
-  }, [isLoading, searchedIndexes, getStateSelected, actionItemIndex]);
+  }, [isLoading, searchIndexResult, getStateSelected, actionItemIndex]);
 
   useEffect(() => {
     const debouncedCb = debounce((formValue) => {
       if (formValue["searchIndex"]) {
-        onDebounce?.(formValue["searchIndex"]);
+        setKeyword(formValue["searchIndex"]);
       }
     }, 1000);
 
     const subscription = watch(debouncedCb);
 
     return () => subscription.unsubscribe();
-  }, [onDebounce, watch]);
+  }, [setKeyword, watch]);
 
   return (
     <div
