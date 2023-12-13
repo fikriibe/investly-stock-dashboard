@@ -48,10 +48,10 @@ export abstract class HttpBaseClient {
   private async _getNewToken() {
     this._isGetNewToken = true;
     try {
-      const refresh_token = await this.authService.getRefreshToken();
+      const refresh_token = this.authService.getRefreshToken();
       const response = await this.post<
         InvestlyApiResponse<UserAccountServiceType.UserCredential>
-      >("" /** url refresh token */, { refresh_token });
+      >("v1/refresh-token", { refresh_token }, { baseURL: API_URL });
 
       this.authService.setCredential(response.data);
       emitter.emit("FINISH-GET-TOKEN", true);
@@ -82,7 +82,7 @@ export abstract class HttpBaseClient {
         ) {
           try {
             if (!this._isGetNewToken) {
-              this._getNewToken();
+              await this._getNewToken();
             } else {
               await new Promise((resolve, reject) =>
                 emitter.addListener("FINISH-GET-TOKEN", (status) =>
@@ -155,7 +155,7 @@ export abstract class HttpBaseClient {
     data?: unknown,
     config?: RequestConfig
   ): Promise<T> {
-    const url = this.createUrl(this._baseUrl, path);
+    const url = this.createUrl(config?.baseURL ?? this._baseUrl, path);
     return this.client.post(url, data, config);
   }
 
