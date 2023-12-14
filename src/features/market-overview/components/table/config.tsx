@@ -41,7 +41,7 @@ function generateSortAndCellPerformance(
   return generateColumnNumber({
     label: `PC ${key.toUpperCase()}`,
     align: "right",
-    selector: (item) => item.performance[key],
+    selector: (item) => item.performance?.[key],
     renderCell: renderCellPercentage,
   });
 }
@@ -76,36 +76,36 @@ const overviewColumn: MyTableColumn<MarketOverviewItem>[] = [
   generateColumnNumber({
     label: "Closed Price",
     align: "right",
-    selector: (item) => item.overview.closed_price,
+    selector: (item) => item.overview?.closed_price,
     renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "Market Cap",
     align: "right",
-    selector: (item) => item.overview.market_cap,
+    selector: (item) => item.overview?.market_cap,
     renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "PC 1D",
     align: "right",
-    selector: (item) => item.overview.change_percentage,
+    selector: (item) => item.overview?.change_percentage,
     renderCell: renderCellPercentage,
   }),
   generateColumnNumber({
     label: "Volume 1D",
     align: "right",
-    selector: (item) => item.overview.volume,
+    selector: (item) => item.overview?.volume,
     renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "PE",
     align: "right",
-    selector: (item) => item.overview.pe,
+    selector: (item) => item.overview?.pe,
     renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
   }),
   {
     label: "Sector",
-    renderCell: (item) => <MyText>{item.overview.sector}</MyText>,
+    renderCell: (item) => <MyText>{item.overview?.sector}</MyText>,
   },
 ];
 
@@ -114,7 +114,7 @@ const performanceColumn: MyTableColumn<MarketOverviewItem>[] = [
   generateColumnNumber({
     label: "Price",
     align: "right",
-    selector: (item) => item.performance.price,
+    selector: (item) => item.performance?.price,
     renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
   }),
   generateSortAndCellPerformance("1d"),
@@ -186,37 +186,37 @@ const valuationColumn: MyTableColumn<MarketOverviewItem>[] = [
   generateColumnNumber({
     label: "PEG",
     align: "right",
-    selector: (item) => item.valuation.peg,
+    selector: (item) => item.valuation?.peg,
     renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
   }),
   generateColumnNumber({
     label: "PS",
     align: "right",
-    selector: (item) => item.valuation.ps,
+    selector: (item) => item.valuation?.ps,
     renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
   }),
   generateColumnNumber({
     label: "PB",
     align: "right",
-    selector: (item) => item.valuation.pb,
+    selector: (item) => item.valuation?.pb,
     renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
   }),
   generateColumnNumber({
     label: "PCF",
     align: "right",
-    selector: (item) => item.valuation.pcf,
+    selector: (item) => item.valuation?.pcf,
     renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
   }),
   generateColumnNumber({
     label: "PFCF",
     align: "right",
-    selector: (item) => item.valuation.pfcf,
+    selector: (item) => item.valuation?.pfcf,
     renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
   }),
   generateColumnNumber({
     label: "Enterprise Value",
     align: "right",
-    selector: (item) => item.valuation.enterprise_value,
+    selector: (item) => item.valuation?.enterprise_value,
     renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
   }),
 ];
