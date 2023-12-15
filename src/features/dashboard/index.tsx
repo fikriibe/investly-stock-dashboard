@@ -1,8 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { WatchList } from "./components/WatchList";
-import { localTemp } from "@infra/libs/storage";
 import { MyButton, MyDivider, MyText } from "@components/atoms";
-import { NewsList } from "@features/news/components";
 import { PopupIndex } from "./components/PopupIndex";
 import { useNews } from "@features/news/hooks";
 import { watchListService } from "@infra/services";
@@ -10,10 +7,34 @@ import useWatchlist from "./hooks/useWatchlist";
 import { stockService } from "@infra/services";
 import { ROUTES } from "src/routes";
 import dynamic from "next/dynamic";
+
+const LazyLoading = () => <div className="text-center">loading...</div>;
+
 const MarketOverviewTable = dynamic(
   () => import("@features/market-overview/components/table"),
-  { loading: () => <div className="text-center">loading...</div> }
+  { loading: () => <LazyLoading /> }
 );
+
+const WatchListLazy = dynamic(
+  () => import("./components/WatchList/WatchList"),
+  {
+    loading: () => <LazyLoading />,
+  }
+);
+
+const NewsListLazy = dynamic(
+  () => import("@features/news/components/NewsList/NewsList"),
+  {
+    loading: () => <LazyLoading />,
+  }
+);
+// TODO: ACTIVATE CODE WHEN TOP GAINERS ARE READY
+// const TopGainerLoserLazy = dynamic(
+//   () => import("./components/TopGainerLoser/TopGainerLoser"),
+//   {
+//     loading: () => <LazyLoading />,
+//   }
+// );
 
 const Dashboard = () => {
   const [showEditModal, setShowEditModal] = useState(false);
@@ -50,7 +71,7 @@ const Dashboard = () => {
       <div className="w-full max-w-[1232px] self-center relative flex">
         {renderPopupEdit}
       </div>
-      <WatchList
+      <WatchListLazy
         data={watchList?.data}
         isLoading={watchlistLoading}
         onEditClicked={onEdit}
@@ -59,7 +80,7 @@ const Dashboard = () => {
       />
       <MyDivider className="mt-6" />
       <div className="grid grid-cols-2 gap-6 my-6 w-full h-fit max-w-[1232px] items-start self-center">
-        <NewsList
+        <NewsListLazy
           news={newsData?.data}
           isLoading={newsLoading}
           showButton={true}
@@ -87,6 +108,17 @@ const Dashboard = () => {
               refetch={refetch}
             />
           </div>
+          {/* TODO: ÁCTIVATE CODE WHEN TOP GAINERS READY */}
+          {/* <div className="border border-neutral-600 rounded-lg mt-4">
+            <MyText
+              variant="heading-md"
+              color="text-neutral-100"
+              containerStyle="px-4 pt-4 mb-1"
+            >
+              Top gainers & losers
+            </MyText>
+            <TopGainerLoserLazy data={[]} isLoading={false} />
+          </div> */}
         </div>
       </div>
     </div>

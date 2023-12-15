@@ -60,4 +60,13 @@ export namespace StockType {
       meta: InvestlyApiMeta;
     }
   }
+
+  export namespace TopGainerLoserType {
+    export interface Item {
+      id: string;
+      code: string;
+      name: string;
+      change_percentage: number;
+    }
+  }
 }
