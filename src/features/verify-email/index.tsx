@@ -1,4 +1,5 @@
 import { MyButton, MyText } from "@components/atoms";
+import { HttpResponseError } from "@infra/libs/http-base-service";
 import { authService, userAccountService } from "@infra/services";
 import { useRouter } from "next/router";
 import { memo, useEffect } from "react";
@@ -13,7 +14,15 @@ const NeedVerification = () => {
     }
   );
   const { query, replace } = useRouter();
-  const { mutate, isLoading } = userAccountService.verification.mutation();
+  const { mutate, isLoading } = userAccountService.verification.mutation({
+    onError: (error) => {
+      const { response } = error as HttpResponseError<string>;
+      if (response?.data.messages === "email sudah diverifikasi") {
+        return;
+      }
+      toast.error(response?.data.messages ?? "");
+    },
+  });
   const resend = userAccountService.resend.mutation({
     onSuccess: ({ messages }) =>
       toast.success(messages || "Success resend email"),

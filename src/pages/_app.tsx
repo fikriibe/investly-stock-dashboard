@@ -42,7 +42,7 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
 
   return (
     <>
-      {isLogin && pathname !== ROUTES.VERIFY_EMAIL ? (
+      {isLogin ? (
         <MyLayoutUser {...pageProps}>
           <Component {...pageProps} />
         </MyLayoutUser>
