@@ -6,6 +6,7 @@ export namespace WatchlistServiceType {
     name: string;
     change: number;
     change_percentage: number;
+    price: number;
     chart: { date: string; price: number }[];
   }
 

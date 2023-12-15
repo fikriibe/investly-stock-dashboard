@@ -2,8 +2,9 @@ import React, { FC, useMemo, useCallback } from "react";
 import { MyIcon, MyText } from "@components/atoms";
 import { MyChart } from "@components/molecules/chart";
 import { config } from "./config";
-import { SeriesOptionsType } from "highcharts";
 import { WatchlistServiceType } from "@infra/services/watchlist/type";
+import { formatNumber, formatSymbolPercentage } from "@utils/string";
+import { getColorForValue } from "@utils/color";
 
 interface IndexCardProp extends WatchlistServiceType.IndexItem {
   containerStyle?: string;
@@ -17,24 +18,19 @@ const IndexCard: FC<IndexCardProp> = ({
   change_percentage = 0,
   code,
   chart,
+  price,
   onDelete,
 }) => {
   const timeSeries = useMemo(() => {
     return chart?.map((item) => [item.date, item.price]);
   }, [chart]);
   const options = useMemo(() => {
+    const chartColor = change >= 0 ? "success-300" : "error-300";
+    const gradation = change >= 0 ? "success-700" : "error-700";
     return {
-      ...config,
-      series: [
-        {
-          type: "area",
-          name: "USD to EUR",
-          data: timeSeries,
-          color: "#8DE4C7",
-        },
-      ] as SeriesOptionsType[],
+      ...config(timeSeries, gradation, chartColor),
     };
-  }, [timeSeries]);
+  }, [change, timeSeries]);
 
   const handleDelete = useCallback(() => {
     onDelete?.(code ?? "", "remove");
@@ -52,14 +48,16 @@ const IndexCard: FC<IndexCardProp> = ({
       </button>
       <div>
         <MyText variant="paragraph-md">{code}</MyText>
-        <MyText variant="heading-md">{change}</MyText>
-        <MyText variant="paragraph-md" color="text-success-300">
-          {change_percentage}
+        <MyText variant="heading-md">{formatNumber(price)}</MyText>
+        <MyText variant="paragraph-md" color={getColorForValue(change)}>
+          {`${formatNumber(change)} (${formatSymbolPercentage(
+            change_percentage
+          )})`}
         </MyText>
       </div>
       <MyChart
         id="chart-index-card"
-        className="h-16 w-24 flex"
+        className="h-16 w-20 flex"
         options={options}
       />
     </div>

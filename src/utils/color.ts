@@ -1,5 +1,5 @@
 import colors from "@styles/colors";
-import { ColorVariant, ColorWeight } from "@type/general";
+import { ColorVariant, ColorWeight, TWColor } from "@type/general";
 
 export function getTwColor(color?: string) {
   if (!color) {
@@ -12,4 +12,13 @@ export function getTwColor(color?: string) {
   }
 
   return color;
+}
+
+export function getColorForValue(val?: number) {
+  if (val) {
+    return val < 0
+      ? "text-error-300"
+      : ("text-success-300" as `text-${TWColor}`);
+  }
+  return "text-neutral-100" as `text-${TWColor}`;
 }
