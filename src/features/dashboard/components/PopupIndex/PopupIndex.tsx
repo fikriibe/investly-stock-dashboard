@@ -25,10 +25,10 @@ const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
     setKeyword,
     searchIndexResult,
     isFetching,
+    keyword,
   } = usePopupIndex({
     closePopup: onCancel,
   });
-
   const {
     register,
     watch,
@@ -65,13 +65,31 @@ const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
         </div>
       );
     }
+    if (!searchIndexResult?.data.length && keyword && !isFetching) {
+      return (
+        <MyText
+          variant="special-md"
+          containerStyle="py-4 border-b border-neutral-600"
+        >
+          ⚠️ Index not found. Please check the name and try again.
+        </MyText>
+      );
+    }
     return <></>;
-  }, [isFetching, searchIndexResult?.data, getStateSelected, actionItemIndex]);
+  }, [
+    isFetching,
+    searchIndexResult?.data,
+    keyword,
+    getStateSelected,
+    actionItemIndex,
+  ]);
 
   useEffect(() => {
     const debouncedCb = debounce((formValue) => {
       if (formValue["searchIndex"]) {
         setKeyword(formValue["searchIndex"]);
+      } else {
+        setKeyword("");
       }
     }, 1000);
 
