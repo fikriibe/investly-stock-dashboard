@@ -30,7 +30,7 @@ function TableExample<T extends { id: string; [x: string]: any }>({
 }: Props<T>) {
   const themes = useTheme({
     HeaderCell: `
-      font-family: Inter;
+      font-family: "Inter", sans-serif;
       font-size: 12px;
       font-weight: 400;
       text-align:center;
