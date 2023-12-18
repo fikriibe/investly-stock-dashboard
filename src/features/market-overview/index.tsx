@@ -4,6 +4,8 @@ import { stockService } from "@infra/services";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import { useRef } from "react";
+import { Typograhpy } from "@utils/contants";
+import usePrev from "src/hooks/usePrev";
 const MarketOverviewTable = dynamic(() => import("./components/table"), {
   loading: () => <div className="text-center">loading...</div>,
 });
@@ -19,6 +21,11 @@ const MarketOverview = () => {
       page,
       perpage,
     });
+
+  const lastPage = usePrev(
+    data?.meta.last_page,
+    (val) => typeof val === "number"
+  );
 
   return (
     <div className="max-w-6xl mx-auto mb-[60px]">
@@ -45,7 +52,7 @@ const MarketOverview = () => {
               query: { ...query, perpage: selectRef.current?.value },
             })
           }
-          className="rounded-full fs-12 bg-surface text-white py-1 pl-3 pr-7 ml-2 mr-4"
+          className={`rounded-full fs-12 bg-surface text-white h-full pl-3 pr-7 ml-2 mr-4  ${Typograhpy["button-sm"]}`}
         >
           <option value={10}>10</option>
           <option value={20}>20</option>
@@ -53,7 +60,7 @@ const MarketOverview = () => {
           <option value={50}>50</option>
         </select>
         <MyPagination
-          totalPages={data?.meta.last_page ?? 1}
+          totalPages={lastPage || 1}
           currentPage={page}
           onPageChange={(newPage) =>
             replace({
