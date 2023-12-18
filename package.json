@@ -24,6 +24,7 @@
     "flowbite": "^2.1.1",
     "flowbite-react": "^0.6.4",
     "highcharts": "^11.2.0",
+    "highcharts-more": "^0.1.7",
     "highcharts-react-official": "^3.2.1",
     "jest-environment-jsdom": "^29.7.0",
     "lodash": "^4.17.21",

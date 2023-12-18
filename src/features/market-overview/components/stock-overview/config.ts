@@ -1,0 +1,71 @@
+import { Options, XAxisOptions } from "highcharts";
+
+type Props = {
+  categories: XAxisOptions["categories"];
+  series: Options["series"];
+  width?: number;
+  height?: number;
+};
+
+const getSpiderwebChartOptions = ({
+  categories,
+  series,
+  width,
+  height,
+}: Props) => {
+  return {
+    chart: {
+      polar: true,
+      type: "area",
+      backgroundColor: "transparent",
+      marginLeft: 0,
+      marginRight: 0,
+      width: width ?? 216,
+      height: height ?? 168,
+    },
+    pane: {
+      size: "80%",
+    },
+    xAxis: {
+      categories,
+      labels: {
+        style: {
+          color: "white",
+          fontSize: "8px",
+        },
+      },
+      gridLineColor: "#68686F",
+    },
+    yAxis: {
+      gridLineInterpolation: "circle",
+      lineWidth: 0,
+      min: 0,
+      labels: {
+        enabled: false,
+      },
+      gridLineColor: "#68686F",
+    },
+    series,
+    responsive: {
+      rules: [
+        {
+          condition: {
+            maxWidth: 500,
+          },
+          chartOptions: {
+            legend: {
+              align: "center",
+              verticalAlign: "bottom",
+              layout: "horizontal",
+            },
+            pane: {
+              size: "70%",
+            },
+          },
+        },
+      ],
+    },
+  } as Highcharts.Options;
+};
+
+export default getSpiderwebChartOptions;

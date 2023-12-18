@@ -1,5 +1,6 @@
 import { FC, HTMLAttributes, memo } from "react";
 import Highcharts from "highcharts/highstock";
+import HighchartsMore from "highcharts/highcharts-more";
 import HighchartsReact from "highcharts-react-official";
 import accessibility from "highcharts/modules/accessibility";
 
@@ -26,6 +27,7 @@ export const defaultOptions: Highcharts.Options = {
 
 if (typeof Highcharts === "object") {
   accessibility(Highcharts); // Execute the bell curve module
+  HighchartsMore(Highcharts);
 }
 
 const SDChart: FC<Props> = ({ options, id, className }) => {

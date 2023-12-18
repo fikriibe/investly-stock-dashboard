@@ -1,0 +1,52 @@
+import { MyChart } from "@components/molecules";
+import React, { FC, useMemo } from "react";
+import getSpiderwebChartOptions from "../stock-overview/config";
+import { SeriesOptionsType } from "highcharts";
+import { MyText } from "@components/atoms";
+
+type Props = {
+  categories: string[];
+  data: number[];
+  color?: string;
+  stock?: {
+    name: string;
+    code: string;
+    value: number;
+  };
+};
+
+const CompetitorsChart: FC<Props> = ({ categories, data, stock, color }) => {
+  const seriesOptions = useMemo(
+    () => getSeriesSpiderChart(data, color ?? "blue"),
+    [color, data]
+  );
+  const options = useMemo(
+    () =>
+      getSpiderwebChartOptions({
+        categories,
+        series: [seriesOptions as SeriesOptionsType],
+      }),
+    [categories, seriesOptions]
+  );
+  return (
+    <div className="border border-neutral-500 rounded-[12px] p-4 items-center flex flex-col max-w-[248px]">
+      <MyChart id="spider-web-competitors" options={options} className="mb-3" />
+      <MyText variant="heading-md">{stock?.name ?? "Stock"}</MyText>
+      <MyText variant="heading-md">{stock?.code ?? "Stock"}</MyText>
+      <MyText variant="paragraph-md" color="text-neutral-500">
+        {stock?.value ?? "Stock"}
+      </MyText>
+    </div>
+  );
+};
+
+export function getSeriesSpiderChart(data: number[], color: string) {
+  return {
+    name: "",
+    data,
+    type: "area",
+    color,
+  };
+}
+
+export default CompetitorsChart;
