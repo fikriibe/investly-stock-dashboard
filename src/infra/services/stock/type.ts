@@ -70,6 +70,35 @@ export namespace StockType {
     }
   }
 
+  export namespace Price {
+    export interface Request {
+      code: string;
+    }
+
+    export type Response = InvestlyApiResponse<{
+      stock: {
+        id: string;
+        code: string;
+        name: string;
+        logo_url: string;
+      };
+      price: number;
+      open: number;
+      previous_close: number;
+      change: number;
+      change_percentage: number;
+      day_low: number;
+      day_high: number;
+      year_high: number;
+      year_low: number;
+      market_cap: number;
+      eps: number;
+      pe: number;
+      sector: string;
+      update_at: string;
+    }>;
+  }
+
   export namespace FinancialAsset {
     export interface Item {
       id: string;
