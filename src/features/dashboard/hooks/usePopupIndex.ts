@@ -92,5 +92,6 @@ export default function usePopupIndex({
     getStateSelected,
     searchIndex,
     setKeyword,
+    keyword,
   };
 }
