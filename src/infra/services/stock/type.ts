@@ -61,15 +61,16 @@ export namespace StockType {
     }
   }
 
-  export namespace TopGainerLoserType {
+  export namespace TopGainerLoser {
     export interface Item {
-      id: string;
       code: string;
       name: string;
+      change: number;
       change_percentage: number;
     }
+    export type Request = "top-gainer" | "top-loser";
+    export type Response = InvestlyApiResponse<Item[]>;
   }
-
   export namespace FinancialAsset {
     export interface Item {
       id: string;
