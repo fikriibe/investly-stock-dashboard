@@ -1,6 +1,6 @@
 import { MyButton, MyIcon, MyText } from "@components/atoms";
 import { MyTabs } from "@components/molecules";
-import { MyTable } from "@components/molecules/table";
+import MyTable from "@components/molecules/table";
 import { MyTableColumn } from "@components/molecules/table/config";
 import { StockType } from "@infra/services/stock/type";
 import { getTwColor } from "@utils/color";
