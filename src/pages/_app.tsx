@@ -1,4 +1,3 @@
-import { MyLayoutUser } from "@components/template";
 import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
 import { QueryProvider } from "@infra/queries";
 import { authService } from "@infra/services";
@@ -42,15 +41,7 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
 
   return (
     <>
-      {isLogin ? (
-        <MyLayoutUser {...pageProps}>
-          <Component {...pageProps} />
-        </MyLayoutUser>
-      ) : (
-        <>
-          <Component {...pageProps} />
-        </>
-      )}
+      <Component {...pageProps} />
       <ToastContainer autoClose={2000} />
     </>
   );

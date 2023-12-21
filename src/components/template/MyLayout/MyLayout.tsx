@@ -2,7 +2,7 @@ import { BASE_URL } from "@infra/config";
 import Head from "next/head";
 import { ReactNode, memo } from "react";
 
-interface Props {
+export interface MyLayoutProps {
   children: ReactNode;
   title: string;
   desc: string;
@@ -16,15 +16,12 @@ const MyLayout = ({
   title,
   OgImage,
   type = "website",
-}: Props) => {
+}: MyLayoutProps) => {
   return (
     <div>
       <Head>
         <title>{title}</title>
-        <meta
-          name="description"
-          content={desc}
-        />
+        <meta name="description" content={desc} />
         <meta property="og:title" key="title" content={title} />
         <meta property="og:description" key="description" content={desc} />
         <meta property="og:type" content={type} />

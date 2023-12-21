@@ -1,10 +1,10 @@
-import { MyLayout } from "@components/template"
-import NewsPage from "@features/news"
+import { MyLayoutUser } from "@components/template";
+import NewsPage from "@features/news";
 
 const Page = () => (
-  <MyLayout title="News" desc="News List">
+  <MyLayoutUser title="News" desc="News List">
     <NewsPage />
-  </MyLayout>
-)
+  </MyLayoutUser>
+);
 
-export default Page
+export default Page;
