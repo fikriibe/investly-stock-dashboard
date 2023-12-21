@@ -1,1 +1,2 @@
-export { default as MyTable } from "./MyTable";
+export { default } from "./MyTable";
+export * from "./config";
