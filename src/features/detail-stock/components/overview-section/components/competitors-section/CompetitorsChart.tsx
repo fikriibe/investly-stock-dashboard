@@ -3,6 +3,7 @@ import React, { FC, useMemo } from "react";
 import getSpiderwebChartOptions from "../stock-overview/config";
 import { SeriesOptionsType } from "highcharts";
 import { MyText } from "@components/atoms";
+import { formatNumberShort } from "@utils/string";
 
 type Props = {
   categories: string[];
@@ -33,12 +34,12 @@ const CompetitorsChart: FC<Props> = ({ categories, data, stock, color }) => {
     [categories, seriesOptions]
   );
   return (
-    <div className="border border-neutral-500 rounded-[12px] items-center flex flex-col max-w-[248px]">
+    <div className="border border-neutral-600 rounded-[12px] items-center flex flex-col max-w-[216px] px-4 py-8">
       <MyChart id="spider-web-competitors" options={options} className="mb-3" />
       <MyText variant="heading-md">{stock?.name ?? "Stock"}</MyText>
-      <MyText variant="heading-md">{stock?.code ?? "Stock"}</MyText>
+      <MyText variant="paragraph-md">{stock?.code ?? "Stock"}</MyText>
       <MyText variant="paragraph-md" color="text-neutral-500">
-        {stock?.value ?? "Stock"}
+        Rp{formatNumberShort(stock?.value ?? 0) ?? "0"}
       </MyText>
     </div>
   );

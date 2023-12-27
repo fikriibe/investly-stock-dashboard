@@ -5,7 +5,7 @@ import MyTable from "@components/molecules/table";
 
 const AnalysisRatings = () => {
   return (
-    <div className="border border-neutral-500 rounded-[12px] w-1/2 overflow-hidden">
+    <div className="border border-neutral-600 rounded-[12px] w-1/2 overflow-hidden">
       <div className="p-4 border-b border-neutral-700">
         <MyText variant="heading-md" containerStyle="mb-4">
           Analyst ratings

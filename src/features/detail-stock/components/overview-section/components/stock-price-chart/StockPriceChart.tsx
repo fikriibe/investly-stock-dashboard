@@ -73,12 +73,12 @@ const StockPriceChart: FC<Props> = ({ stockData, priceData }) => {
   }, [timeFilter]);
 
   return (
-    <div className="border border-neutral-500 rounded-[12px] w-full h-fit overflow-hidden">
-      <div className="flex flex-row gap-3 py-4 border-b border-neutral-500 px-4 justify-around mb-4">
+    <div className="border border-neutral-600 rounded-[12px] w-full h-fit overflow-hidden">
+      <div className="flex flex-row gap-3 py-4 border-b border-neutral-600 px-4 justify-around mb-4">
         {filterContent}
       </div>
       <MyChart id="stock-price-chart" options={options} />
-      <div className="grid grid-cols-3 border-t gap-4 border-neutral-500 py-4 mt-4">
+      <div className="grid grid-cols-3 border-t gap-4 border-neutral-600 py-4 mt-4">
         <div className="px-4">
           <InfoItem title={"Prev"} value={prev ?? 0} />
           <InfoItem title={"Last"} value={last ?? 0} />

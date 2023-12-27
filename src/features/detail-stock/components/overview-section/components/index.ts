@@ -3,6 +3,7 @@ import { CompetitorsSection } from "./competitors-section";
 import { StockOverview } from "./stock-overview";
 import { StockPriceChart } from "./stock-price-chart";
 import { HistoryFinance } from "./history-finance";
+import { ExecutiveSection } from "./executive-section";
 
 export {
   AnalysisRating,
@@ -10,4 +11,5 @@ export {
   StockOverview,
   StockPriceChart,
   HistoryFinance,
+  ExecutiveSection,
 };

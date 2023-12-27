@@ -10,13 +10,13 @@ import {
 
 const HistoryFinance = () => {
   return (
-    <div className="border border-neutral-500 rounded-[12px] py-4">
+    <div className="border border-neutral-600 rounded-[12px] py-4">
       <MyText variant="heading-md" containerStyle="px-4">
         History Finance
       </MyText>
       <div className="p-4">
-        <div className="rouned rounded-[12px] border border-neutral-500 overflow-hidden">
-          <div className="p-4 border-b border-neutral-500">
+        <div className="rouned rounded-[12px] border border-neutral-600 overflow-hidden">
+          <div className="p-4 border-b border-neutral-600">
             <MyText variant="heading-md">Income Statement</MyText>
             <MyText
               variant="paragraph-sm"
@@ -33,8 +33,8 @@ const HistoryFinance = () => {
         </div>
       </div>
       <div className="p-4">
-        <div className="rouned rounded-[12px] border border-neutral-500 overflow-hidden">
-          <div className="p-4 border-b border-neutral-500">
+        <div className="rouned rounded-[12px] border border-neutral-600 overflow-hidden">
+          <div className="p-4 border-b border-neutral-600">
             <MyText variant="heading-md">Balance Sheet</MyText>
             <MyText
               variant="paragraph-sm"
@@ -51,8 +51,8 @@ const HistoryFinance = () => {
         </div>
       </div>
       <div className="p-4">
-        <div className="rouned rounded-[12px] border border-neutral-500 overflow-hidden">
-          <div className="p-4 border-b border-neutral-500">
+        <div className="rouned rounded-[12px] border border-neutral-600 overflow-hidden">
+          <div className="p-4 border-b border-neutral-600">
             <MyText variant="heading-md">Cashflow</MyText>
             <MyText
               variant="paragraph-sm"

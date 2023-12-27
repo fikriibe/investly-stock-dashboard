@@ -24,7 +24,7 @@ const getSpiderwebChartOptions = ({
       height: height ?? 168,
     },
     pane: {
-      size: "80%",
+      size: "100%",
     },
     xAxis: {
       categories,
@@ -64,7 +64,7 @@ const getSpiderwebChartOptions = ({
               layout: "horizontal",
             },
             pane: {
-              size: "70%",
+              size: "90%",
             },
           },
         },

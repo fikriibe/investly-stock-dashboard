@@ -51,6 +51,16 @@ const CompetitorsSection: FC<Props> = ({ title }) => {
             value: 810,
           }}
         />
+        <CompetitorsChart
+          categories={["Dividend", "Value", "Future", "Past", "Health"]}
+          data={[5, 10, 15, 25, 20]}
+          color={getTwColor("primary-500")}
+          stock={{
+            name: "Bank Rakyat Indonesia",
+            code: "BBRI",
+            value: 810,
+          }}
+        />
       </div>
     </div>
   );

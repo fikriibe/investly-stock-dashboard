@@ -5,6 +5,7 @@ import {
   StockPriceChart,
   AnalysisRating,
   HistoryFinance,
+  ExecutiveSection,
 } from "./components";
 
 const OverviewSection = () => {
@@ -19,8 +20,9 @@ const OverviewSection = () => {
         <div className="w-full">
           <HistoryFinance />
         </div>
-        <div className="w-full">
+        <div className="w-full gap-6 flex-col flex">
           <StockPriceChart />
+          <ExecutiveSection />
         </div>
       </div>
     </div>
