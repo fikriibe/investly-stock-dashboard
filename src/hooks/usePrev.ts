@@ -7,7 +7,6 @@ export default function usePrev<T>(
   const prevVal = useRef(val);
 
   useEffect(() => {
-    console.log(val);
     if (selector?.(val) ?? true) {
       prevVal.current = val;
     }
