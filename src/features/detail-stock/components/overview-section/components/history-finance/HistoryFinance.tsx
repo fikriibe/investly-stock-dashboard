@@ -1,5 +1,5 @@
 import { MyText } from "@components/atoms";
-import { MyTable } from "@components/molecules/table";
+import MyTable from "@components/molecules/table";
 import React from "react";
 import {
   dummyBalanceSheet,
