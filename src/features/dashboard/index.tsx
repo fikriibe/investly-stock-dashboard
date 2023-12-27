@@ -68,7 +68,7 @@ const Dashboard = () => {
   }, [showEditModal]);
   return (
     <div className="flex h-fit flex-col py-6 overflow-y-auto">
-      <div className="w-full max-w-[1232px] self-center relative flex">
+      <div className="w-full max-w-1232 self-center relative flex">
         {renderPopupEdit}
       </div>
       <WatchListLazy
@@ -79,7 +79,7 @@ const Dashboard = () => {
         onItemDelete={addOrRemoveIndex}
       />
       <MyDivider className="mt-6" />
-      <div className="grid grid-cols-2 gap-6 my-6 w-full h-fit max-w-[1232px] items-start self-center">
+      <div className="grid grid-cols-2 gap-6 my-6 w-full h-fit max-w-1232 items-start self-center">
         <NewsListLazy
           news={newsData?.data}
           isLoading={newsLoading}

@@ -17,8 +17,12 @@ type Props = {
 
 const CompetitorsChart: FC<Props> = ({ categories, data, stock, color }) => {
   const seriesOptions = useMemo(
-    () => getSeriesSpiderChart(data, color ?? "blue"),
-    [color, data]
+    () =>
+      getSeriesSpiderChart(
+        [43000, 19000, 60000, 35000, 17000],
+        color ?? "blue"
+      ),
+    [color]
   );
   const options = useMemo(
     () =>
@@ -29,7 +33,7 @@ const CompetitorsChart: FC<Props> = ({ categories, data, stock, color }) => {
     [categories, seriesOptions]
   );
   return (
-    <div className="border border-neutral-500 rounded-[12px] p-4 items-center flex flex-col max-w-[248px]">
+    <div className="border border-neutral-500 rounded-[12px] items-center flex flex-col max-w-[248px]">
       <MyChart id="spider-web-competitors" options={options} className="mb-3" />
       <MyText variant="heading-md">{stock?.name ?? "Stock"}</MyText>
       <MyText variant="heading-md">{stock?.code ?? "Stock"}</MyText>

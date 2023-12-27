@@ -29,7 +29,7 @@ const StockOverview = () => {
             USD1,903 miliar.
           </MyText>
         </div>
-        <div id="stock-overview-rewards">
+        {/* <div id="stock-overview-rewards">
           <MyText variant="heading-md">Rewards</MyText>
           <div className="flex flex-col gap-1 mt-2">
             <RewardItem />
@@ -49,7 +49,7 @@ const StockOverview = () => {
               See all Risk Analysis
             </MyButton>
           </div>
-        </div>
+        </div> */}
       </div>
       <div className="w-[40%] overflow-visible">
         <MyChart id="spider-web" options={options} />

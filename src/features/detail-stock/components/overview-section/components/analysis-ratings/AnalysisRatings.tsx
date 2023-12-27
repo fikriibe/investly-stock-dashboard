@@ -1,6 +1,6 @@
 import { MyTable } from "@components/molecules/table";
 import React from "react";
-import { MarketOverviewItem } from "../table/config";
+import { MarketOverviewItem } from "../../../../../market-overview/components/table/config";
 import { MyIcon, MyText } from "@components/atoms";
 
 const AnalysisRatings = () => {

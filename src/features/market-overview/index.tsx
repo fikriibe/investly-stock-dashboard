@@ -6,10 +6,6 @@ import { useRouter } from "next/router";
 import { useRef } from "react";
 import { Typograhpy } from "@utils/contants";
 import usePrev from "src/hooks/usePrev";
-import StockOverview from "./components/stock-overview/StockOverview";
-import CompetitorsSection from "./components/competitors-chart/CompetitorsSection";
-import AnalysisRatings from "./components/analysis-ratings/AnalysisRatings";
-import StockPriceChart from "./components/stock-price-chart/StockPriceChart";
 const MarketOverviewTable = dynamic(() => import("./components/table"), {
   loading: () => <div className="text-center">loading...</div>,
 });
@@ -34,12 +30,6 @@ const MarketOverview = () => {
   return (
     <div className="max-w-6xl mx-auto mb-[60px]">
       <MyBreadCrumbs paths="market-overview" className="my-6" />
-      <div className="flex flex-row justify-between gap-4">
-        <StockOverview />
-        <AnalysisRatings />
-      </div>
-      <StockPriceChart />
-      <CompetitorsSection />
       <div className="rounded-lg border border-neutral-600 pt-4 pb-1">
         <MyText variant="heading-md" textClass="ml-4">
           Market overview

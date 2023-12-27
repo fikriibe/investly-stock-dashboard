@@ -9,6 +9,7 @@ import {
   formatNumberShort,
   formatSymbolPercentage,
 } from "@utils/string";
+import OverviewSection from "./components/overview-section";
 
 const DetailStock = () => {
   const { query } = useRouter();
@@ -19,7 +20,7 @@ const DetailStock = () => {
     response?.data ?? {};
 
   return (
-    <div className="max-w-5xl mx-auto px-4">
+    <div className="max-w-1232 mx-auto px-4">
       <MyBreadCrumbs paths={`stock/${code}`} className="my-6" />
       {!!stock && (
         <div className="flex flex-wrap gap-4 items-center justify-between">
@@ -92,7 +93,7 @@ const DetailStock = () => {
       )}
       <MyTabs
         data={[
-          { title: "Overview", children: null },
+          { title: "Overview", children: <OverviewSection /> },
           { title: "Financials", children: null },
           { title: "Compare", children: null },
         ]}

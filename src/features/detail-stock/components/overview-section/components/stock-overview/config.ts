@@ -16,8 +16,8 @@ const getSpiderwebChartOptions = ({
   return {
     chart: {
       polar: true,
-      type: "area",
       backgroundColor: "transparent",
+      type: "scatter",
       marginLeft: 0,
       marginRight: 0,
       width: width ?? 216,
@@ -46,6 +46,11 @@ const getSpiderwebChartOptions = ({
       gridLineColor: "#68686F",
     },
     series,
+    plotOptions: {
+      series: {
+        marker: { enabled: false },
+      },
+    },
     responsive: {
       rules: [
         {

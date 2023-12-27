@@ -73,7 +73,7 @@ const StockPriceChart: FC<Props> = ({ stockData, priceData }) => {
   }, [timeFilter]);
 
   return (
-    <div className="border border-neutral-500 rounded-[12px] w-1/2 h-fit overflow-hidden">
+    <div className="border border-neutral-500 rounded-[12px] w-full h-fit overflow-hidden">
       <div className="flex flex-row gap-3 py-4 border-b border-neutral-500 px-4 justify-around mb-4">
         {filterContent}
       </div>
