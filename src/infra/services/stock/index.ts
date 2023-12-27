@@ -13,7 +13,7 @@ export class StockService extends HttpBaseClient {
   price = this.withQuery(
     "stock/price",
     ({ code }: StockType.Price.Request): Promise<StockType.Price.Response> =>
-      this.get(`${code.toUpperCase()}/price`)
+      this.get(`${code?.toUpperCase()}/price`)
   );
 
   financialAsset = this.withQuery(
@@ -23,5 +23,12 @@ export class StockService extends HttpBaseClient {
       ...params
     }: StockType.FinancialAsset.Request): Promise<StockType.FinancialAsset.Response> =>
       this.get(`${code}/financial`, { params })
+  );
+
+  topGainerLoser = this.withQuery(
+    "stock/top-gainers-losers",
+    (
+      params: StockType.TopGainerLoser.Request
+    ): Promise<StockType.TopGainerLoser.Response> => this.get(`${params}`)
   );
 }

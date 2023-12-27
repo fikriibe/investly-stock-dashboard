@@ -95,7 +95,9 @@ const MyTextInput = forwardRef<HTMLInputElement, MyTextInputProps>(
       return {
         color: color || "gray",
         helperText: helperText ? (
-          <span className="text-[12px] leading-[18px]">{helperText}</span>
+          <span className="text-[12px] leading-[18px] text-neutral-500">
+            {helperText}
+          </span>
         ) : undefined,
       };
     }, [color, errorText, helperText]);

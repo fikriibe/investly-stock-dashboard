@@ -1,10 +1,10 @@
-import { MyLayout } from "@components/template";
+import { MyLayoutUser } from "@components/template";
 import DashboardPage from "@features/dashboard";
 
 const Page = () => (
-  <MyLayout title="Dashboard" desc="Stock Dashboard">
+  <MyLayoutUser title="Dashboard" desc="Stock Dashboard">
     <DashboardPage />
-  </MyLayout>
+  </MyLayoutUser>
 );
 
 export default Page;

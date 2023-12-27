@@ -1,17 +1,34 @@
 import { MyText } from "@components/atoms";
 import { MyEmptyList, MyTabs } from "@components/molecules";
 import { StockType } from "@infra/services/stock/type";
-import { TWColor } from "@type/general";
+import { getColorForValue } from "@utils/color";
 import { formatSymbolPercentage } from "@utils/string";
 import { FC, useCallback } from "react";
 
 interface Props {
-  data: StockType.TopGainerLoserType.Item[];
+  data?: StockType.TopGainerLoser.Response["data"];
   isLoading: boolean;
   refetch?: () => void;
+  onChangeTab?: (value: StockType.TopGainerLoser.Request) => void;
 }
 
-const TopGainerLoser: FC<Props> = ({ data: response, isLoading, refetch }) => {
+const TopGainerLoser: FC<Props> = ({
+  data: response,
+  isLoading,
+  refetch,
+  onChangeTab,
+}) => {
+  const onTabChange = useCallback(
+    (tab: number) => {
+      if (tab === 0) {
+        onChangeTab?.("top-gainer");
+      } else {
+        onChangeTab?.("top-loser");
+      }
+    },
+    [onChangeTab]
+  );
+
   const renderContent = useCallback(() => {
     if (isLoading) {
       return Array.from(Array.from({ length: 5 }, (_, index) => index)).map(
@@ -27,12 +44,11 @@ const TopGainerLoser: FC<Props> = ({ data: response, isLoading, refetch }) => {
     if (!!response?.length) {
       return (
         <div className="flex flex-col w-full h-fit">
-          {response.map(({ name, change_percentage, code, id }, idx) => {
-            const textColor: `text-${TWColor}` =
-              change_percentage > 0 ? "text-success-300" : "text-error-300";
+          {response.map(({ name, change_percentage, code }, idx) => {
+            const textColor = getColorForValue(change_percentage);
             return (
               <div
-                key={`${id}${idx}`}
+                key={`${code}${idx}`}
                 className="grid grid-cols-4 w-full p-4 border-b border-neutral-700"
               >
                 <div className="flex-row flex gap-2 col-span-3">
@@ -58,6 +74,7 @@ const TopGainerLoser: FC<Props> = ({ data: response, isLoading, refetch }) => {
   return (
     <MyTabs
       className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
+      onActiveTabChange={onTabChange}
       data={[
         {
           title: "Top Gainers",

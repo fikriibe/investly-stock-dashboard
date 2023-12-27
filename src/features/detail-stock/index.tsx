@@ -1,15 +1,17 @@
 import { MyBreadCrumbs, MyTabs } from "@components/molecules";
 import { stockService } from "@infra/services";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import Image from "next/image";
 import { MyText } from "@components/atoms";
-import { shortMonth } from "@utils/dateFormat";
 import {
   formatNumber,
   formatNumberShort,
   formatSymbolPercentage,
 } from "@utils/string";
 import OverviewSection from "./components/overview-section";
+import { shortMonth } from "@utils/dateFormat";
+const FinancialSection = dynamic(() => import("./sections/financial"));
 
 const DetailStock = () => {
   const { query } = useRouter();
@@ -94,7 +96,7 @@ const DetailStock = () => {
       <MyTabs
         data={[
           { title: "Overview", children: <OverviewSection /> },
-          { title: "Financials", children: null },
+          { title: "Financials", children: <FinancialSection /> },
           { title: "Compare", children: null },
         ]}
       />

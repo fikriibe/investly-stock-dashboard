@@ -28,16 +28,18 @@ const NewsListLazy = dynamic(
     loading: () => <LazyLoading />,
   }
 );
-// TODO: ACTIVATE CODE WHEN TOP GAINERS ARE READY
-// const TopGainerLoserLazy = dynamic(
-//   () => import("./components/TopGainerLoser/TopGainerLoser"),
-//   {
-//     loading: () => <LazyLoading />,
-//   }
-// );
+const TopGainerLoserLazy = dynamic(
+  () => import("./components/TopGainerLoser/TopGainerLoser"),
+  {
+    loading: () => <LazyLoading />,
+  }
+);
 
 const Dashboard = () => {
   const [showEditModal, setShowEditModal] = useState(false);
+  const [gainerLoser, setGainerLoser] = useState<"top-gainer" | "top-loser">(
+    "top-gainer"
+  );
   const { data, isError, isLoading, refetch } =
     stockService.marketOverview.query({ page: 1, perpage: 10 });
 
@@ -53,6 +55,12 @@ const Dashboard = () => {
     refetch: refecthWatchList,
   } = watchListService.getWatchlist.query({});
 
+  const {
+    data: topGainerLoser,
+    isLoading: topGainerLoserLoading,
+    refetch: refetchTopGainerLoser,
+  } = stockService.topGainerLoser.query(gainerLoser);
+
   const { addOrRemoveIndex } = useWatchlist();
 
   const onEdit = () => {
@@ -66,6 +74,7 @@ const Dashboard = () => {
       <></>
     );
   }, [showEditModal]);
+
   return (
     <div className="flex h-fit flex-col py-6 overflow-y-auto">
       <div className="w-full max-w-1232 self-center relative flex">
@@ -108,8 +117,7 @@ const Dashboard = () => {
               refetch={refetch}
             />
           </div>
-          {/* TODO: ÁCTIVATE CODE WHEN TOP GAINERS READY */}
-          {/* <div className="border border-neutral-600 rounded-lg mt-4">
+          <div className="border border-neutral-600 rounded-lg mt-4">
             <MyText
               variant="heading-md"
               color="text-neutral-100"
@@ -117,8 +125,13 @@ const Dashboard = () => {
             >
               Top gainers & losers
             </MyText>
-            <TopGainerLoserLazy data={[]} isLoading={false} />
-          </div> */}
+            <TopGainerLoserLazy
+              data={topGainerLoser?.data}
+              isLoading={topGainerLoserLoading}
+              refetch={refetchTopGainerLoser}
+              onChangeTab={(value) => setGainerLoser(value)}
+            />
+          </div>
         </div>
       </div>
     </div>
