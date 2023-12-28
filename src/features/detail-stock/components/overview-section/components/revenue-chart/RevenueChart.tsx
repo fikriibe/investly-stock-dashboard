@@ -47,7 +47,7 @@ const RevenueChart = () => {
     period,
     year: Number(year),
   });
-  const data = response?.data.data;
+  const data = response?.data?.data;
 
   const options = useMemo<Highcharts.Options>(() => {
     if (!data) {
