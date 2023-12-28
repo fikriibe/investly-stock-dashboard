@@ -17,7 +17,7 @@ const getSpiderwebChartOptions = ({
     chart: {
       polar: true,
       backgroundColor: "transparent",
-      type: "scatter",
+      type: "area",
       marginLeft: 0,
       marginRight: 0,
       width: width ?? 216,
@@ -34,7 +34,10 @@ const getSpiderwebChartOptions = ({
           fontSize: "8px",
         },
       },
+      tickmarkPlacement: "on",
       gridLineColor: "#68686F",
+      lineWidth: 0,
+      gridLineInterpolation: "circle",
     },
     yAxis: {
       gridLineInterpolation: "circle",

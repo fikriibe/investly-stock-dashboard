@@ -1,77 +1,61 @@
 import { MyText } from "@components/atoms";
-import React, { FC } from "react";
-
-type ItemListProp = {
-  position?: string;
-  name?: string;
-};
+import { MyEmptyList } from "@components/molecules";
+import { StockType } from "@infra/services/stock/type";
+import React, { FC, useMemo } from "react";
 
 type ExecutiveSectionProp = {
-  // TODO: CHANGE TYPE
-  leaders?: any[];
-  commissioners?: any[];
+  leaders?: StockType.CompanyLeader.Item[];
   loadingLeader?: boolean;
-  loadingCommissioner?: boolean;
   onLeaderRefresh?: () => void;
-  onCommissionerRefresh?: () => void;
 };
-
-type ContentProps = {
-  title: string;
-  // TODO: CHANGE TYPE
-  data?: any[];
-  loading?: boolean;
-  onRefresh?: () => void;
-};
-
-// TODO: REMOVE DUMMY
-const dummy = [
-  {
-    position: "President Director",
-    name: "Pandu",
-  },
-  {
-    position: "Vice President Director",
-    name: "Pandu",
-  },
-  {
-    position: "CEO",
-    name: "Pandu",
-  },
-];
 
 const ExcecutiveSection: FC<ExecutiveSectionProp> = ({
   leaders,
-  commissioners,
+  loadingLeader,
+  onLeaderRefresh,
 }) => {
+  const content = useMemo(() => {
+    if (loadingLeader) {
+      return Array(5)
+        .fill("-")
+        .map((_item, idx) => (
+          <div
+            key={idx}
+            className="grid grid-cols-2 gap-4 p-4 border-t border-neutral-700"
+          >
+            <div className="h-4 bg-neutral-600 animate-pulse rounded" />
+            <div className="h-4 bg-neutral-600 animate-pulse rounded" />
+          </div>
+        ));
+    }
+    if (!loadingLeader && !!leaders?.length) {
+      return leaders?.map((item, idx) => <ItemList {...item} key={idx} />);
+    }
+    return (
+      <div className="flex items-center justify-center h-[400px]">
+        <MyEmptyList onRefresh={onLeaderRefresh} />;
+      </div>
+    );
+  }, [leaders, loadingLeader, onLeaderRefresh]);
   return (
     <div className="border border-neutral-600 rounded-[12px] p-4">
       <MyText variant="heading-md">Executives</MyText>
-      <ContentList title="Corporate Leaders" data={leaders} />
-      <ContentList title="Commissioners" data={commissioners} />
+      <div className="border border-neutral-600 rounded-[12px] mt-4">
+        <MyText variant="heading-md" containerStyle="p-4">
+          Corporate Leaders
+        </MyText>
+        <Header />
+        {content}
+      </div>
     </div>
   );
 };
 
 //#region CHILD COMPONENT
-const ContentList: FC<ContentProps> = ({ title }) => {
-  // TODO: ADD EMPTY COMPONENT && LOADING COMPONENT
-  return (
-    <div className="border border-neutral-600 rounded-[12px]  mt-4">
-      <MyText variant="heading-md" containerStyle="p-4">
-        {title}
-      </MyText>
-      <Header />
-      {dummy.map(({ name, position }, idx) => (
-        <ItemList position={position} name={name} key={idx} />
-      ))}
-    </div>
-  );
-};
 
 const Header = () => {
   return (
-    <div className="grid grid-cols-2 px-4 py-3 border-t border-neutral-700">
+    <div className="grid grid-cols-2 gap-4 px-4 py-3 border-t border-neutral-700">
       <MyText variant="paragraph-sm" color="text-neutral-500">
         Position
       </MyText>
@@ -82,11 +66,11 @@ const Header = () => {
   );
 };
 
-const ItemList: FC<ItemListProp> = ({ name, position }) => {
+const ItemList: FC<StockType.CompanyLeader.Item> = ({ Title, Name }) => {
   return (
-    <div className="grid grid-cols-2 p-4 border-t border-neutral-700">
-      <MyText color="text-neutral-400">{position ?? "-"}</MyText>
-      <MyText>{name ?? "-"}</MyText>
+    <div className="grid grid-cols-2 gap-4 p-4 border-t border-neutral-700">
+      <MyText color="text-neutral-400">{Title ?? "-"}</MyText>
+      <MyText>{Name ?? "-"}</MyText>
     </div>
   );
 };
