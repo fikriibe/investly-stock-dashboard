@@ -20,10 +20,10 @@ const CompetitorsChart: FC<Props> = ({ categories, data, stock, color }) => {
   const seriesOptions = useMemo(
     () =>
       getSeriesSpiderChart(
-        [43000, 19000, 60000, 35000, 17000],
+        data ?? [43000, 19000, 60000, 35000, 17000],
         color ?? "blue"
       ),
-    [color]
+    [color, data]
   );
   const options = useMemo(
     () =>

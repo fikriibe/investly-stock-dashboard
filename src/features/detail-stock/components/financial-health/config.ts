@@ -17,32 +17,42 @@ const getSpiderwebChartOptions = ({
     chart: {
       polar: true,
       backgroundColor: "transparent",
-      type: "area",
       marginLeft: 0,
       marginRight: 0,
       width: width ?? 216,
       height: height ?? 168,
     },
     pane: {
-      size: "100%",
+      size: "70%",
     },
     xAxis: {
       categories,
       labels: {
+        formatter: function () {
+          const index = this.axis.categories.indexOf(this.value);
+          const customRotations = [32, 90, -32, 32, -90, -32];
+          const rotation = customRotations[index] || 0;
+          return `<div style="transform: rotate(${rotation}deg);">${this.value}</div>`;
+        },
+        useHTML: true,
         style: {
           color: "white",
-          fontSize: "8px",
+          fontSize: "10px",
         },
+        distance: 12,
+        align: "center",
       },
       tickmarkPlacement: "on",
       gridLineColor: "#68686F",
       lineWidth: 0,
-      gridLineInterpolation: "circle",
+      gridZIndex: 2,
     },
     yAxis: {
       gridLineInterpolation: "circle",
       lineWidth: 0,
+      tickAmount: 4,
       min: 0,
+      max: 5,
       labels: {
         enabled: false,
       },
