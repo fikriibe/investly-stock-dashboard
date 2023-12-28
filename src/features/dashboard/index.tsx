@@ -47,7 +47,7 @@ const Dashboard = () => {
     data: newsData,
     isLoading: newsLoading,
     refetch: refetchNews,
-  } = useNews();
+  } = useNews({});
 
   const {
     data: watchList,

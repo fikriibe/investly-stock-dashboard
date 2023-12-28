@@ -40,4 +40,27 @@ export class StockService extends HttpBaseClient {
     }: StockType.RevenueDiagram.Request): Promise<StockType.RevenueDiagram.Response> =>
       this.get(`${code.toUpperCase()}/revenue-diagram`, { params })
   );
+
+  companyLeader = this.withQuery(
+    "stock/company-leaders",
+    ({
+      code,
+    }: StockType.CompanyLeader.Request): Promise<StockType.CompanyLeader.Response> =>
+      this.get(`${code}/company-leader`)
+  );
+  profile = this.withQuery(
+    "stock/profile",
+    ({
+      code,
+    }: StockType.Profile.Request): Promise<StockType.Profile.Response> =>
+      this.get(`${code}/profile`)
+  );
+
+  chartSummary = this.withQuery(
+    "stock/chart-summary",
+    ({
+      code,
+    }: StockType.ChartSummary.Request): Promise<StockType.ChartSummary.Response> =>
+      this.get(`${code}/financial-summary`)
+  );
 }
