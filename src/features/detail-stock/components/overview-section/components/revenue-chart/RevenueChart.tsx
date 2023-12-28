@@ -1,10 +1,11 @@
 import { MyText } from "@components/atoms";
 import { MyChart } from "@components/molecules";
+import FinancialSelect from "@features/detail-stock/components/select";
 import { getTwColor } from "@utils/color";
-import { formatNumberShort } from "@utils/string";
+import { formatNumber, formatNumberShort } from "@utils/string";
 import Highcharts from "highcharts";
 import Sankey from "highcharts/modules/sankey";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 interface Data {
   label: string;
@@ -51,8 +52,27 @@ const DUMMY: { data: Data; source: Data[] } = {
   },
 };
 
+const quarterList = [
+  { value: "q1", label: "Q1" },
+  { value: "q2", label: "Q2" },
+  { value: "q3", label: "Q3" },
+  { value: "q4", label: "Q4" },
+];
+
+const thisYear = new Date().getFullYear();
+
 const RevenueChart = () => {
+  const yearList = useRef(
+    Array(4)
+      .fill("")
+      .map((_, index) => {
+        const value = String(thisYear - index);
+        return { value, label: value };
+      })
+  );
   const [mount, setMount] = useState(false);
+  const [quarter, setQuarter] = useState("q1");
+  const [year, setYear] = useState(yearList.current[0].value);
 
   const data = DUMMY;
 
@@ -104,6 +124,20 @@ const RevenueChart = () => {
         type: "sankey",
         backgroundColor: "transparent",
       },
+      tooltip: {
+        formatter: function () {
+          const { name, options, sum } = this.point as Highcharts.Point & {
+            sum: number;
+          };
+          const isPoint = !options.from;
+          const label = !isPoint
+            ? `<b>${options.from}</b> &#8594; <b>${options.to}</b>`
+            : name;
+          return `<span>Revenue</span><br />${label} : <b>Rp${formatNumber(
+            isPoint ? sum : options.weight
+          )}</b>`;
+        },
+      },
       plotOptions: {
         sankey: {
           nodePadding: 150,
@@ -113,7 +147,9 @@ const RevenueChart = () => {
             },
             inside: false,
             nodeFormatter: function () {
-              return `<span>${this.point.name}</span><br /> ${formatNumberShort(
+              return `<span>${
+                this.point.name
+              }</span><br /> Rp${formatNumberShort(
                 (this.point as unknown as { sum: number }).sum
               )}`;
             },
@@ -129,7 +165,7 @@ const RevenueChart = () => {
         },
       ],
     };
-  }, []);
+  }, [data.data]);
 
   useEffect(() => {
     Sankey(Highcharts);
@@ -138,9 +174,20 @@ const RevenueChart = () => {
 
   return (
     <div className="border border-neutral-600 rounded-lg py-4 [&>div]:px-4">
-      <div className="flex items-center border-b border-b-neutral-600 pb-3">
-        <MyText textClass="mr-auto">Revenue</MyText>
-        {/* select */}
+      <div className="flex items-center border-b border-b-neutral-600 pb-3 gap-2">
+        <MyText variant="heading-md" textClass="mr-auto">
+          Revenue
+        </MyText>
+        <FinancialSelect
+          options={yearList.current}
+          value={year}
+          onChange={setYear}
+        />
+        <FinancialSelect
+          options={quarterList}
+          value={quarter}
+          onChange={setQuarter}
+        />
       </div>
       {mount && (
         <MyChart
