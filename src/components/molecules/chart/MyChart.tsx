@@ -8,6 +8,7 @@ interface Props {
   id: string;
   options: Highcharts.Options;
   className?: HTMLAttributes<HTMLDivElement>["className"];
+  highcharts?: typeof Highcharts;
 }
 
 export const defaultOptions: Highcharts.Options = {
@@ -30,13 +31,18 @@ if (typeof Highcharts === "object") {
   HighchartsMore(Highcharts);
 }
 
-const SDChart: FC<Props> = ({ options, id, className }) => {
+const SDChart: FC<Props> = ({
+  options,
+  id,
+  className,
+  highcharts = Highcharts,
+}) => {
   return (
     <div data-testid={id} className={className}>
       <HighchartsReact
         key={id}
         id={id}
-        highcharts={Highcharts}
+        highcharts={highcharts}
         options={{ ...defaultOptions, ...options }}
       />
     </div>

@@ -26,6 +26,10 @@ const ExecutiveSection = dynamic(
     )
 );
 
+const RevenueChart = dynamic(
+  () => import("@features/detail-stock/components/revenue-chart/RevenueChart")
+);
+
 const OverviewSection = () => {
   const { query } = useRouter();
   const code = String(query.code).toUpperCase();
@@ -78,6 +82,7 @@ const OverviewSection = () => {
         </div>
         <div className="w-full gap-6 flex-col flex">
           <StockPriceChart />
+          <RevenueChart />
           <ExecutiveSection
             leaders={companyLeaders?.data}
             loadingLeader={companyLeadersLoading}

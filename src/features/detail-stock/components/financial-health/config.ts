@@ -29,7 +29,7 @@ const getSpiderwebChartOptions = ({
       categories,
       labels: {
         formatter: function () {
-          const index = this.axis.categories.indexOf(this.value);
+          const index = this.axis.categories.indexOf(this.value.toString());
           const customRotations = [32, 90, -32, 32, -90, -32];
           const rotation = customRotations[index] || 0;
           return `<div style="transform: rotate(${rotation}deg);">${this.value}</div>`;
