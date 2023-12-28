@@ -9,8 +9,8 @@ import {
   formatNumberShort,
   formatSymbolPercentage,
 } from "@utils/string";
-import OverviewSection from "./components/overview-section";
 import { shortMonth } from "@utils/dateFormat";
+import OverviewSection from "./sections/overview";
 const FinancialSection = dynamic(() => import("./sections/financial"));
 
 const DetailStock = () => {
