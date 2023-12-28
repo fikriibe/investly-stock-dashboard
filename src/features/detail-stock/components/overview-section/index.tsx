@@ -1,4 +1,5 @@
 import React from "react";
+import dynamic from "next/dynamic";
 import {
   CompetitorsSection,
   StockOverview,
@@ -7,6 +8,7 @@ import {
   HistoryFinance,
   ExecutiveSection,
 } from "./components";
+const RevenueChart = dynamic(() => import("./components/revenue-chart"));
 
 const OverviewSection = () => {
   return (
@@ -23,6 +25,7 @@ const OverviewSection = () => {
         <div className="w-full gap-6 flex-col flex">
           <StockPriceChart />
           <ExecutiveSection />
+          <RevenueChart />
         </div>
       </div>
     </div>
