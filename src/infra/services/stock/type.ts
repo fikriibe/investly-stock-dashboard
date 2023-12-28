@@ -101,7 +101,6 @@ export namespace StockType {
     }>;
   }
 
-
   export namespace FinancialAsset {
     export interface Item {
       id: string;
@@ -373,5 +372,31 @@ export namespace StockType {
     }
 
     export type Response = InvestlyApiResponse<Item[]>;
+  }
+
+  export namespace RevenueDiagram {
+    export interface ItemData {
+      label: string;
+      percentage: number;
+      value: number;
+      income?: ItemData[];
+      expense?: ItemData[];
+    }
+
+    export interface Request {
+      code: string;
+      period: "Q1" | "Q2" | "Q3" | "Q4" | "FY";
+      year: number;
+    }
+
+    export interface Response
+      extends InvestlyApiResponse<{
+        source: {
+          label: string;
+          percentage: number;
+          value: number;
+        }[];
+        data: ItemData;
+      }> {}
   }
 }

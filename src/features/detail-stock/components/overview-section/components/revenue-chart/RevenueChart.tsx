@@ -1,101 +1,81 @@
-import { MyText } from "@components/atoms";
+import { MyButton, MyIcon, MyText } from "@components/atoms";
 import { MyChart } from "@components/molecules";
 import FinancialSelect from "@features/detail-stock/components/select";
+import { stockService } from "@infra/services";
+import { StockType } from "@infra/services/stock/type";
 import { getTwColor } from "@utils/color";
 import { formatNumber, formatNumberShort } from "@utils/string";
 import Highcharts from "highcharts";
 import Sankey from "highcharts/modules/sankey";
+import { useRouter } from "next/router";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-interface Data {
-  label: string;
-  percentage: number;
-  value: number;
-  income?: Data;
-  expense?: Data;
-}
-
+type Data = StockType.RevenueDiagram.ItemData;
 type DataChart = [string, string, number, string];
-
-const DUMMY: { data: Data; source: Data[] } = {
-  source: [
-    {
-      label: "label a",
-      percentage: 100,
-      value: 21123244000000,
-    },
-  ],
-  data: {
-    label: "label b",
-    percentage: 100,
-    value: 21123244000000,
-    income: {
-      label: "label c",
-      percentage: 30,
-      value: 6336973200000,
-    },
-    expense: {
-      label: "label d",
-      percentage: 70,
-      value: 14786270800000,
-      income: {
-        label: "label e",
-        percentage: 50,
-        value: 7393135400000,
-      },
-      expense: {
-        label: "label f",
-        percentage: 50,
-        value: 7393135400000,
-      },
-    },
-  },
+type Period = StockType.RevenueDiagram.Request["period"];
+type PointSankeyChart = Highcharts.Point & {
+  sum: number;
 };
 
-const quarterList = [
-  { value: "q1", label: "Q1" },
-  { value: "q2", label: "Q2" },
-  { value: "q3", label: "Q3" },
-  { value: "q4", label: "Q4" },
+const quarterList: { value: Period; label: string }[] = [
+  { value: "Q1", label: "Q1" },
+  { value: "Q2", label: "Q2" },
+  { value: "Q3", label: "Q3" },
+  { value: "Q4", label: "Q4" },
 ];
 
 const thisYear = new Date().getFullYear();
 
 const RevenueChart = () => {
   const yearList = useRef(
-    Array(4)
+    Array(5)
       .fill("")
       .map((_, index) => {
         const value = String(thisYear - index);
         return { value, label: value };
       })
   );
-  const [mount, setMount] = useState(false);
-  const [quarter, setQuarter] = useState("q1");
+  const { query } = useRouter();
+  const [period, setPeriod] = useState<Period>("Q1");
   const [year, setYear] = useState(yearList.current[0].value);
-
-  const data = DUMMY;
+  const {
+    data: response,
+    isLoading,
+    refetch,
+  } = stockService.revenueDiagram.query({
+    code: query?.code as string,
+    period,
+    year: Number(year),
+  });
+  const data = response?.data.data;
 
   const options = useMemo<Highcharts.Options>(() => {
+    if (!data) {
+      return {};
+    }
     function convertData(data: Data): DataChart[] {
       let dataResult: DataChart[] = [];
       if (data.income) {
-        dataResult.push([
-          data.label,
-          data.income.label,
-          data.income.value,
-          getTwColor("success-600") || "",
-        ]);
-        dataResult = dataResult.concat(convertData(data.income));
+        data.income.forEach((income) => {
+          dataResult.push([
+            data.label,
+            income.label,
+            income.value,
+            getTwColor("success-600") || "",
+          ]);
+          dataResult = dataResult.concat(convertData(income));
+        });
       }
       if (data.expense) {
-        dataResult.push([
-          data.label,
-          data.expense.label,
-          data.expense.value,
-          getTwColor("error-600") || "",
-        ]);
-        dataResult = dataResult.concat(convertData(data.expense));
+        data.expense.forEach((expense) => {
+          dataResult.push([
+            data.label,
+            expense.label,
+            expense.value,
+            getTwColor("error-600") || "",
+          ]);
+          dataResult = dataResult.concat(convertData(expense));
+        });
       }
       return dataResult;
     }
@@ -111,10 +91,14 @@ const RevenueChart = () => {
         },
       ];
       if (data.expense) {
-        result = result.concat(getNodes(data.expense, true));
+        data.expense.forEach((expense) => {
+          result = result.concat(getNodes(expense, true));
+        });
       }
       if (data.income) {
-        result = result.concat(getNodes(data.income));
+        data.income.forEach((income) => {
+          result = result.concat(getNodes(income));
+        });
       }
       return result;
     }
@@ -126,9 +110,7 @@ const RevenueChart = () => {
       },
       tooltip: {
         formatter: function () {
-          const { name, options, sum } = this.point as Highcharts.Point & {
-            sum: number;
-          };
+          const { name, options, sum } = this.point as PointSankeyChart;
           const isPoint = !options.from;
           const label = !isPoint
             ? `<b>${options.from}</b> &#8594; <b>${options.to}</b>`
@@ -150,7 +132,7 @@ const RevenueChart = () => {
               return `<span>${
                 this.point.name
               }</span><br /> Rp${formatNumberShort(
-                (this.point as unknown as { sum: number }).sum
+                (this.point as PointSankeyChart).sum
               )}`;
             },
           },
@@ -160,17 +142,46 @@ const RevenueChart = () => {
         {
           type: "sankey",
           keys: ["from", "to", "weight", "color"],
-          data: convertData(data.data),
-          nodes: getNodes(data.data),
+          data: convertData(data),
+          nodes: getNodes(data),
         },
       ],
     };
-  }, [data.data]);
+  }, [data]);
 
   useEffect(() => {
     Sankey(Highcharts);
-    setMount(true);
   }, []);
+
+  const content = () => {
+    if (isLoading) {
+      return (
+        <div className="animate-pulse h-[218px] my-2 w-[90%] mx-auto  bg-neutral-200 rounded-lg" />
+      );
+    }
+    if (!data) {
+      return (
+        <div className="flex flex-col items-center gap-3 justify-center h-[218px] my-2">
+          <MyIcon name="wind" width={32} height={32} fill="white" />
+          <MyText
+            variant="paragraph-sm"
+            color="text-neutral-500"
+            textClass="text-center w-[70%]"
+          >
+            Whoops, system hiccup! No worries, we’ll have it up ASAP. Thanks for
+            your patience!
+          </MyText>
+          <MyButton variant="teriary" onClick={() => refetch()}>
+            <MyIcon name="redo" width={12} height={12} />
+            Refresh
+          </MyButton>
+        </div>
+      );
+    }
+    return (
+      <MyChart id="revenue-sankey" highcharts={Highcharts} options={options} />
+    );
+  };
 
   return (
     <div className="border border-neutral-600 rounded-lg py-4 [&>div]:px-4">
@@ -185,17 +196,11 @@ const RevenueChart = () => {
         />
         <FinancialSelect
           options={quarterList}
-          value={quarter}
-          onChange={setQuarter}
+          value={period}
+          onChange={setPeriod}
         />
       </div>
-      {mount && (
-        <MyChart
-          id="revenue-sankey"
-          highcharts={Highcharts}
-          options={options}
-        />
-      )}
+      {content()}
     </div>
   );
 };

@@ -31,4 +31,13 @@ export class StockService extends HttpBaseClient {
       params: StockType.TopGainerLoser.Request
     ): Promise<StockType.TopGainerLoser.Response> => this.get(`${params}`)
   );
+
+  revenueDiagram = this.withQuery(
+    "stock/revenue-diagram",
+    ({
+      code,
+      ...params
+    }: StockType.RevenueDiagram.Request): Promise<StockType.RevenueDiagram.Response> =>
+      this.get(`${code.toUpperCase()}/revenue-diagram`, { params })
+  );
 }
