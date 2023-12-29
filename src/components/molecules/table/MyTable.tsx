@@ -45,7 +45,7 @@ function TableExample<T extends { id: string; [x: string]: any }>({
     Table: `
     --data-table-library_grid-template-columns:  ${myTableCreateTemplate(
       columns
-    )};
+    )} !important;
     `,
     BaseCell: `
     border-bottom: 1px solid #383842;

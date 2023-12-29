@@ -131,10 +131,11 @@ const FinancialSection = () => {
               />
             ),
           },
-          {
-            title: "Capital Structure Summary",
-            children: <FinancialAssetCapitalTable data={data} />,
-          },
+          // NOT DATA
+          // {
+          //   title: "Capital Structure Summary",
+          //   children: <FinancialAssetCapitalTable data={data} />,
+          // },
           // { title: "Segments", children: null },
         ]}
       />
