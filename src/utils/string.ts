@@ -17,3 +17,12 @@ export function formatNumber(num: number = 0): string {
 export function formatSymbolPercentage(num: number = 0): string {
   return String(num.toFixed(2) ?? "").replace(/(^\d)/, "+$1") + "%";
 }
+
+export function transformMetricName(metric: string): string {
+  const words = metric.split("_");
+  const capitalizedWords = words.map(
+    (word) => word.charAt(0).toUpperCase() + word.slice(1)
+  );
+  const transformedMetric = capitalizedWords.join(" ");
+  return transformedMetric;
+}

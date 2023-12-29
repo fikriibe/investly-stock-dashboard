@@ -367,8 +367,9 @@ export namespace StockType {
     export interface Request {
       code: string;
       period: "annual" | "quarter";
-      limit: number;
-      sort: "desc" | "asc";
+      limit?: number;
+      sort?: "desc" | "asc";
+      timeframe?: "1Y" | "3Y" | "5Y" | "10Y" | "ALL";
     }
 
     export type Response = InvestlyApiResponse<Item[]>;
@@ -416,6 +417,8 @@ export namespace StockType {
       growth: ItemScore;
       dividen: ItemScore;
       valuation: ItemScore;
+      name: string;
+      market_cap: number;
     }
     export interface Request {
       code: string;

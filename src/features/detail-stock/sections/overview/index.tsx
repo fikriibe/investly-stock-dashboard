@@ -2,7 +2,6 @@ import React from "react";
 import {
   AnalysisRating,
   CompetitorsSection,
-  HistoryFinance,
   StockPriceChart,
 } from "@features/detail-stock/components";
 import { useNews } from "@features/news/hooks";
@@ -28,6 +27,11 @@ const ExecutiveSection = dynamic(
 
 const RevenueChart = dynamic(
   () => import("@features/detail-stock/components/revenue-chart/RevenueChart")
+);
+
+const HistoryFinance = dynamic(
+  () =>
+    import("@features/detail-stock/components/history-finance/HistoryFinance")
 );
 
 const OverviewSection = () => {
@@ -58,6 +62,16 @@ const OverviewSection = () => {
     refetch: refetchLeaders,
   } = stockService.companyLeader.query({ code }, { enabled: !!query.code });
 
+  const {
+    data: historyFinancial,
+    isLoading: historyFinancialLoading,
+    refetch: refetchFinancialLoading,
+    dataUpdatedAt: historyFinancialUpdatedAt,
+  } = stockService.financialAsset.query(
+    { code, period: "annual", timeframe: "5Y" },
+    { enabled: !!query.code }
+  );
+
   return (
     <div>
       <div className="flex flex-row justify-between gap-4">
@@ -72,7 +86,11 @@ const OverviewSection = () => {
       <CompetitorsSection data={chartSummary?.data.competitor} title={code} />
       <div className="grid grid-cols-2 gap-6 w-full">
         <div className="w-full">
-          <HistoryFinance />
+          <HistoryFinance
+            data={historyFinancial?.data}
+            updateAt={historyFinancialUpdatedAt}
+            isLoading={historyFinancialLoading}
+          />
           <NewsList
             news={newsData?.data}
             isLoading={newsLoading}

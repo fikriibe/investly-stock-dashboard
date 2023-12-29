@@ -23,11 +23,11 @@ const EnumColor: Record<number, string> = {
 type OmitCode = Omit<StockType.ChartSummary.Item, "code">;
 const CompetitorsSection: FC<Props> = ({ title, data }) => {
   return (
-    <div className="rounded-[12px] border border-neutral-600 my-4 p-4">
+    <div className="rounded-[12px] border border-neutral-600 my-4 p-4 overflow-x-auto">
       <MyText variant="heading-md">{`${title ?? "Stock"} Competitors`}</MyText>
       <div className="flex w-full gap-6 mt-4">
         {data?.map((item, idx) => {
-          const { code, ...data } = item;
+          const { code, name, market_cap, ...data } = item;
           const categories = generateCategoriesHealth(data as OmitCode);
           const scoresArray = generateValueHealth(data as OmitCode);
           return (
@@ -37,9 +37,9 @@ const CompetitorsSection: FC<Props> = ({ title, data }) => {
               data={scoresArray}
               color={getTwColor(EnumColor[idx])}
               stock={{
-                name: "Bank Rakyat Indonesia",
+                name,
                 code,
-                value: 810,
+                market_cap,
               }}
             />
           );
