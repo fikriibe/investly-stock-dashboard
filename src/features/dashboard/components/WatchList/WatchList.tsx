@@ -90,7 +90,7 @@ const WatchList: FC<WatchListProp> = ({
   }, [data, isLoading, onItemDelete, onRefresh]);
 
   return (
-    <div className="w-full max-w-[1232px] mx-auto relative">
+    <div className="w-full max-w-1232 mx-auto relative">
       <div className="flex flex-row justify-between items-center">
         <MyText variant="heading-lg">Index</MyText>
         <MyButton

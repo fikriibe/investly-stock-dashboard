@@ -10,6 +10,7 @@ import {
   formatSymbolPercentage,
 } from "@utils/string";
 import { shortMonth } from "@utils/dateFormat";
+import OverviewSection from "./sections/overview";
 const FinancialSection = dynamic(() => import("./sections/financial"));
 
 const DetailStock = () => {
@@ -21,7 +22,7 @@ const DetailStock = () => {
     response?.data ?? {};
 
   return (
-    <div className="max-w-5xl mx-auto px-4">
+    <div className="max-w-1232 mx-auto px-4">
       <MyBreadCrumbs paths={`stock/${code}`} className="my-6" />
       {!!stock && (
         <div className="flex flex-wrap gap-4 items-center justify-between">
@@ -94,7 +95,7 @@ const DetailStock = () => {
       )}
       <MyTabs
         data={[
-          { title: "Overview", children: null },
+          { title: "Overview", children: <OverviewSection /> },
           { title: "Financials", children: <FinancialSection /> },
           { title: "Compare", children: null },
         ]}

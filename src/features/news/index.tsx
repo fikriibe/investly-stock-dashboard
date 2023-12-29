@@ -6,8 +6,9 @@ import { useNews } from "./hooks";
 
 const News = () => {
   const paths = usePathname();
-  const { data, isLoading, currentPage, handlePageChange, totalPage } =
-    useNews();
+  const { data, isLoading, currentPage, handlePageChange, totalPage } = useNews(
+    {}
+  );
 
   return (
     <div className="min-h-screen max-w-[604px] self-center mx-auto py-6">

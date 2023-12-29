@@ -28,8 +28,9 @@ const EnumTextVariant: Record<FilterSize, TextVariant> = {
 const EnumStyle = {
   active: {
     enabled: {
-      textColor: "neutral-100",
-      containerStyle: "bg-primary-600 active:bg-primary-700",
+      textColor: "neutral-700",
+      containerStyle:
+        "bg-neutral-100 hover:bg-neutral-400 active:bg-neutral-500 border border-neutral-100 hover:border-neutral-400",
     },
     disabled: {
       textColor: "neutral-100",
@@ -38,9 +39,9 @@ const EnumStyle = {
   },
   inactive: {
     enabled: {
-      textColor: "neutral-700",
+      textColor: "neutral-100",
       containerStyle:
-        "bg-neutral-100 border border-neutral-300 active:bg-neutral-200",
+        "bg-surface border border-neutral-300 active:bg-neutral-700 hover:bg-neutral-600 hover:border-neutral-600",
     },
     disabled: {
       textColor: "neutral-400",
@@ -63,7 +64,6 @@ const MyFilter: FC<MyFilterProps> = ({
   const textVariant = EnumTextVariant[size ?? "md"];
   const textColor = EnumStyle[state][disabledState].textColor as TWColor;
   const containerStyle = EnumStyle[state][disabledState].containerStyle;
-  const withIcon = leftIcon || rightIcon;
 
   const content = useMemo(() => {
     if (typeof children === "string") {

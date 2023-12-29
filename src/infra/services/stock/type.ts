@@ -101,7 +101,6 @@ export namespace StockType {
     }>;
   }
 
-
   export namespace FinancialAsset {
     export interface Item {
       id: string;
@@ -373,5 +372,85 @@ export namespace StockType {
     }
 
     export type Response = InvestlyApiResponse<Item[]>;
+  }
+
+  export namespace CompanyLeader {
+    export interface Item {
+      Title: string;
+      Name: string;
+    }
+    export interface Request {
+      code: string;
+    }
+
+    export type Response = InvestlyApiResponse<Item[]>;
+  }
+
+  export namespace Profile {
+    export interface Item {
+      ipo_date: string;
+      sector: string;
+      industry: string;
+      description: string;
+      address: string;
+      country: string;
+      ceo: string;
+    }
+    export interface Request {
+      code: string;
+    }
+
+    export type Response = InvestlyApiResponse<Item>;
+  }
+
+  export namespace ChartSummary {
+    interface ItemScore {
+      score: number;
+      summary: string;
+    }
+    export interface Item {
+      code: string;
+      financial_health: ItemScore;
+      profitability: ItemScore;
+      efficiency: ItemScore;
+      growth: ItemScore;
+      dividen: ItemScore;
+      valuation: ItemScore;
+    }
+    export interface Request {
+      code: string;
+    }
+
+    interface data {
+      current: Item;
+      competitor: Item[];
+    }
+
+    export type Response = InvestlyApiResponse<data>;
+  }
+  export namespace RevenueDiagram {
+    export interface ItemData {
+      label: string;
+      percentage: number;
+      value: number;
+      income?: ItemData[];
+      expense?: ItemData[];
+    }
+
+    export interface Request {
+      code: string;
+      period: "Q1" | "Q2" | "Q3" | "Q4" | "FY";
+      year: number;
+    }
+
+    export interface Response
+      extends InvestlyApiResponse<{
+        source: {
+          label: string;
+          percentage: number;
+          value: number;
+        }[];
+        data: ItemData;
+      }> {}
   }
 }
