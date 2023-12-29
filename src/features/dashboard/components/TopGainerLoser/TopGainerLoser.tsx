@@ -3,6 +3,7 @@ import { MyEmptyList, MyTabs } from "@components/molecules";
 import { StockType } from "@infra/services/stock/type";
 import { getColorForValue } from "@utils/color";
 import { formatSymbolPercentage } from "@utils/string";
+import Link from "next/link";
 import { FC, useCallback } from "react";
 
 interface Props {
@@ -52,7 +53,12 @@ const TopGainerLoser: FC<Props> = ({
                 className="grid grid-cols-4 w-full p-4 border-b border-neutral-700"
               >
                 <div className="flex-row flex gap-2 col-span-3">
-                  <MyText color="text-primary-300">{code}</MyText>
+                  <Link
+                    href={`/stock/${code}`}
+                    className="dark:text-primary-300"
+                  >
+                    {code}
+                  </Link>
                   <MyText>{name}</MyText>
                 </div>
                 <MyText containerStyle="justify-self-end" color={textColor}>

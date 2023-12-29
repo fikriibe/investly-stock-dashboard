@@ -66,7 +66,7 @@ const overviewColumn: MyTableColumn<MarketOverviewItem>[] = [
   {
     label: "Company",
     renderCell: ({ stock }) => (
-      <Link href="/" className="dark:text-primary-300">
+      <Link href={`/stock/${stock.code}`} className="dark:text-primary-300">
         {stock.code}
       </Link>
     ),
