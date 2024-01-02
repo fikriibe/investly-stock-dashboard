@@ -14,9 +14,9 @@ export function generateCategoriesHealth(
 export function generateValueHealth(
   data: Omit<StockType.ChartSummary.Item, "code">
 ) {
-  return Object.values(data ?? {}).map((item) => {
-    if (item.score !== undefined) {
-      return Number(formatNumber(item.score));
+  return Object.values(data).map((item) => {
+    if (typeof item === "object" && item?.score !== undefined) {
+      return Number(formatNumber(item?.score));
     }
     return 0;
   });
