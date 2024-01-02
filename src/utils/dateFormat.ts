@@ -24,3 +24,11 @@ export const findTimeDiff = (
   }
   return moment().diff(moment(), unitTime ?? "hours");
 };
+
+export const convertEpoch = (epoch?: number) => {
+  if (epoch) {
+    const updatedAtDate = new Date(epoch);
+    return moment(updatedAtDate).format("ll");
+  }
+  return moment().format("ll");
+};

@@ -19,7 +19,7 @@ type Props = {
 type OmitCode = Omit<StockType.ChartSummary.Item, "code">;
 
 const FinancialHealth: FC<Props> = ({ item, health, isLoading, onRefresh }) => {
-  const { code, ...data } = health ?? {};
+  const { code, name, market_cap, ...data } = health ?? {};
   const options = useMemo(() => {
     const categories = generateCategoriesHealth(data as OmitCode);
     const scoresArray = generateValueHealth(data as OmitCode);

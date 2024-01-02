@@ -12,7 +12,7 @@ type Props = {
   stock?: {
     name: string;
     code: string;
-    value: number;
+    market_cap: number;
   };
 };
 
@@ -34,12 +34,14 @@ const CompetitorsChart: FC<Props> = ({ categories, data, stock, color }) => {
     [categories, seriesOptions]
   );
   return (
-    <div className="border border-neutral-600 rounded-[12px] items-center flex flex-col w-full px-4 py-8">
-      <MyChart id="spider-web-competitors" options={options} className="mb-3" />
-      <MyText variant="heading-md">{stock?.name ?? "Stock"}</MyText>
+    <div className="items-center flex flex-col w-full px-4 py-8">
+      <MyChart id="spider-web-competitors" options={options} className="mb-8" />
+      <MyText variant="heading-md" textClass="text-center">
+        {stock?.name ?? "Stock"}
+      </MyText>
       <MyText variant="paragraph-md">{stock?.code ?? "Stock"}</MyText>
       <MyText variant="paragraph-md" color="text-neutral-500">
-        Rp{formatNumberShort(stock?.value ?? 0) ?? "0"}
+        Rp{formatNumberShort(stock?.market_cap ?? 0) ?? "0"}
       </MyText>
     </div>
   );
