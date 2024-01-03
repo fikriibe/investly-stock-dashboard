@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AnalysisRating,
   CompetitorsSection,
@@ -8,6 +8,7 @@ import { useNews } from "@features/news/hooks";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import { stockService } from "@infra/services";
+import { StockType } from "@infra/services/stock/type";
 
 const FinancialHealth = dynamic(
   () =>
@@ -37,6 +38,12 @@ const HistoryFinance = dynamic(
 const OverviewSection = () => {
   const { query } = useRouter();
   const code = String(query.code).toUpperCase();
+  const [priceTimeframe, setPriceTimeframe] =
+    useState<StockType.ChartPrice.Request["timeframe"]>("1M");
+
+  const onChangeFilter = (time: StockType.ChartPrice.Request["timeframe"]) => {
+    setPriceTimeframe(time);
+  };
 
   const {
     data: stockData,
@@ -72,6 +79,20 @@ const OverviewSection = () => {
     { enabled: !!query.code }
   );
 
+  const { data: priceData } = stockService.price.query(
+    { code },
+    { enabled: !!query.code }
+  );
+
+  const {
+    data: priceChart,
+    isLoading: isPriceChartLoading,
+    refetch: refetchPriceChart,
+  } = stockService.priceChart.query(
+    { code, timeframe: priceTimeframe },
+    { enabled: !!query.code }
+  );
+
   return (
     <div>
       <div className="flex flex-row justify-between gap-4">
@@ -99,7 +120,14 @@ const OverviewSection = () => {
           />
         </div>
         <div className="w-full gap-6 flex-col flex">
-          <StockPriceChart />
+          <StockPriceChart
+            stockData={priceData?.data}
+            onPressFilter={onChangeFilter}
+            timeFrame={priceTimeframe}
+            priceData={priceChart?.data}
+            isLoading={isPriceChartLoading}
+            refetchChart={refetchPriceChart}
+          />
           <RevenueChart />
           <ExecutiveSection
             leaders={companyLeaders?.data}

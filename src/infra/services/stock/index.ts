@@ -63,4 +63,13 @@ export class StockService extends HttpBaseClient {
     }: StockType.ChartSummary.Request): Promise<StockType.ChartSummary.Response> =>
       this.get(`${code}/financial-summary`)
   );
+
+  priceChart = this.withQuery(
+    "stock/chart-price",
+    ({
+      code,
+      ...params
+    }: StockType.ChartPrice.Request): Promise<StockType.ChartPrice.Response> =>
+      this.get(`${code}/chart`, { params })
+  );
 }
