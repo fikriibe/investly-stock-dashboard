@@ -12,6 +12,6 @@ export interface InvestlyApiResponse<D = any> {
 }
 
 export interface InvestlyRequestPagination {
-  perpage: number;
-  page: number;
+  perpage?: number;
+  page?: number;
 }

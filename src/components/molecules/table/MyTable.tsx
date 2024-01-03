@@ -99,7 +99,7 @@ function TableExample<T extends { id: string; [x: string]: any }>({
   return (
     <div
       data-testid="myTable-container"
-      className="[&_td]:dark:bg-surface [&_th]:dark:bg-surface [&_th]:text-neutral-500"
+      className="[&_td]:dark:bg-surface [&_th]:dark:bg-surface [&_th]:text-neutral-500 h-full"
     >
       <CompactTable
         data={{ nodes: data }}
