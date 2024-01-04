@@ -72,10 +72,10 @@ const OverviewSection = () => {
   const {
     data: historyFinancial,
     isLoading: historyFinancialLoading,
-    refetch: refetchFinancialLoading,
+    refetch: refetchFinancialHistory,
     dataUpdatedAt: historyFinancialUpdatedAt,
   } = stockService.financialAsset.query(
-    { code, period: "annual", timeframe: "5Y" },
+    { code, period: "annual", timeframe: "10Y" },
     { enabled: !!query.code }
   );
 
@@ -111,6 +111,7 @@ const OverviewSection = () => {
             data={historyFinancial?.data}
             updateAt={historyFinancialUpdatedAt}
             isLoading={historyFinancialLoading}
+            onRefresh={refetchFinancialHistory}
           />
           <NewsList
             news={newsData?.data}
