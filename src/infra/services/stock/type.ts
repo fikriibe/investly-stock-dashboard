@@ -456,4 +456,30 @@ export namespace StockType {
         data: ItemData;
       }> {}
   }
+
+  export namespace ChartPrice {
+    export interface Request {
+      code: string;
+      timeframe?:
+        | "1D"
+        | "1W"
+        | "1M"
+        | "3M"
+        | "6M"
+        | "1Y"
+        | "3Y"
+        | "5Y"
+        | "10Y"
+        | "YTD"
+        | "ALL";
+    }
+    export type Response = InvestlyApiResponse<
+      {
+        date: string;
+        price: number;
+        change_percentage: number;
+        change: number;
+      }[]
+    >;
+  }
 }

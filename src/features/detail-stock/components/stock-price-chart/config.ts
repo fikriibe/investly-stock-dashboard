@@ -1,13 +1,24 @@
+import { StockType } from "@infra/services/stock/type";
 import { getTwColor } from "@utils/color";
 import { formatNumber } from "@utils/string";
 import moment from "moment";
 
+const ARRAY_FILTER: StockType.ChartPrice.Request["timeframe"][] = [
+  "1D",
+  "1W",
+  "1M",
+  "3M",
+  "YTD",
+  "1Y",
+  "3Y",
+  "5Y",
+];
 const generateConfig = (data: number[][], chartColor: string) => {
   return {
     chart: {
       type: "area",
       backgroundColor: "transparent",
-      height: 400,
+      height: 240,
       marginLeft: 24,
       marginRight: 48,
     },
@@ -47,7 +58,11 @@ const generateConfig = (data: number[][], chartColor: string) => {
         color: "white", // Set the font color for the tooltip
       },
       formatter: function () {
-        return formatNumber(this.y ?? 0) + " " + moment(this.x).format("HH:hh");
+        return (
+          moment(this.x).format("D MMM") +
+          " - " +
+          `Rp${formatNumber(this.y ?? 0)}`
+        );
       },
     },
     plotOptions: {
@@ -78,7 +93,7 @@ const generateConfig = (data: number[][], chartColor: string) => {
     },
     series: [
       {
-        name: "USSR/Russia",
+        name: "Chart Series",
         color: getTwColor(chartColor),
         data,
       },
@@ -86,4 +101,14 @@ const generateConfig = (data: number[][], chartColor: string) => {
   } as Highcharts.Options;
 };
 
-export default generateConfig;
+const addRupiahPrefix = (value: number) => {
+  let tempVal = "";
+  if (value > 0) {
+    tempVal = `Rp${value}`;
+  } else {
+    tempVal = `-Rp${value.toString().replace(/-/g, "")}`;
+  }
+  return `${tempVal}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+};
+
+export { generateConfig, ARRAY_FILTER, addRupiahPrefix };
