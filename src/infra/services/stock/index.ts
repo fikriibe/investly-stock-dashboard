@@ -63,4 +63,12 @@ export class StockService extends HttpBaseClient {
     }: StockType.ChartSummary.Request): Promise<StockType.ChartSummary.Response> =>
       this.get(`${code}/financial-summary`)
   );
+
+  consensusOverview = this.withQuery(
+    "stock/consensusOverview",
+    (
+      params: StockType.ConsensusOverview.Request
+    ): Promise<StockType.ConsensusOverview.Response> =>
+      this.get("consensus-overview", { params })
+  );
 }

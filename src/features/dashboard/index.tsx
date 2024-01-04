@@ -35,6 +35,13 @@ const TopGainerLoserLazy = dynamic(
   }
 );
 
+const AnalysisRating = dynamic(
+  () => import("../analytics-rating/components/list"),
+  {
+    loading: () => <LazyLoading />,
+  }
+);
+
 const Dashboard = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [gainerLoser, setGainerLoser] = useState<"top-gainer" | "top-loser">(
@@ -130,6 +137,17 @@ const Dashboard = () => {
               isLoading={topGainerLoserLoading}
               refetch={refetchTopGainerLoser}
               onChangeTab={(value) => setGainerLoser(value)}
+            />
+          </div>
+          <div className="my-4">
+            <AnalysisRating
+              page={1}
+              perpage={20}
+              rightHeader={
+                <MyButton variant="link" size="small" href="/analysis-rating">
+                  Show all
+                </MyButton>
+              }
             />
           </div>
         </div>

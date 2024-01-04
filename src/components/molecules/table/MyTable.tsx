@@ -22,7 +22,7 @@ interface Props<T> {
   // };
 }
 
-function TableExample<T extends { id: string; [x: string]: any }>({
+function MyTable<T extends { id: string; [x: string]: any }>({
   data,
   columns,
   sorting,
@@ -112,4 +112,4 @@ function TableExample<T extends { id: string; [x: string]: any }>({
   );
 }
 
-export default TableExample;
+export default MyTable;
