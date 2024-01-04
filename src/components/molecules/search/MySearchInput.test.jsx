@@ -10,7 +10,7 @@ describe("MySearchInput", () => {
 
   it("calls onReset when the reset button is clicked", () => {
     const onResetMock = jest.fn();
-    render(<MySearchInput showReset onReset={onResetMock} />);
+    render(<MySearchInput showReset handleReset={onResetMock} />);
 
     fireEvent.click(screen.getByTestId("reset-button"));
 

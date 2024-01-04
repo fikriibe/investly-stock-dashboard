@@ -111,7 +111,7 @@ const MyHeader = () => {
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
           showReset={!!search}
-          onReset={() => onSearch("")}
+          handleReset={() => onSearch("")}
         />
         {focus && (!!data || isLoading) && (
           <div className="absolute top-[100%] w-full">
