@@ -1,9 +1,8 @@
-import { MyText } from "@components/atoms";
+import { MyButton, MyText } from "@components/atoms";
 import { MyChart, MyEmptyList } from "@components/molecules";
-import React, { FC, useMemo } from "react";
+import React, { FC, useEffect, useMemo, useState } from "react";
 import getSpiderwebChartOptions from "./config";
 import { StockType } from "@infra/services/stock/type";
-import { formatNumber } from "@utils/string";
 import {
   generateCategoriesHealth,
   generateValueHealth,
@@ -19,7 +18,9 @@ type Props = {
 type OmitCode = Omit<StockType.ChartSummary.Item, "code">;
 
 const FinancialHealth: FC<Props> = ({ item, health, isLoading, onRefresh }) => {
+  const [isShowFullDesc, setIsShowFullDesc] = useState<boolean>(true);
   const { code, name, market_cap, ...data } = health ?? {};
+  const isShowButtonLess = item?.description?.length ?? 0 < 500;
   const options = useMemo(() => {
     const categories = generateCategoriesHealth(data as OmitCode);
     const scoresArray = generateValueHealth(data as OmitCode);
@@ -58,13 +59,31 @@ const FinancialHealth: FC<Props> = ({ item, health, isLoading, onRefresh }) => {
     if (!isLoading && item?.description) {
       return (
         <>
-          <div className="flex flex-col gap-2 w-[60%]">
+          <div className="flex flex-col gap-2 w-[60%] overflow-visible">
             <MyText variant="heading-md">{`${code}`} stock overview</MyText>
-            <MyText variant="paragraph-md">{item?.description}</MyText>
+            <MyText
+              variant="paragraph-md"
+              textClass={isShowFullDesc ? "" : "line-clamp-[10]"}
+            >
+              {item?.description}
+            </MyText>
+            {isShowButtonLess && (
+              <MyButton
+                size="x-small"
+                type="button"
+                variant="link"
+                onClick={() => setIsShowFullDesc((prev) => !prev)}
+                containerStyle="-ml-2"
+              >
+                {isShowFullDesc ? "Show Less" : "Show More"}
+              </MyButton>
+            )}
           </div>
-          <div className="w-[40%] overflow-visible">
-            <MyChart id="spider-web" options={options} />
-          </div>
+          <MyChart
+            id="spider-web"
+            options={options}
+            className="overflow-visible w-[40%] rounded-[12px] h-[200px]"
+          />
         </>
       );
     }
@@ -73,10 +92,24 @@ const FinancialHealth: FC<Props> = ({ item, health, isLoading, onRefresh }) => {
         <MyEmptyList onRefresh={onRefresh} />;
       </div>
     );
-  }, [code, isLoading, item?.description, onRefresh, options]);
+  }, [
+    code,
+    isLoading,
+    isShowButtonLess,
+    isShowFullDesc,
+    item?.description,
+    onRefresh,
+    options,
+  ]);
+
+  useEffect(() => {
+    if (isShowButtonLess) {
+      setIsShowFullDesc(false);
+    }
+  }, [isShowButtonLess]);
 
   return (
-    <div className="p-4 border mb-4 border-neutral-600 w-1/2 gap-4 h-fit flex rounded-[12px]">
+    <div className="p-4 border mb-4 border-neutral-600 w-1/2 gap-4 h-fit flex rounded-[12px] overflow-visible">
       {content}
     </div>
   );
