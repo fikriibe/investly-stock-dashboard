@@ -24,7 +24,7 @@ const NewsCard: FC<NewsCardProps> = ({
   const renderTag = useMemo(() => {
     if (!!tag?.stock?.length) {
       return (
-        <div className="flex flex-row items-center gap-3 mt-4">
+        <div className="flex flex-wrap items-center gap-y-1 gap-x-3 mt-4">
           {tag?.stock.map(({ code, change_percentage }, idx) => (
             <Link
               key={idx}
@@ -90,12 +90,13 @@ const NewsCard: FC<NewsCardProps> = ({
           </div>
           {renderTag}
         </div>
-        <div className="relative bg-neutral-700 h-24 w-24 rounded-lg p-6 overflow-hidden">
+        <div className="relative bg-neutral-700 h-24 w-24 rounded-lg overflow-hidden">
           <Image
             alt="investly-logo"
             src={image}
-            objectFit="cover"
-            fill={true}
+            fill
+            style={{ objectFit: "cover" }}
+            sizes="(max-width: 94px) 100vw, (max-width: 36px) 50vw, 96px"
           />
         </div>
       </div>

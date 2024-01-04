@@ -117,6 +117,7 @@ const OverviewSection = () => {
             isLoading={newsLoading}
             showButton={true}
             onRefresh={refetchNews}
+            customHref={`/news?stock=${code}`}
           />
         </div>
         <div className="w-full gap-6 flex-col flex">
