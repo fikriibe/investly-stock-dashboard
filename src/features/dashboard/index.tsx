@@ -47,8 +47,22 @@ const Dashboard = () => {
   const [gainerLoser, setGainerLoser] = useState<"top-gainer" | "top-loser">(
     "top-gainer"
   );
-  const { data, isError, isLoading, refetch } =
-    stockService.marketOverview.query({ page: 1, perpage: 10 });
+  const {
+    data: MOdata,
+    isError: MOIsError,
+    isLoading: MoIsLoading,
+    refetch: MoRefetch,
+  } = stockService.marketOverview.query({ page: 1, perpage: 10 });
+
+  const {
+    data: COData,
+    isLoading: COIsLoading,
+    isError: COIsError,
+    refetch: CORefetch,
+  } = stockService.consensusOverview.query({
+    perpage: 20,
+    page: 1,
+  });
 
   const {
     data: newsData,
@@ -118,10 +132,10 @@ const Dashboard = () => {
             </div>
 
             <MarketOverviewTable
-              data={data?.data ?? []}
-              isError={isError}
-              isLoading={isLoading}
-              refetch={refetch}
+              data={MOdata?.data ?? []}
+              isError={MOIsError}
+              isLoading={MoIsLoading}
+              refetch={MoRefetch}
             />
           </div>
           <div className="border border-neutral-600 rounded-lg mt-4">
@@ -141,8 +155,10 @@ const Dashboard = () => {
           </div>
           <div className="my-4">
             <AnalysisRating
-              page={1}
-              perpage={20}
+              data={COData?.data ?? []}
+              isLoading={COIsLoading}
+              isError={COIsError}
+              refetch={CORefetch}
               rightHeader={
                 <MyButton variant="link" size="small" href="/analysis-rating">
                   Show all
