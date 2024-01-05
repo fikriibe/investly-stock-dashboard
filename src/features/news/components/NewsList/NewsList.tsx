@@ -1,11 +1,11 @@
-import React, { FC, useMemo, useCallback } from "react";
+import React, { FC, useMemo } from "react";
 import { NewsCard } from "..";
 import { MyButton, MyText } from "@components/atoms";
-import { useRouter } from "next/navigation";
 import { ROUTES } from "src/routes";
 import { NewsServiceType } from "@infra/services/news/type";
 import NewsSkeleton from "./components/NewsSkeleton";
 import { MyEmptyList } from "@components/molecules";
+import Link from "next/link";
 
 interface NewsListProps {
   className?: string;
@@ -13,6 +13,7 @@ interface NewsListProps {
   news?: NewsServiceType.NewsList.Response["data"];
   isLoading?: boolean;
   onRefresh?: () => void;
+  customHref?: string;
 }
 
 const NewsList: FC<NewsListProps> = ({
@@ -21,28 +22,25 @@ const NewsList: FC<NewsListProps> = ({
   showButton = true,
   isLoading = false,
   onRefresh,
+  customHref,
 }) => {
-  const router = useRouter();
-  const navigateToNews = useCallback(() => {
-    router.push(ROUTES.NEWS_LIST);
-  }, [router]);
-
   const renderButton = useMemo(() => {
     if (showButton && !!news?.length) {
       return (
-        <MyButton
-          onClick={navigateToNews}
-          type="button"
-          color="primary"
-          variant="teriary"
-          size="small"
-        >
-          Load More News
-        </MyButton>
+        <Link href={customHref ?? ROUTES.NEWS_LIST}>
+          <MyButton
+            type="button"
+            color="primary"
+            variant="teriary"
+            size="small"
+          >
+            Load More News
+          </MyButton>
+        </Link>
       );
     }
     return <></>;
-  }, [showButton, news?.length, navigateToNews]);
+  }, [showButton, news?.length, customHref]);
 
   const renderContent = useMemo(() => {
     if (isLoading) {
