@@ -7,13 +7,13 @@ export class StockService extends HttpBaseClient {
     (
       params: StockType.MarketOverview.Request
     ): Promise<StockType.MarketOverview.Response> =>
-      this.get("market-overview", { params })
+      this.get("/market-overview", { params })
   );
 
   price = this.withQuery(
     "stock/price",
     ({ code }: StockType.Price.Request): Promise<StockType.Price.Response> =>
-      this.get(`${code?.toUpperCase()}/price`)
+      this.get(`/${code?.toUpperCase()}/price`)
   );
 
   financialAsset = this.withQuery(
@@ -22,14 +22,14 @@ export class StockService extends HttpBaseClient {
       code,
       ...params
     }: StockType.FinancialAsset.Request): Promise<StockType.FinancialAsset.Response> =>
-      this.get(`${code}/financial`, { params })
+      this.get(`/${code}/financial`, { params })
   );
 
   topGainerLoser = this.withQuery(
     "stock/top-gainers-losers",
     (
       params: StockType.TopGainerLoser.Request
-    ): Promise<StockType.TopGainerLoser.Response> => this.get(`${params}`)
+    ): Promise<StockType.TopGainerLoser.Response> => this.get(`/${params}`)
   );
 
   revenueDiagram = this.withQuery(
@@ -38,7 +38,7 @@ export class StockService extends HttpBaseClient {
       code,
       ...params
     }: StockType.RevenueDiagram.Request): Promise<StockType.RevenueDiagram.Response> =>
-      this.get(`${code.toUpperCase()}/revenue-diagram`, { params })
+      this.get(`/${code.toUpperCase()}/revenue-diagram`, { params })
   );
 
   companyLeader = this.withQuery(
@@ -46,14 +46,14 @@ export class StockService extends HttpBaseClient {
     ({
       code,
     }: StockType.CompanyLeader.Request): Promise<StockType.CompanyLeader.Response> =>
-      this.get(`${code}/company-leader`)
+      this.get(`/${code}/company-leader`)
   );
   profile = this.withQuery(
     "stock/profile",
     ({
       code,
     }: StockType.Profile.Request): Promise<StockType.Profile.Response> =>
-      this.get(`${code}/profile`)
+      this.get(`/${code}/profile`)
   );
 
   chartSummary = this.withQuery(
@@ -61,7 +61,7 @@ export class StockService extends HttpBaseClient {
     ({
       code,
     }: StockType.ChartSummary.Request): Promise<StockType.ChartSummary.Response> =>
-      this.get(`${code}/financial-summary`)
+      this.get(`/${code}/financial-summary`)
   );
 
   priceChart = this.withQuery(
@@ -70,6 +70,24 @@ export class StockService extends HttpBaseClient {
       code,
       ...params
     }: StockType.ChartPrice.Request): Promise<StockType.ChartPrice.Response> =>
-      this.get(`${code}/chart`, { params })
+      this.get(`/${code}/chart`, { params })
+  );
+
+  stockList = this.withQuery(
+    "stock/list",
+    (
+      params: StockType.StockList.Request
+    ): Promise<StockType.StockList.Response> => {
+      return this.get("", { params });
+    }
+  );
+
+  updateStock = this.withQuery(
+    "stock/update-competitors",
+    ({
+      code,
+      competitors,
+    }: StockType.UpdateCompetitors.Request): Promise<StockType.UpdateCompetitors.Response> =>
+      this.put(`/${code}/competitor-preference`, { competitors })
   );
 }

@@ -1,4 +1,4 @@
-import { watchListService } from "@infra/services";
+import { stockService } from "@infra/services";
 import { useMemo, useState, useCallback, useEffect } from "react";
 import { toast } from "react-toastify";
 import useWatchlist from "./useWatchlist";
@@ -37,7 +37,7 @@ export default function usePopupIndex({
     refetch: searchIndex,
     data: searchIndexResult,
     isFetching,
-  } = watchListService.searchIndex.query(
+  } = stockService.stockList.query(
     { q: keyword, type: "INDEX" },
     { enabled: false }
   );
