@@ -104,7 +104,11 @@ const OverviewSection = () => {
         />
         <AnalysisRating data={[]} />
       </div>
-      <CompetitorsSection data={chartSummary?.data.competitor} title={code} />
+      <CompetitorsSection
+        data={chartSummary?.data.competitor}
+        title={code}
+        isLoading={loadingChart}
+      />
       <div className="grid grid-cols-2 gap-6 w-full">
         <div className="w-full">
           <HistoryFinance

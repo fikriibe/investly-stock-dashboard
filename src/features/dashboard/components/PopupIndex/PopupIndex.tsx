@@ -107,7 +107,7 @@ const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
       </MyText>
       <MySearchInput
         placeholder="Search here"
-        onReset={() => reset()}
+        handleReset={() => reset()}
         {...register("searchIndex")}
         showReset={isDirty}
       />
