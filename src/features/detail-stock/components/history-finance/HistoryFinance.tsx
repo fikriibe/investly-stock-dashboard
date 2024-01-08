@@ -1,9 +1,17 @@
 import { MyText } from "@components/atoms";
 import MyTable, { MyTableColumn } from "@components/molecules/table";
 import React, { FC, useMemo } from "react";
-import { periodeColumnGenerator } from "./config";
+import {
+  dummyBalanceCell,
+  dummyCashFlowCell,
+  dummyIncomeCell,
+  dummyYears,
+  periodeColumnGenerator,
+  renderDummyCell,
+} from "./config";
 import { StockType } from "@infra/services/stock/type";
-import { convertEpoch, shortMonth } from "@utils/dateFormat";
+import { convertEpoch } from "@utils/dateFormat";
+import { MyEmptyList } from "@components/molecules";
 
 type ItemTable = {
   id: string;
@@ -16,23 +24,33 @@ type ChildProps = {
   title: string;
   updateAt: string;
   isLoading?: boolean;
+  onRefresh?: () => void;
 };
 
 type Props = {
   data?: StockType.FinancialAsset.Item[];
   updateAt?: number;
   isLoading?: boolean;
+  onRefresh?: () => void;
 };
 
-const HistoryFinance: FC<Props> = ({ data, updateAt, isLoading }) => {
+const HistoryFinance: FC<Props> = ({
+  data,
+  updateAt,
+  isLoading,
+  onRefresh,
+}) => {
   const resolveData = useMemo(() => {
     if (!data) {
       return [];
     }
-    return data.slice(-3);
+    return data.reverse();
   }, [data]);
 
   const incomeStatement = useMemo(() => {
+    if (isLoading) {
+      return renderDummyCell(dummyIncomeCell);
+    }
     const metrics = Object.keys(resolveData[0]?.income_statement ?? []);
     const statement = metrics.map((metric) => {
       return resolveData.reduce((result, item) => {
@@ -43,9 +61,12 @@ const HistoryFinance: FC<Props> = ({ data, updateAt, isLoading }) => {
       }, {} as ItemTable);
     });
     return statement;
-  }, [resolveData]);
+  }, [isLoading, resolveData]);
 
   const balanceSheet = useMemo(() => {
+    if (isLoading) {
+      return renderDummyCell(dummyBalanceCell);
+    }
     const metrics = Object.keys(resolveData[0]?.balance_sheet ?? []);
     const statement = metrics.map((metric) => {
       return resolveData.reduce((result, item) => {
@@ -56,9 +77,12 @@ const HistoryFinance: FC<Props> = ({ data, updateAt, isLoading }) => {
       }, {} as ItemTable);
     });
     return statement;
-  }, [resolveData]);
+  }, [isLoading, resolveData]);
 
   const cashFlow = useMemo(() => {
+    if (isLoading) {
+      return renderDummyCell(dummyCashFlowCell);
+    }
     const metrics = Object.keys(resolveData[0]?.cash_flow ?? []);
     const statement = metrics.map((metric) => {
       return resolveData.reduce((result, item) => {
@@ -69,10 +93,12 @@ const HistoryFinance: FC<Props> = ({ data, updateAt, isLoading }) => {
       }, {} as ItemTable);
     });
     return statement;
-  }, [resolveData]);
+  }, [isLoading, resolveData]);
 
   const arrayColumn = useMemo(() => {
-    return periodeColumnGenerator(resolveData.map((item) => item.year));
+    return periodeColumnGenerator(
+      !!resolveData.length ? resolveData.map((item) => item.year) : dummyYears
+    );
   }, [resolveData]);
 
   return (
@@ -85,6 +111,7 @@ const HistoryFinance: FC<Props> = ({ data, updateAt, isLoading }) => {
           title="Income Statement"
           updateAt={convertEpoch(updateAt)}
           isLoading={isLoading}
+          onRefresh={onRefresh}
         />
         <BoxTable
           data={balanceSheet}
@@ -92,6 +119,7 @@ const HistoryFinance: FC<Props> = ({ data, updateAt, isLoading }) => {
           title="Balance Sheet"
           updateAt={convertEpoch(updateAt)}
           isLoading={isLoading}
+          onRefresh={onRefresh}
         />
         <BoxTable
           data={cashFlow}
@@ -99,6 +127,7 @@ const HistoryFinance: FC<Props> = ({ data, updateAt, isLoading }) => {
           title="Cash Flow"
           updateAt={convertEpoch(updateAt)}
           isLoading={isLoading}
+          onRefresh={onRefresh}
         />
       </div>
     </div>
@@ -112,7 +141,22 @@ const BoxTable: FC<ChildProps> = ({
   title,
   updateAt,
   isLoading,
+  onRefresh,
 }) => {
+  const content = useMemo(() => {
+    if (!!data.length || isLoading) {
+      return (
+        <div className="overflow-y-auto h-[320px]">
+          <MyTable data={data} columns={column} isLoading={isLoading} />
+        </div>
+      );
+    }
+    return (
+      <div className="h-[320px] w-full flex items-center justify-center">
+        <MyEmptyList onRefresh={onRefresh} />
+      </div>
+    );
+  }, [column, data, isLoading, onRefresh]);
   return (
     <div className="flex flex-col w-full max-h-[400px] border border-neutral-600 rounded-[12px] overflow-hidden">
       <div className="p-4 border-b border-neutral-600">
@@ -125,9 +169,7 @@ const BoxTable: FC<ChildProps> = ({
           Last update {`${updateAt}`}
         </MyText>
       </div>
-      <div className="overflow-y-auto">
-        <MyTable data={data} columns={column} isLoading={isLoading} />
-      </div>
+      {content}
     </div>
   );
 };

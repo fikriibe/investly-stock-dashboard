@@ -2,6 +2,48 @@ import { MyText } from "@components/atoms";
 import { MyTableColumn } from "@components/molecules/table/config";
 import { formatNumberShort, transformMetricName } from "@utils/string";
 import { generateColumnNumber } from "@utils/table";
+const dummyIncomeCell = [
+  "Revenue",
+  "Revenue Growth",
+  "Ebitda",
+  "Ebitda Growth",
+  "Ebitda Ratio",
+  "Ebitda Ratio Growth",
+  "Operating Income",
+];
+
+const dummyBalanceCell = [
+  "Total Asset",
+  "Total Asset Growth",
+  "Total Liabilities",
+  "Total Liabilities Growth",
+  "Total Equity",
+  "Total Debt",
+  "Total Debt Growth",
+];
+
+const dummyCashFlowCell = [
+  "Net Income",
+  "Net Income Growth",
+  "Accounts Receivable",
+  "Accounts Receivable Growth",
+  "Accounts Payable",
+  "Accounts Payable Growth",
+  "Dividend Paid",
+];
+
+const dummyYears = [2023, 2022, 2021];
+
+function renderDummyCell(dummyCell: string[]) {
+  return dummyCell.map((item) => {
+    return {
+      id: item,
+      2023: 0,
+      2022: 0,
+      2021: 0,
+    };
+  });
+}
 
 function periodeColumnGenerator(arrayPeriod: number[]) {
   return [
@@ -28,70 +70,11 @@ function periodeColumnGenerator(arrayPeriod: number[]) {
   ] as MyTableColumn<any>[];
 }
 
-const dummyBalanceSheet = [
-  {
-    id: "Cash & ST Invest",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-  {
-    id: "Current Assets",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-  {
-    id: "Total Assets",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-  {
-    id: "Total Liabilities",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-  {
-    id: "Total Equity",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-  {
-    id: "Total Debt",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-];
-
-const dummyCashflow = [
-  {
-    id: "Cash Flow Operations",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-  {
-    id: "Cash From Investing",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-  {
-    id: "Cash From Financing",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-  {
-    id: "Free Cash Flow",
-    Dec_20: 12312,
-    Dec_21: 120000,
-    Dec_22: 130000,
-  },
-];
-
-export { periodeColumnGenerator, dummyBalanceSheet, dummyCashflow };
+export {
+  periodeColumnGenerator,
+  dummyBalanceCell,
+  dummyCashFlowCell,
+  dummyIncomeCell,
+  renderDummyCell,
+  dummyYears,
+};
