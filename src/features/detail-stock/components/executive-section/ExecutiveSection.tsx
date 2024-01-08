@@ -1,7 +1,9 @@
 import { MyText } from "@components/atoms";
 import { MyEmptyList } from "@components/molecules";
 import { StockType } from "@infra/services/stock/type";
-import React, { FC, useMemo } from "react";
+import { CUSTOMER_SUPPORT_WHATSAPP } from "@utils/contants";
+import Link from "next/link";
+import React, { FC, useCallback, useMemo } from "react";
 
 type ExecutiveSectionProp = {
   leaders?: StockType.CompanyLeader.Item[];
@@ -37,6 +39,19 @@ const ExcecutiveSection: FC<ExecutiveSectionProp> = ({
       </div>
     );
   }, [leaders, loadingLeader, onLeaderRefresh]);
+
+  const onCustomerSupportClick = useCallback(() => {
+    const content = "Hello, what can we help you?";
+    const encoded = encodeURI(
+      `https://web.whatsapp.com/send?phone=${CUSTOMER_SUPPORT_WHATSAPP}&text=${content}`
+    );
+    window.open(
+      encoded,
+      "targetWindow",
+      "toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=780,height=550"
+    );
+  }, []);
+
   return (
     <div className="border border-neutral-600 rounded-[12px] p-4">
       <MyText variant="heading-md">Executives</MyText>
@@ -47,6 +62,19 @@ const ExcecutiveSection: FC<ExecutiveSectionProp> = ({
         <Header />
         {content}
       </div>
+      <MyText
+        variant="paragraph-sm"
+        color="text-neutral-500"
+        containerStyle="pt-4"
+      >
+        Is executive data uncomplete? Visit
+        <a
+          className="cursor-pointer text-primary-300 font-bold px-1"
+          onClick={onCustomerSupportClick}
+        >
+          Customer Support
+        </a>
+      </MyText>
     </div>
   );
 };
