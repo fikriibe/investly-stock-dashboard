@@ -11,9 +11,10 @@ import CompetitorsEdit from "./CompetitorsEdit";
 import { MyEmptyList } from "@components/molecules";
 
 type Props = {
-  title?: string;
+  code?: string;
   data?: StockType.ChartSummary.Item[];
   isLoading?: boolean;
+  onRefresh?: () => void;
 };
 
 const EnumColor: Record<number, string> = {
@@ -24,7 +25,12 @@ const EnumColor: Record<number, string> = {
 };
 
 type OmitCode = Omit<StockType.ChartSummary.Item, "code">;
-const CompetitorsSection: FC<Props> = ({ title, data, isLoading }) => {
+const CompetitorsSection: FC<Props> = ({
+  code,
+  data,
+  isLoading,
+  onRefresh,
+}) => {
   const [showEditCompetitors, setShowEditCompetitors] =
     useState<boolean>(false);
 
@@ -84,22 +90,22 @@ const CompetitorsSection: FC<Props> = ({ title, data, isLoading }) => {
     }
     return (
       <div className="w-full flex items-center justify-center h-[312px]">
-        <MyEmptyList />
+        <MyEmptyList onRefresh={onRefresh} />
       </div>
     );
-  }, [data, isLoading]);
+  }, [data, isLoading, onRefresh]);
 
   return (
     <div className="rounded-[12px] border border-neutral-600 my-4 p-4 overflow-y-visible relative">
-      <CompetitorsEdit
-        showPopup={showEditCompetitors}
-        initialSelected={currentCompetitors}
-        onClickOutSide={() => setShowEditCompetitors(false)}
-      />
+      {showEditCompetitors && (
+        <CompetitorsEdit
+          code={code ?? ""}
+          initialSelected={currentCompetitors}
+          onClickOutSide={() => setShowEditCompetitors(false)}
+        />
+      )}
       <div className="flex flex-row justify-between">
-        <MyText variant="heading-md">{`${
-          title ?? "Stock"
-        } Competitors`}</MyText>
+        <MyText variant="heading-md">{`${code ?? "Stock"} Competitors`}</MyText>
         {!isLoading && (
           <MyButton
             type="button"

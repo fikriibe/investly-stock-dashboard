@@ -106,8 +106,9 @@ const OverviewSection = () => {
       </div>
       <CompetitorsSection
         data={chartSummary?.data.competitor}
-        title={code}
+        code={code}
         isLoading={loadingChart}
+        onRefresh={refetchChart}
       />
       <div className="grid grid-cols-2 gap-6 w-full">
         <div className="w-full">

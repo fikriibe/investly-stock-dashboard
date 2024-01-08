@@ -1,32 +1,63 @@
+import { stockService } from "@infra/services";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { isEqual } from "lodash";
+import { toast } from "react-toastify";
 
-const dummyFetch = () => {
-  return [
-    {
-      id: "BBCAA",
-      code: "BBCA",
-      name: "Bank Central Asia",
-      logo_url:
-        "https://images.unsplash.com/photo-1647527936177-91a0ffa7f535?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    },
-    {
-      id: "BBCAB",
-      code: "BMRI",
-      name: "PT Bank Mandiri (Persero) Tbk",
-      logo_url:
-        "https://images.unsplash.com/photo-1647527936177-91a0ffa7f535?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    },
-  ];
-};
-
-export default function useEditCompetitors() {
+type Props = { code: string; onClose?: () => void; prevCompetitors?: string[] };
+export default function useEditCompetitors({
+  code,
+  onClose,
+  prevCompetitors,
+}: Props) {
   const [keyword, setKeyword] = useState<string>();
   const [selectedCompetitors, setSelectedCompetitors] = useState<string[]>([]);
 
-  const onSuccess = () => {
+  const { refetch: refetchChart } = stockService.chartSummary.query(
+    { code },
+    { enabled: false }
+  );
+
+  const { data: profile } = stockService.profile.query(
+    { code },
+    { enabled: false }
+  );
+
+  const {
+    data,
+    refetch,
+    isLoading: isLoadingStockList,
+  } = stockService.stockList.query(
+    { perpage: 800, type: "STOCK", q: keyword, sector: profile?.data?.sector },
+    { enabled: false }
+  );
+
+  const onSettled = () => {
     setKeyword("");
     setSelectedCompetitors([]);
+    onClose?.();
   };
+
+  const onSuccess = () => {
+    refetchChart();
+    toast.success("Success updating competitors!");
+  };
+
+  const onError = () => {
+    toast.error(
+      "Whoops, the system failed to save your list. Please try again."
+    );
+  };
+
+  const { mutate, isLoading: isLoadingSave } =
+    stockService.updateStock.mutation({
+      onSuccess,
+      onError,
+      onSettled,
+    });
+
+  const onSaveUpdate = useCallback(() => {
+    mutate({ code, competitors: selectedCompetitors });
+  }, [code, mutate, selectedCompetitors]);
 
   const getStateSelected = useCallback(
     (code: string) => {
@@ -35,7 +66,7 @@ export default function useEditCompetitors() {
     [selectedCompetitors]
   );
 
-  const addTempCompetitors = useCallback(
+  const onAddTempCompetitors = useCallback(
     (code: string) => {
       if (getStateSelected(code)) {
         setSelectedCompetitors((prev) => prev.filter((item) => item !== code));
@@ -46,26 +77,29 @@ export default function useEditCompetitors() {
     [getStateSelected]
   );
 
-  const data = dummyFetch();
-
   const isButtonSaveValid = useMemo(
-    () => !!selectedCompetitors.length && selectedCompetitors.length <= 4,
-    [selectedCompetitors.length]
+    () =>
+      !!selectedCompetitors.length &&
+      selectedCompetitors.length <= 4 &&
+      !isEqual(prevCompetitors?.sort(), selectedCompetitors.sort()),
+    [prevCompetitors, selectedCompetitors]
   );
 
   useEffect(() => {
-    if (keyword) {
-      console.log("INSERT FUNCTION SEARCH HERE");
-    }
-  }, [keyword]);
+    refetch();
+  }, [keyword, refetch]);
 
   return {
     data,
+    keyword,
     isButtonSaveValid,
     selectedCompetitors,
     setSelectedCompetitors,
-    getStateSelected,
-    addTempCompetitors,
     setKeyword,
+    getStateSelected,
+    isLoadingStockList,
+    isLoadingSave,
+    onAddTempCompetitors,
+    onSaveUpdate,
   };
 }

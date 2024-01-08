@@ -1,8 +1,8 @@
 import { MyAvatar, MyText } from "@components/atoms";
 import { MySearchInput } from "@components/molecules";
 import { localTemp } from "@infra/libs/storage";
-import { watchListService } from "@infra/services";
-import { WatchlistServiceType } from "@infra/services/watchlist/type";
+import { stockService } from "@infra/services";
+import { StockType } from "@infra/services/stock/type";
 import { ListGroup } from "flowbite-react";
 import { debounce } from "lodash";
 import Image from "next/image";
@@ -16,7 +16,7 @@ const MyHeader = () => {
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const { data, mutate } = watchListService.searchIndex.mutation({
+  const { data, mutate } = stockService.stockList.mutation({
     onSettled: () => setIsLoading(false),
   });
 
@@ -43,12 +43,7 @@ const MyHeader = () => {
   );
 
   const renderItem = useCallback(
-    ({
-      code,
-      logo_url,
-      name,
-      id,
-    }: WatchlistServiceType.SearchIndex.IndexItem) => (
+    ({ code, logo_url, name, id }: StockType.StockList.IndexItem) => (
       <ListGroup.Item key={id} href={`/stock/${code}`}>
         <div className="rounded-full w-6 h-6 overflow-hidden">
           <Image src={logo_url} alt="" width={24} height={24} />
@@ -67,10 +62,7 @@ const MyHeader = () => {
   );
 
   const contentSearch = useCallback(
-    (
-      data: WatchlistServiceType.SearchIndex.IndexItem[],
-      isLoading: boolean
-    ) => {
+    (data: StockType.StockList.IndexItem[], isLoading: boolean) => {
       if (isLoading) {
         return Array(5).fill("").map(renderItemLoading);
       }

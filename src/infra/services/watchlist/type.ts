@@ -1,8 +1,4 @@
-import {
-  InvestlyApiMeta,
-  InvestlyApiResponse,
-  InvestlyRequestPagination,
-} from "@type/api";
+import { InvestlyApiResponse } from "@type/api";
 
 export namespace WatchlistServiceType {
   export interface IndexItem {
@@ -20,23 +16,5 @@ export namespace WatchlistServiceType {
     };
     export type Response = InvestlyApiResponse<IndexItem[]>;
     export type AddRemoveResponse = InvestlyApiResponse<IndexItem>;
-  }
-
-  export namespace SearchIndex {
-    export type IndexItem = {
-      id: string;
-      code: string;
-      name: string;
-      logo_url: string;
-      sector: string;
-    };
-    export type Request = {
-      q?: string;
-      sort?: "asc" | "desc";
-      type: "INDEX" | "STOCK";
-    } & InvestlyRequestPagination;
-    export type Response = InvestlyApiResponse<IndexItem[]> & {
-      meta: InvestlyApiMeta;
-    };
   }
 }

@@ -482,4 +482,31 @@ export namespace StockType {
       }[]
     >;
   }
+
+  export namespace StockList {
+    export type IndexItem = {
+      id: string;
+      code: string;
+      name: string;
+      logo_url: string;
+      sector: string;
+    };
+    export type Request = {
+      q?: string;
+      sort?: "asc" | "desc";
+      type: "INDEX" | "STOCK";
+      sector?: string;
+    } & InvestlyRequestPagination;
+    export type Response = InvestlyApiResponse<IndexItem[]> & {
+      meta: InvestlyApiMeta;
+    };
+  }
+
+  export namespace UpdateCompetitors {
+    export type Request = {
+      code: string;
+      competitors: string[];
+    };
+    export type Response = InvestlyApiResponse;
+  }
 }
