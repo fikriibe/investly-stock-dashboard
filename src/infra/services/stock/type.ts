@@ -457,6 +457,46 @@ export namespace StockType {
       }> {}
   }
 
+  export namespace ConsensusOverview {
+    export interface ConsensusItem {
+      id: string;
+      code: string;
+      action: string;
+      company_name: string;
+      document: {
+        name_display: string;
+        full_path: string;
+        size: number;
+        mime_type: ".pdf";
+      };
+      target_price: number;
+      initial_price: number;
+      created_at: string;
+    }
+
+    export interface Item {
+      code: string;
+      name: string;
+      logo_url: string;
+      action: {
+        buy: {
+          percentage: number;
+          total: number;
+        };
+        sell: {
+          percentage: number;
+          total: number;
+        };
+      };
+      consensus: ConsensusItem[];
+    }
+
+    export type Request = InvestlyRequestPagination;
+
+    export interface Response extends InvestlyApiResponse<Item[]> {
+      meta: InvestlyApiMeta;
+    }
+  }
   export namespace ChartPrice {
     export interface Request {
       code: string;
