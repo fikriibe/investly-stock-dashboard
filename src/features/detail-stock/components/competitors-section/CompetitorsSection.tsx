@@ -40,7 +40,7 @@ const CompetitorsSection: FC<Props> = ({
   }, []);
 
   const currentCompetitors = useMemo(
-    () => data?.map(({ code }) => code) ?? [],
+    () => data?.map((item) => item?.code) ?? [],
     [data]
   );
 
@@ -49,7 +49,7 @@ const CompetitorsSection: FC<Props> = ({
       return (
         <div className="flex w-full gap-6 mt-4">
           {data?.map((item, idx) => {
-            const { code, name, market_cap, ...data } = item;
+            const { code, name, market_cap, ...data } = item ?? {};
             const categories = generateCategoriesHealth(data as OmitCode);
             const scoresArray = generateValueHealth(data as OmitCode);
             return (

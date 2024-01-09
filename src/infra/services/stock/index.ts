@@ -90,4 +90,12 @@ export class StockService extends HttpBaseClient {
     }: StockType.UpdateCompetitors.Request): Promise<StockType.UpdateCompetitors.Response> =>
       this.put(`/${code}/competitor-preference`, { competitors })
   );
+
+  consensusDetail = this.withQuery(
+    "stock/consensus-detail",
+    ({
+      code,
+    }: StockType.ConsensusDetail.Request): Promise<StockType.ConsensusDetail.Response> =>
+      this.get(`/${code}/consensus`)
+  );
 }

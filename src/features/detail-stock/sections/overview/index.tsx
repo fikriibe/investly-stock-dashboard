@@ -93,6 +93,13 @@ const OverviewSection = () => {
     { enabled: !!query.code }
   );
 
+  const {
+    data: consensus,
+    isError: isErrorConsensus,
+    isLoading: isLoadingConsensus,
+    refetch: refetchConsensus,
+  } = stockService.consensusDetail.query({ code }, { enabled: !!query.code });
+
   return (
     <div>
       <div className="flex flex-row justify-between gap-4">
@@ -102,7 +109,12 @@ const OverviewSection = () => {
           isLoading={loadingProfile || loadingChart}
           onRefresh={refetchProfile}
         />
-        <AnalysisRating data={[]} />
+        <AnalysisRating
+          consensus={consensus?.data}
+          isError={isErrorConsensus}
+          isLoading={isLoadingConsensus}
+          onRefresh={refetchConsensus}
+        />
       </div>
       <CompetitorsSection
         data={chartSummary?.data.competitor}
