@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AnalysisRating,
   CompetitorsSection,
@@ -8,6 +8,7 @@ import { useNews } from "@features/news/hooks";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import { stockService } from "@infra/services";
+import { StockType } from "@infra/services/stock/type";
 
 const FinancialHealth = dynamic(
   () =>
@@ -37,6 +38,12 @@ const HistoryFinance = dynamic(
 const OverviewSection = () => {
   const { query } = useRouter();
   const code = String(query.code).toUpperCase();
+  const [priceTimeframe, setPriceTimeframe] =
+    useState<StockType.ChartPrice.Request["timeframe"]>("1M");
+
+  const onChangeFilter = (time: StockType.ChartPrice.Request["timeframe"]) => {
+    setPriceTimeframe(time);
+  };
 
   const {
     data: stockData,
@@ -65,10 +72,24 @@ const OverviewSection = () => {
   const {
     data: historyFinancial,
     isLoading: historyFinancialLoading,
-    refetch: refetchFinancialLoading,
+    refetch: refetchFinancialHistory,
     dataUpdatedAt: historyFinancialUpdatedAt,
   } = stockService.financialAsset.query(
-    { code, period: "annual", timeframe: "5Y" },
+    { code, period: "annual", timeframe: "10Y" },
+    { enabled: !!query.code }
+  );
+
+  const { data: priceData } = stockService.price.query(
+    { code },
+    { enabled: !!query.code }
+  );
+
+  const {
+    data: priceChart,
+    isLoading: isPriceChartLoading,
+    refetch: refetchPriceChart,
+  } = stockService.priceChart.query(
+    { code, timeframe: priceTimeframe },
     { enabled: !!query.code }
   );
 
@@ -83,23 +104,37 @@ const OverviewSection = () => {
         />
         <AnalysisRating data={[]} />
       </div>
-      <CompetitorsSection data={chartSummary?.data.competitor} title={code} />
+      <CompetitorsSection
+        data={chartSummary?.data.competitor}
+        code={code}
+        isLoading={loadingChart}
+        onRefresh={refetchChart}
+      />
       <div className="grid grid-cols-2 gap-6 w-full">
         <div className="w-full">
           <HistoryFinance
             data={historyFinancial?.data}
             updateAt={historyFinancialUpdatedAt}
             isLoading={historyFinancialLoading}
+            onRefresh={refetchFinancialHistory}
           />
           <NewsList
             news={newsData?.data}
             isLoading={newsLoading}
             showButton={true}
             onRefresh={refetchNews}
+            customHref={`/news?stock=${code}`}
           />
         </div>
         <div className="w-full gap-6 flex-col flex">
-          <StockPriceChart />
+          <StockPriceChart
+            stockData={priceData?.data}
+            onPressFilter={onChangeFilter}
+            timeFrame={priceTimeframe}
+            priceData={priceChart?.data}
+            isLoading={isPriceChartLoading}
+            refetchChart={refetchPriceChart}
+          />
           <RevenueChart />
           <ExecutiveSection
             leaders={companyLeaders?.data}

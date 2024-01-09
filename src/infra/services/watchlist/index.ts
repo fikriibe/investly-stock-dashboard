@@ -16,12 +16,4 @@ export class WatchlistService extends HttpBaseClient {
       return this.get("v1/stock/watchlist");
     }
   );
-  searchIndex = this.withQuery(
-    "search-index",
-    (
-      params: WatchlistServiceType.SearchIndex.Request
-    ): Promise<WatchlistServiceType.SearchIndex.Response> => {
-      return this.get("v1/stock", { params });
-    }
-  );
 }

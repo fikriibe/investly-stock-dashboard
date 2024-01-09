@@ -26,6 +26,7 @@ interface Props
   isLoading?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
   ref?: Ref<HTMLButtonElement>;
+  containerStyle?: string;
 }
 
 const MyButton: FC<Props> = forwardRef(
@@ -42,13 +43,14 @@ const MyButton: FC<Props> = forwardRef(
       onClick,
       isIcon,
       isLoading,
+      containerStyle,
       ...props
     },
     ref: Ref<HTMLButtonElement>
   ) => {
     const classWidth = isFull ? "w-full" : "w-fit";
     const classBorder = variant === "secondary" ? "border" : "";
-    const classes = `disabled:opacity-90 rounded-3xl font-bold ${variant} ${classWidth} ${classBorder} ${BUTTON_CLASS[variant][color]}`;
+    const classes = `disabled:opacity-90 rounded-3xl font-bold ${variant} ${classWidth} ${classBorder} ${BUTTON_CLASS[variant][color]} ${containerStyle}`;
     const _disabled = disabled || isLoading;
 
     const child = (

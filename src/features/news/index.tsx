@@ -1,13 +1,16 @@
 import React from "react";
 import { NewsList } from "./components";
 import { MyBreadCrumbs, MyPagination } from "@components/molecules";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useNews } from "./hooks";
 
 const News = () => {
   const paths = usePathname();
+  const searchParams = useSearchParams();
+  const stockCode = searchParams.get("stock");
+
   const { data, isLoading, currentPage, handlePageChange, totalPage } = useNews(
-    {}
+    { ...(stockCode ? { keyword: stockCode } : {}) }
   );
 
   return (

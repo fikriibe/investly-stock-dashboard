@@ -8,11 +8,11 @@ import {
 
 interface MySearchInputProps extends MyTextInputProps {
   showReset?: boolean;
-  onReset?: () => void;
+  handleReset?: (e: React.MouseEvent) => void;
 }
 
 const MySearchInput = forwardRef<HTMLInputElement, MySearchInputProps>(
-  ({ showReset, onReset, ...props }, ref) => {
+  ({ showReset, handleReset, ...props }, ref) => {
     return (
       <div className="relative">
         <MyTextInput {...props} ref={ref} icon={"search"} />
@@ -21,7 +21,7 @@ const MySearchInput = forwardRef<HTMLInputElement, MySearchInputProps>(
             variant="link"
             color="primary"
             size="small"
-            onClick={onReset}
+            onClick={handleReset}
             isIcon
             data-testid="reset-button"
             className="absolute right-0 top-1/2 -translate-y-1/2"

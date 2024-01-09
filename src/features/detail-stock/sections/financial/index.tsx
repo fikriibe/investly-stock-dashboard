@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import { MyText } from "@components/atoms";
 import { MyTabs } from "@components/molecules";
 import MyTable, { MyTableColumn } from "@components/molecules/table";
@@ -9,9 +8,6 @@ import { FinancialAssetTableRow, financialAssetConfig } from "./config";
 import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
 import { useRouter } from "next/router";
-const FinancialAssetCapitalTable = dynamic(
-  () => import("../../components/capital-table")
-);
 
 type Periode = StockType.FinancialAsset.Request["period"];
 

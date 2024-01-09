@@ -497,4 +497,56 @@ export namespace StockType {
       meta: InvestlyApiMeta;
     }
   }
+  export namespace ChartPrice {
+    export interface Request {
+      code: string;
+      timeframe?:
+        | "1D"
+        | "1W"
+        | "1M"
+        | "3M"
+        | "6M"
+        | "1Y"
+        | "3Y"
+        | "5Y"
+        | "10Y"
+        | "YTD"
+        | "ALL";
+    }
+    export type Response = InvestlyApiResponse<
+      {
+        date: string;
+        price: number;
+        change_percentage: number;
+        change: number;
+      }[]
+    >;
+  }
+
+  export namespace StockList {
+    export type IndexItem = {
+      id: string;
+      code: string;
+      name: string;
+      logo_url: string;
+      sector: string;
+    };
+    export type Request = {
+      q?: string;
+      sort?: "asc" | "desc";
+      type: "INDEX" | "STOCK";
+      sector?: string;
+    } & InvestlyRequestPagination;
+    export type Response = InvestlyApiResponse<IndexItem[]> & {
+      meta: InvestlyApiMeta;
+    };
+  }
+
+  export namespace UpdateCompetitors {
+    export type Request = {
+      code: string;
+      competitors: string[];
+    };
+    export type Response = InvestlyApiResponse;
+  }
 }
