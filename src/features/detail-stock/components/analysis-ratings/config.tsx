@@ -8,15 +8,15 @@ const analysisColumn: MyTableColumn<any>[] = [
   {
     label: "Company",
     renderCell: (item) => {
-      return item?.file_name ? (
+      return item?.document ? (
         <a
           className="flex items-center gap-2"
-          href={item.file_url}
+          href={item.document.full_path}
           target="_blank"
         >
           <MyIcon name="arrow-down-line" size={16} fill="primary-300" />
           <MyText variant="paragraph-md" color="text-primary-300">
-            {item.file_name}
+            {item.company_name}
           </MyText>
         </a>
       ) : (
@@ -26,7 +26,7 @@ const analysisColumn: MyTableColumn<any>[] = [
     width: "348px",
     onSort: (arr) =>
       arr.sort((a, b) => {
-        return a.file_name.localeCompare(b.file_name);
+        return a.company_name.localeCompare(b.company_name);
       }),
   },
   generateColumnNumber({
@@ -45,9 +45,9 @@ const analysisColumn: MyTableColumn<any>[] = [
     renderCell: (item) =>
       item.action ? (
         <MyText
-          color={item.action === "BUY" ? "text-success-300" : "text-error-300"}
+          color={item.action === "buy" ? "text-success-300" : "text-error-300"}
         >
-          {item.action}
+          {item.action.toUpperCase()}
         </MyText>
       ) : (
         <div className="w-full justify-end flex flex-row h-4 rounded-sm bg-neutral-500 animate-pulse" />

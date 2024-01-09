@@ -497,6 +497,14 @@ export namespace StockType {
       meta: InvestlyApiMeta;
     }
   }
+
+  export namespace ConsensusDetail {
+    export interface Request {
+      code: string;
+    }
+    export type Response = InvestlyApiResponse<ConsensusOverview.Item>;
+  }
+
   export namespace ChartPrice {
     export interface Request {
       code: string;
