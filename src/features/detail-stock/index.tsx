@@ -13,17 +13,17 @@ import { shortMonth } from "@utils/dateFormat";
 import OverviewSection from "./sections/overview";
 const FinancialSection = dynamic(() => import("./sections/financial"));
 
-const BREAD_CRUMBS = [
-  {
-    title: "Stock",
-    path: "",
-  },
-];
-
 const DetailStock = () => {
   const { query } = useRouter();
   const code = query?.code as string;
   const { data: response } = stockService.price.query({ code });
+
+  const BREAD_CRUMBS = [
+    {
+      title: `${code?.toUpperCase()}`,
+      path: "",
+    },
+  ];
 
   const { stock, update_at, price, market_cap, sector, change_percentage } =
     response?.data ?? {};
