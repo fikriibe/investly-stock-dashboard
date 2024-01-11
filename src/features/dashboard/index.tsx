@@ -1,13 +1,11 @@
 import React, { useState, useMemo } from "react";
 import { MyButton, MyDivider, MyText } from "@components/atoms";
-import { PopupIndex } from "./components/PopupIndex";
 import { useNews } from "@features/news/hooks";
 import { watchListService } from "@infra/services";
 import useWatchlist from "./hooks/useWatchlist";
 import { stockService } from "@infra/services";
 import { ROUTES } from "src/routes";
 import dynamic from "next/dynamic";
-import { useClickOutside } from "src/hooks/useClickOutside";
 
 const LazyLoading = () => <div className="text-center">loading...</div>;
 
@@ -44,11 +42,9 @@ const AnalysisRating = dynamic(
 );
 
 const Dashboard = () => {
-  const [showEditModal, setShowEditModal] = useState(false);
   const [gainerLoser, setGainerLoser] = useState<"top-gainer" | "top-loser">(
     "top-gainer"
   );
-  const { componentRef } = useClickOutside(() => setShowEditModal(false));
   const {
     data: MOdata,
     isError: MOIsError,
@@ -85,10 +81,6 @@ const Dashboard = () => {
   } = stockService.topGainerLoser.query(gainerLoser);
 
   const { addOrRemoveIndex } = useWatchlist();
-
-  const onEdit = () => {
-    setShowEditModal((prev) => !prev);
-  };
 
   return (
     <div className="flex h-fit flex-col py-6 overflow-y-auto">
