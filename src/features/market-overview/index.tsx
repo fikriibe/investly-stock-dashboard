@@ -10,6 +10,13 @@ const MarketOverviewTable = dynamic(() => import("./components/table"), {
   loading: () => <div className="text-center">loading...</div>,
 });
 
+const BREAD_CRUMBS = [
+  {
+    title: "Market Overview",
+    path: "",
+  },
+];
+
 const MarketOverview = () => {
   const selectRef = useRef<HTMLSelectElement>(null);
   const { query, replace, pathname } = useRouter();
@@ -29,7 +36,7 @@ const MarketOverview = () => {
 
   return (
     <div className="max-w-6xl mx-auto mb-[60px]">
-      <MyBreadCrumbs paths="market-overview" className="my-6" />
+      <MyBreadCrumbs breadcrumbs={BREAD_CRUMBS} className="my-6" />
       <div className="rounded-lg border border-neutral-600 pt-4 pb-1">
         <MyText variant="heading-md" textClass="ml-4">
           Market overview

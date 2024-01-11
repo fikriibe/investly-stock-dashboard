@@ -4,6 +4,13 @@ import { stockService } from "@infra/services";
 import usePrev from "src/hooks/usePrev";
 import { useRouter } from "next/router";
 
+const BREAD_CRUMBS = [
+  {
+    title: "Analysis Rating",
+    path: "",
+  },
+];
+
 const AnalysisRatingFeature = () => {
   const { query, replace, pathname } = useRouter();
   const page = Number((query.page as string) || 1);
@@ -20,7 +27,7 @@ const AnalysisRatingFeature = () => {
 
   return (
     <div className="max-w-3xl mx-auto mb-[60px]">
-      <MyBreadCrumbs paths="analysis-rating" className="my-6" />
+      <MyBreadCrumbs breadcrumbs={BREAD_CRUMBS} className="my-6" />
       <div className="my-4">
         <AnalysisRatingList
           data={data?.data ?? []}

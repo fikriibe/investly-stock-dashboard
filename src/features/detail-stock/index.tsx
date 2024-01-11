@@ -13,6 +13,13 @@ import { shortMonth } from "@utils/dateFormat";
 import OverviewSection from "./sections/overview";
 const FinancialSection = dynamic(() => import("./sections/financial"));
 
+const BREAD_CRUMBS = [
+  {
+    title: "Stock",
+    path: "",
+  },
+];
+
 const DetailStock = () => {
   const { query } = useRouter();
   const code = query?.code as string;
@@ -23,7 +30,7 @@ const DetailStock = () => {
 
   return (
     <div className="max-w-1232 mx-auto px-4">
-      <MyBreadCrumbs paths={`stock`} className="my-6" />
+      <MyBreadCrumbs breadcrumbs={BREAD_CRUMBS} className="my-6" />
       {!!stock && (
         <div className="flex flex-wrap gap-4 items-center justify-between">
           <div className="flex items-center gap-4">
