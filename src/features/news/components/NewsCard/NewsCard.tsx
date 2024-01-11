@@ -28,7 +28,7 @@ const NewsCard: FC<NewsCardProps> = ({
           {tag?.stock.map(({ code, change_percentage }, idx) => (
             <Link
               key={idx}
-              href={`stock/${code}`}
+              href={`/stock/${code}`}
               onClick={(e) => e.stopPropagation()}
             >
               <MyBadge variant="secondary" color="neutral">
