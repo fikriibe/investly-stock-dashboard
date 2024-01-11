@@ -6,6 +6,7 @@ import { debounce } from "lodash";
 import { Spinner } from "flowbite-react";
 import IndexAddItem from "./components/IndexAddItem";
 import { usePopupIndex } from "@features/dashboard/hooks";
+import { useClickOutside } from "src/hooks/useClickOutside";
 
 interface FormData {
   searchIndex: string;
@@ -37,6 +38,8 @@ const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
   } = useForm<FormData>({
     defaultValues: { searchIndex: "" },
   });
+
+  const { componentRef } = useClickOutside(onCancel);
 
   const searchContent = useMemo(() => {
     if (isFetching) {
@@ -100,6 +103,7 @@ const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
 
   return (
     <div
+      ref={componentRef}
       className={`p-4 max-w-[372px] w-full h-fit rounded-xl bg-neutral-700 shadow-2xl drop-shadow-2xl ${className}`}
     >
       <MyText variant="heading-md" containerStyle="mb-3">

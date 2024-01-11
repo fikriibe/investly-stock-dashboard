@@ -7,6 +7,7 @@ import useWatchlist from "./hooks/useWatchlist";
 import { stockService } from "@infra/services";
 import { ROUTES } from "src/routes";
 import dynamic from "next/dynamic";
+import { useClickOutside } from "src/hooks/useClickOutside";
 
 const LazyLoading = () => <div className="text-center">loading...</div>;
 
@@ -47,6 +48,7 @@ const Dashboard = () => {
   const [gainerLoser, setGainerLoser] = useState<"top-gainer" | "top-loser">(
     "top-gainer"
   );
+  const { componentRef } = useClickOutside(() => setShowEditModal(false));
   const {
     data: MOdata,
     isError: MOIsError,
@@ -88,23 +90,12 @@ const Dashboard = () => {
     setShowEditModal((prev) => !prev);
   };
 
-  const renderPopupEdit = useMemo(() => {
-    return showEditModal ? (
-      <PopupIndex className="absolute z-20 top-8 right-0" onCancel={onEdit} />
-    ) : (
-      <></>
-    );
-  }, [showEditModal]);
-
   return (
     <div className="flex h-fit flex-col py-6 overflow-y-auto">
-      <div className="w-full max-w-1232 self-center relative flex">
-        {renderPopupEdit}
-      </div>
       <WatchListLazy
         data={watchList?.data}
         isLoading={watchlistLoading}
-        onEditClicked={onEdit}
+        // onEditClicked={onEdit}
         onRefresh={refecthWatchList}
         onItemDelete={addOrRemoveIndex}
       />

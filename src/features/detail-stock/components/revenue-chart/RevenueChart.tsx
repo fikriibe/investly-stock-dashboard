@@ -156,7 +156,7 @@ const RevenueChart = () => {
   const content = () => {
     if (isLoading) {
       return (
-        <div className="animate-pulse h-[218px] my-2 w-[90%] mx-auto  bg-neutral-200 rounded-lg" />
+        <div className="animate-pulse h-[218px] my-2 w-[90%] mx-auto  bg-neutral-500 rounded-lg" />
       );
     }
     if (!data) {

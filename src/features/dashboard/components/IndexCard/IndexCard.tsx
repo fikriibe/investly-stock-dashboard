@@ -24,6 +24,7 @@ const IndexCard: FC<IndexCardProp> = ({
   const timeSeries = useMemo(() => {
     return chart?.map((item) => [item.date, item.price]);
   }, [chart]);
+
   const options = useMemo(() => {
     const chartColor = change >= 0 ? "success-300" : "error-300";
     const gradation = change >= 0 ? "success-700" : "error-700";

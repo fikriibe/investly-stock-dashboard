@@ -25,8 +25,8 @@ const ExcecutiveSection: FC<ExecutiveSectionProp> = ({
             key={idx}
             className="grid grid-cols-2 gap-4 p-4 border-t border-neutral-700"
           >
-            <div className="h-4 bg-neutral-600 animate-pulse rounded" />
-            <div className="h-4 bg-neutral-600 animate-pulse rounded" />
+            <div className="h-4 bg-neutral-500 animate-pulse rounded" />
+            <div className="h-4 bg-neutral-500 animate-pulse rounded" />
           </div>
         ));
     }

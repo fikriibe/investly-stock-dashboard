@@ -33,7 +33,11 @@ const IndexAddItem: FC<IndexAddItemProp> = ({
   }, [code, onAdd]);
   const icon = isSelected ? "selected" : "unselected";
   return (
-    <div className="flex flex-row justify-between items-center">
+    <button
+      type="button"
+      onClick={handleAdd}
+      className="flex flex-row justify-between items-center"
+    >
       <div className="flex flex-row gap-2">
         <MyText variant="paragraph-md" color="text-primary-300">
           {code}
@@ -42,14 +46,12 @@ const IndexAddItem: FC<IndexAddItemProp> = ({
           {name}
         </MyText>
       </div>
-      <button onClick={handleAdd} className="hover:cursor-pointer">
-        <MyIcon
-          name={EnumIcon[icon].name as IconName}
-          size={20}
-          fill={EnumIcon[icon].color}
-        />
-      </button>
-    </div>
+      <MyIcon
+        name={EnumIcon[icon].name as IconName}
+        size={20}
+        fill={EnumIcon[icon].color}
+      />
+    </button>
   );
 };
 

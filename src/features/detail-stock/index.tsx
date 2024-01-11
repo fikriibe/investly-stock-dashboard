@@ -23,7 +23,7 @@ const DetailStock = () => {
 
   return (
     <div className="max-w-1232 mx-auto px-4">
-      <MyBreadCrumbs paths={`stock/${code}`} className="my-6" />
+      <MyBreadCrumbs paths={`stock`} className="my-6" />
       {!!stock && (
         <div className="flex flex-wrap gap-4 items-center justify-between">
           <div className="flex items-center gap-4">

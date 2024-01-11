@@ -36,7 +36,7 @@ const analysisColumn: MyTableColumn<any>[] = [
       item ? (
         <MyText>Rp{formatNumber(item)}</MyText>
       ) : (
-        <div className="w-10 h-4 rounded-md bg-neutral-600 animate-pulse" />
+        <div className="w-10 h-4 rounded-md bg-neutral-500 animate-pulse" />
       ),
     align: "right",
   }),

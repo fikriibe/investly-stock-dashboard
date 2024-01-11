@@ -203,7 +203,7 @@ const CompetitorsAddItem: FC<CompetitorsAddItemProp> = ({
     onAdd?.(code);
   }, [code, onAdd]);
   return (
-    <div className="flex flex-row justify-between items-center py-2 w-full pr-1">
+    <div className="flex flex-row justify-between items-center py-2 w-full pr-2">
       <div className="flex flex-row gap-2 items-center">
         <div className="flex rounded-full w-6 h-6 overflow-hidden bg-neutral-100">
           <Image

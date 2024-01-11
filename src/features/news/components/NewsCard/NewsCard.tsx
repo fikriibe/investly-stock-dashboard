@@ -93,7 +93,7 @@ const NewsCard: FC<NewsCardProps> = ({
         <div className="relative bg-neutral-700 h-24 w-24 rounded-lg overflow-hidden">
           <Image
             alt="investly-logo"
-            src={image}
+            src={image ?? ""}
             fill
             style={{ objectFit: "cover" }}
             sizes="(max-width: 94px) 100vw, (max-width: 36px) 50vw, 96px"

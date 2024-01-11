@@ -26,3 +26,18 @@ body {
 input::placeholder {
   color: #bababd;
 }
+
+/* Custom scrollbar styles for Chrome */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #919196; /* Change this color to your desired thumb color */
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #383842; /* Change this color to your desired track color */
+  border-radius: 6px;
+}

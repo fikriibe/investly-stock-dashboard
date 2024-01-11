@@ -82,7 +82,7 @@ function MyTable<T extends { id: string; [x: string]: any }>({
 
   const renderLoading = useCallback(
     () => (
-      <div className="animate-pulse w-full h-5 rounded-sm bg-neutral-300" />
+      <div className="animate-pulse w-full h-5 rounded-sm bg-neutral-500" />
     ),
     []
   );

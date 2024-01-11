@@ -56,7 +56,7 @@ const AnalysisRatings: FC<AnalysisRatingProps> = ({
               isLoading={isLoading}
             />
           </div>
-          <div className="h-fit max-h-[300px] overflow-y-auto">
+          <div className="h-[300px] overflow-y-auto">
             <MyTable
               data={resolveData}
               columns={analysisColumn}
@@ -103,7 +103,11 @@ const AnalysisCountBar: FC<AnalysisCountBarProps> = ({
           className={`flex bg-success-500 h-full items-center justify-start pl-4`}
           style={{ width: widthBuy }}
         >
-          <MyText variant="heading-md" color="text-neutral-700">
+          <MyText
+            variant="heading-md"
+            color="text-neutral-700"
+            containerStyle="absolute"
+          >
             {`${buyPercentage}% Buy`}
           </MyText>
         </div>
@@ -111,7 +115,11 @@ const AnalysisCountBar: FC<AnalysisCountBarProps> = ({
           className={`flex  bg-error-500 h-full items-center justify-end pr-4`}
           style={{ width: widthSell }}
         >
-          <MyText variant="heading-md" color="text-neutral-700">
+          <MyText
+            variant="heading-md"
+            color="text-neutral-700"
+            containerStyle="absolute"
+          >
             {`${sellPercentage}% Sell`}
           </MyText>
         </div>

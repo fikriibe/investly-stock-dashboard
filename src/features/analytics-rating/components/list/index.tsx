@@ -22,16 +22,16 @@ const AnalysisRatingList = memo<{
     if (isLoading) {
       return (
         <div className="animate-pulse flex flex-col gap-4">
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
-          <div className="h-[76px] w-full rounded-lg bg-neutral-200" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
+          <div className="h-[76px] w-full rounded-lg bg-neutral-500" />
         </div>
       );
     }
