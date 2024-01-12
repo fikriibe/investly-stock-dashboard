@@ -32,16 +32,22 @@ const TopGainerLoser: FC<Props> = ({
 
   const renderContent = useCallback(() => {
     if (isLoading) {
-      return Array.from(Array.from({ length: 5 }, (_, index) => index)).map(
+      return Array.from(Array.from({ length: 10 }, (_, index) => index)).map(
         (_item, idx) => (
-          <div key={idx} className="grid grid-cols-4 w-full p-4">
-            <div className="w-20 h-5 rounded-e-md bg-neutral-500 animate-pulse" />
-            <div className="w-40 h-5 rounded-e-md bg-neutral-500 animate-pulse col-span-2" />
-            <div className="w-20 h-5 rounded-e-md bg-neutral-500 animate-pulse" />
+          <div
+            key={idx}
+            className="flex flex-row w-full p-4 gap-2 animate-pulse"
+          >
+            <div className="w-10 h-6 rounded-md bg-neutral-500" />
+            <div className="flex flex-row justify-between w-full">
+              <div className="w-40 h-6 rounded-md bg-neutral-500 col-span-2" />
+              <div className="w-20 h-6 rounded-md bg-neutral-500" />
+            </div>
           </div>
         )
       );
     }
+
     if (!!response?.length) {
       return (
         <div className="flex flex-col w-full h-fit">

@@ -1,4 +1,4 @@
-import React, { FC, useMemo } from "react";
+import React, { FC, useCallback, useMemo } from "react";
 import { MyBadge, MyText } from "@components/atoms";
 import Image from "next/image";
 import { findTimeDiff, shortMonth } from "@utils/dateFormat";
@@ -21,32 +21,43 @@ const NewsCard: FC<NewsCardProps> = ({
   className,
   link,
 }) => {
+  const onBadgeClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+    e.stopPropagation();
+  };
+
   const renderTag = useMemo(() => {
     if (!!tag?.stock?.length) {
       return (
         <div className="flex flex-wrap items-center gap-y-1 gap-x-3 mt-4">
-          {tag?.stock.map(({ code, change_percentage }, idx) => (
-            <Link
-              key={idx}
-              href={`/stock/${code}`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <MyBadge variant="secondary" color="neutral">
-                <div className="flex flex-row items-center gap-2">
-                  <MyText variant="heading-xs">{code}</MyText>{" "}
-                  <MyText
-                    variant="heading-xs"
-                    color={formatValue(change_percentage).color}
-                  >
-                    {
-                      formatValue(Number(formatNumber(change_percentage)))
-                        .formatedValue
-                    }
-                  </MyText>
-                </div>
-              </MyBadge>
-            </Link>
-          ))}
+          {tag?.stock.map(({ code, change_percentage, Type }) => {
+            const linkClass =
+              Type === "INDEX"
+                ? "pointer-events-none cursor-none"
+                : "hover:transform hover:scale-105 ease-in-out duration-300 active:scale-100";
+            return (
+              <Link
+                key={code}
+                href={`/stock/${code}`}
+                onClick={onBadgeClick}
+                className={linkClass}
+              >
+                <MyBadge variant="secondary" color="neutral">
+                  <div className="flex flex-row items-center gap-2">
+                    <MyText variant="heading-xs">{code}</MyText>{" "}
+                    <MyText
+                      variant="heading-xs"
+                      color={formatValue(change_percentage).color}
+                    >
+                      {
+                        formatValue(Number(formatNumber(change_percentage)))
+                          .formatedValue
+                      }
+                    </MyText>
+                  </div>
+                </MyBadge>
+              </Link>
+            );
+          })}
         </div>
       );
     }

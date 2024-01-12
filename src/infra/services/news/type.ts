@@ -11,6 +11,7 @@ export namespace NewsServiceType {
   interface StockItem {
     code: string;
     change_percentage: number;
+    Type: "INDEX" | "STOCK";
   }
   export interface NewsItem {
     title: string;
