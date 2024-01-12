@@ -42,17 +42,17 @@ const FinancialHealth: FC<Props> = ({ item, health, isLoading, onRefresh }) => {
       return (
         <div className="flex flex-row w-full justify-between">
           <div className="flex flex-col gap-4">
-            <div className="h-4 w-40 rounded-sm bg-neutral-600 animate-pulse" />
+            <div className="h-4 w-40 rounded-sm bg-neutral-500 animate-pulse" />
             {Array(8)
               .fill("")
               .map((_, idx) => (
                 <div
-                  className="h-3 w-80 rounded-sm bg-neutral-600 animate-pulse"
+                  className="h-3 w-80 rounded-sm bg-neutral-500 animate-pulse"
                   key={idx}
                 />
               ))}
           </div>
-          <div className="h-36 w-36 rounded-full bg-neutral-600 animate-pulse mr-8 mt-4" />
+          <div className="h-36 w-36 rounded-full bg-neutral-500 animate-pulse mr-8 mt-4" />
         </div>
       );
     }

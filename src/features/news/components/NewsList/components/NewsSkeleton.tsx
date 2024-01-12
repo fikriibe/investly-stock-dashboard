@@ -12,7 +12,7 @@ const NewsSkeleton = () => {
         <div className="h-4 w-32 bg-neutral-500 mt-6 mb-4 rounded-md" />
         <div className="h-6 w-24 bg-neutral-500 rounded-md" />
       </div>
-      <div className="relative bg-neutral-500 h-24 w-24 rounded-lg overflow-hidden rounded-md" />
+      <div className="relative bg-neutral-500 h-24 w-24 overflow-hidden rounded-md" />
     </div>
   );
 };

@@ -11,6 +11,8 @@ export const config = (
       backgroundColor: "transparent",
       marginLeft: 0,
       marginRight: 0,
+      height: 64,
+      width: 96,
     },
     tooltip: {
       enabled: false,

@@ -24,6 +24,7 @@ const IndexCard: FC<IndexCardProp> = ({
   const timeSeries = useMemo(() => {
     return chart?.map((item) => [item.date, item.price]);
   }, [chart]);
+
   const options = useMemo(() => {
     const chartColor = change >= 0 ? "success-300" : "error-300";
     const gradation = change >= 0 ? "success-700" : "error-700";
@@ -38,7 +39,7 @@ const IndexCard: FC<IndexCardProp> = ({
 
   return (
     <div
-      className={`w-[226px] justify-between transition-transform hover:-translate-y-1.5 hover:shadow-2xl hover:drop-shadow-2xl duration-300 ease-in-out relative flex flex-row border dark:border-neutral-600 bg-neutral-700 rounded-lg p-3 ${containerStyle}`}
+      className={`w-[226px] h-[88px] justify-between transition-transform hover:-translate-y-1.5 hover:shadow-2xl hover:drop-shadow-2xl duration-300 ease-in-out relative flex flex-row border dark:border-neutral-600 bg-neutral-700 rounded-lg p-3 ${containerStyle}`}
     >
       <button
         onClick={handleDelete}
@@ -55,11 +56,13 @@ const IndexCard: FC<IndexCardProp> = ({
           )})`}
         </MyText>
       </div>
-      <MyChart
-        id="chart-index-card"
-        className="h-16 w-20 flex"
-        options={options}
-      />
+      <div className="absolute right-3">
+        <MyChart
+          id="chart-index-card"
+          className="h-16 w-20 flex"
+          options={options}
+        />
+      </div>
     </div>
   );
 };

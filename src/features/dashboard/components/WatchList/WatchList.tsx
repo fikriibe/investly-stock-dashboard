@@ -1,4 +1,4 @@
-import React, { FC, useMemo, useRef } from "react";
+import React, { FC, useCallback, useMemo, useRef, useState } from "react";
 import { IndexCard } from "../IndexCard";
 import { MyButton, MyIcon, MyText } from "@components/atoms";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -6,12 +6,13 @@ import { Navigation } from "swiper/modules";
 import { WatchlistServiceType } from "@infra/services/watchlist/type";
 import WatchlistSekeleton from "./components/WatchlistSekeleton";
 import { MyEmptyList } from "@components/molecules";
+import { PopupIndex } from "../PopupIndex";
 
 interface WatchListProp {
   data?: WatchlistServiceType.WatchList.Response["data"];
   isLoading?: boolean;
   onRefresh?: () => void;
-  onEditClicked: () => void;
+  // onEditClicked: () => void;
   onItemDelete?: (code: string, type?: "add" | "remove") => void;
   // TODO: CHANGE TYPE WHEN API READY
 }
@@ -21,10 +22,15 @@ const WatchList: FC<WatchListProp> = ({
   isLoading,
   onRefresh,
   onItemDelete,
-  onEditClicked,
+  // onEditClicked,
 }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
+  const [showPopup, setShowPopup] = useState<boolean>(false);
+  const onClickEdit = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    setShowPopup((prev) => !prev);
+  }, []);
 
   const buttonStyle =
     "absolute group-hover:opacity-100 opacity-0 rounded-full transform ease-in-out duration-300 bg-neutral-300 bg-opacity-20 z-10 top-10";
@@ -91,13 +97,19 @@ const WatchList: FC<WatchListProp> = ({
 
   return (
     <div className="w-full max-w-1232 mx-auto relative">
+      {showPopup && (
+        <PopupIndex
+          onCancel={() => setShowPopup(false)}
+          className="absolute z-10 right-0"
+        />
+      )}
       <div className="flex flex-row justify-between items-center">
         <MyText variant="heading-lg">Index</MyText>
         <MyButton
           variant="link"
           color="primary"
           size="small"
-          onClick={onEditClicked}
+          onClick={onClickEdit}
         >
           Edit
         </MyButton>

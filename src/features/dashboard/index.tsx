@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from "react";
 import { MyButton, MyDivider, MyText } from "@components/atoms";
-import { PopupIndex } from "./components/PopupIndex";
 import { useNews } from "@features/news/hooks";
 import { watchListService } from "@infra/services";
 import useWatchlist from "./hooks/useWatchlist";
@@ -43,7 +42,6 @@ const AnalysisRating = dynamic(
 );
 
 const Dashboard = () => {
-  const [showEditModal, setShowEditModal] = useState(false);
   const [gainerLoser, setGainerLoser] = useState<"top-gainer" | "top-loser">(
     "top-gainer"
   );
@@ -84,27 +82,12 @@ const Dashboard = () => {
 
   const { addOrRemoveIndex } = useWatchlist();
 
-  const onEdit = () => {
-    setShowEditModal((prev) => !prev);
-  };
-
-  const renderPopupEdit = useMemo(() => {
-    return showEditModal ? (
-      <PopupIndex className="absolute z-20 top-8 right-0" onCancel={onEdit} />
-    ) : (
-      <></>
-    );
-  }, [showEditModal]);
-
   return (
     <div className="flex h-fit flex-col py-6 overflow-y-auto">
-      <div className="w-full max-w-1232 self-center relative flex">
-        {renderPopupEdit}
-      </div>
       <WatchListLazy
         data={watchList?.data}
         isLoading={watchlistLoading}
-        onEditClicked={onEdit}
+        // onEditClicked={onEdit}
         onRefresh={refecthWatchList}
         onItemDelete={addOrRemoveIndex}
       />

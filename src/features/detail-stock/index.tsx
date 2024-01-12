@@ -18,12 +18,19 @@ const DetailStock = () => {
   const code = query?.code as string;
   const { data: response } = stockService.price.query({ code });
 
+  const BREAD_CRUMBS = [
+    {
+      title: `${code?.toUpperCase()}`,
+      path: "",
+    },
+  ];
+
   const { stock, update_at, price, market_cap, sector, change_percentage } =
     response?.data ?? {};
 
   return (
     <div className="max-w-1232 mx-auto px-4">
-      <MyBreadCrumbs paths={`stock/${code}`} className="my-6" />
+      <MyBreadCrumbs breadcrumbs={BREAD_CRUMBS} className="my-6" />
       {!!stock && (
         <div className="flex flex-wrap gap-4 items-center justify-between">
           <div className="flex items-center gap-4">

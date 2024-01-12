@@ -8,6 +8,7 @@ import { debounce } from "lodash";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useMemo, useState } from "react";
+import { useClickOutside } from "src/hooks/useClickOutside";
 
 const MyHeader = () => {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -15,6 +16,7 @@ const MyHeader = () => {
   const [focus, setFocus] = useState(false);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const { componentRef } = useClickOutside(() => setFocus(false));
 
   const { data, mutate } = stockService.stockList.mutation({
     onSettled: () => setIsLoading(false),
@@ -25,8 +27,15 @@ const MyHeader = () => {
   const onSearch = useCallback(
     (value: string) => {
       setSearch(value);
-      setIsLoading(true);
-      getData({ q: value, perpage: 10, type: "STOCK", page: 1 });
+      if (value) {
+        setFocus(true);
+        setIsLoading(true);
+        getData({ q: value, perpage: 10, type: "STOCK", page: 1 });
+      } else {
+        setFocus(false);
+        setIsLoading(false);
+        getData({ q: "", perpage: 10, type: "STOCK", page: 1 });
+      }
     },
     [getData]
   );
@@ -34,9 +43,9 @@ const MyHeader = () => {
   const renderItemLoading = useCallback(
     (_: unknown, index: number) => (
       <div className="animate-pulse flex gap-2 py-2 px-4 w-full" key={index}>
-        <div className="rounded-full bg-neutral-100 w-6 h-6" />
-        <div className="h-5 w-10 bg-neutral-100" />
-        <div className="h-5 w-full max-w-[300px]  bg-neutral-100" />
+        <div className="rounded-full bg-neutral-500 w-6 h-6" />
+        <div className="h-5 w-10 bg-neutral-500" />
+        <div className="h-5 w-full max-w-[300px]  bg-neutral-500" />
       </div>
     ),
     []
@@ -74,7 +83,7 @@ const MyHeader = () => {
             textClass="text-center py-5"
             color="text-neutral-300"
           >
-            data tidak ditemukan
+            Data tidak ditemukan
           </MyText>
         );
       }
@@ -94,20 +103,18 @@ const MyHeader = () => {
           className="self-center"
         />
       </Link>
-      <div className="w-full max-w-lg relative">
+      <div className="w-full max-w-lg relative" ref={componentRef}>
         <MySearchInput
           placeholder="Search Asset"
           icon={"search"}
           value={search}
           onChange={(e) => onSearch(e.target.value)}
-          onFocus={() => setFocus(true)}
-          onBlur={() => setFocus(false)}
           showReset={!!search}
           handleReset={() => onSearch("")}
         />
         {focus && (!!data || isLoading) && (
-          <div className="absolute top-[100%] w-full">
-            <ListGroup className="py-2">
+          <div className="absolute top-[100%] w-full bg-neutral-700">
+            <ListGroup className="py-2 bg-neutral-700">
               {contentSearch(data?.data ?? [], isLoading)}
             </ListGroup>
           </div>
