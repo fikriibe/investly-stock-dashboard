@@ -9,6 +9,12 @@ type RowBase = {
   chartType?: Highcharts.SeriesOptionsType["type"];
 };
 
+export type Periode = StockType.FinancialAsset.Request["period"];
+type Selections<T> = {
+  value: T;
+  label: string;
+};
+
 type Data = StockType.FinancialAsset.Item[];
 
 export interface FinancialAssetTableRow extends RowBase {
@@ -292,57 +298,20 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
 // TODO: check row
 const rowRatio: FinancialAssetTableRowTemplate[] = [
   {
-    period: "Change in Net Working Capital",
+    period: "Profitability",
     variant: "heading-sm",
   },
   {
     period: "Return on Assets",
-    selector: (item) => "-",
+    selector: (item) => item.ratio?.return_on_asset,
   },
   {
     period: "Return on Capital",
-    selector: (item) => "-",
+    selector: (item) => item.ratio?.return_on_capital_employed,
   },
   {
     period: "Return on Equity",
-    selector: (item) => "-",
-  },
-  {},
-  {
-    period: "Margin Analysis",
-    variant: "heading-sm",
-  },
-  {
-    period: "Gross Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "SG&A Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "EBITDA Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "EBIT Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "Earnings from Cont. Ops Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "Net Income Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "Normalized Net Income Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "Free Cash Flow Margin",
-    selector: (item) => "-",
+    selector: (item) => item.ratio?.return_on_equity,
   },
   {},
   {
@@ -351,19 +320,19 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Total Asset Turnover",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.asset_turnover,
   },
   {
     period: "Fixed Asset Turnover",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.fixed_asset_turnover,
   },
   {
-    period: "Accounts Receivable Turnover",
-    selector: (item) => "-",
+    period: "Account Receivable Turnover",
+    selector: (item) => item?.ratio?.receivables_turnover,
   },
   {
     period: "Inventory Turnover",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.inventory_turnover,
   },
   {},
   {
@@ -372,82 +341,27 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Current Ratio",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.current_ratio,
   },
   {
     period: "Quick Ratio",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.quick_ratio,
   },
   {
-    period: "Cash from Ops. To Curr Liab",
-    selector: (item) => "-",
+    period: "Avg. Days Sales Out",
+    selector: (item) => item?.ratio?.days_of_sales_outstanding,
   },
   {
-    period: "Avg. Days Sales Out.",
-    selector: (item) => "-",
+    period: "Avg. Days Inventory Out",
+    selector: (item) => item?.ratio?.days_of_inventory_outstanding,
   },
   {
-    period: "Avg. Days Inventory Out.",
-    selector: (item) => "-",
-  },
-  {
-    period: "Avg. Days Payable Out.",
-    selector: (item) => "-",
+    period: "Avg. Days Payable Out",
+    selector: (item) => item?.ratio?.days_of_payables_outstanding,
   },
   {
     period: "Avg. Cash Conversion Cycle",
-    selector: (item) => "-",
-  },
-  {},
-  {
-    period: "Long Term Solvency",
-    variant: "heading-sm",
-  },
-  {
-    period: "Total Debt/Equity",
-    selector: (item) => "-",
-  },
-  {
-    period: "Total Debt/Capital",
-    selector: (item) => "-",
-  },
-  {
-    period: "LT Debt/Equity",
-    selector: (item) => "-",
-  },
-  {
-    period: "LT Debt/Capital",
-    selector: (item) => "-",
-  },
-  {
-    period: "Total Liabilities/Total Assets",
-    selector: (item) => "-",
-  },
-  {},
-  {
-    period: "EBIT / Interest Exp.",
-    selector: (item) => "-",
-  },
-  {
-    period: "EBITDA / Interest Exp.",
-    selector: (item) => "-",
-  },
-  {
-    period: "(EBITDA-CAPEX) / Interest Exp.",
-    selector: (item) => "-",
-  },
-  {
-    period: "Total Debt/EBITDA",
-    selector: (item) => "-",
-  },
-  {
-    period: "Net Debt/EBITDA",
-    selector: (item) => "-",
-  },
-  {},
-  {
-    period: "Altman Z Score",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.cash_conversion_cycle,
   },
 ];
 //#endregion
@@ -484,3 +398,40 @@ export const financialAssetConfig = {
   getRowCashFlow: getRow(rowCashFlow),
   getRowRatio: getRow(rowRatio),
 };
+
+//#region OptionsFilter
+export const periodeOptions: Selections<Periode>[] = [
+  {
+    value: "annual",
+    label: "Annuals",
+  },
+  {
+    value: "quarter",
+    label: "Quartal",
+  },
+];
+
+export const timeFrameOptions: Selections<StockType.FinancialAsset.TimeFrame>[] =
+  [
+    {
+      value: "1Y",
+      label: "1 Years",
+    },
+    {
+      value: "3Y",
+      label: "3 Years",
+    },
+    {
+      value: "5Y",
+      label: "5 Years",
+    },
+    {
+      value: "10Y",
+      label: "10 Years",
+    },
+    {
+      value: "ALL",
+      label: "All",
+    },
+  ];
+//#endregion
