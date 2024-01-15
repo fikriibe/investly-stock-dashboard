@@ -8,6 +8,10 @@ import { FinancialAssetTableRow, financialAssetConfig } from "./config";
 import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
 import { useRouter } from "next/router";
+import {
+  SelectTypes,
+  useRowSelect,
+} from "@table-library/react-table-library/select";
 
 type Periode = StockType.FinancialAsset.Request["period"];
 
@@ -46,11 +50,7 @@ const FinancialSection = () => {
       T extends FinancialAssetTableRow & { [x: string]: string }
     >(selector: (item: T) => string | undefined) {
       return function renderCell(item: T) {
-        return (
-          <MyText variant={item?.variant || "paragraph-md"}>
-            {selector(item) || ""}
-          </MyText>
-        );
+        return <span>{selector(item) || ""}</span>;
       };
     }
 
@@ -69,6 +69,12 @@ const FinancialSection = () => {
       }),
     ];
   }, [data]);
+
+  const select = useRowSelect(
+    { nodes: data },
+    { onChange: ( action, state) => console.log(action, state) },
+    { rowSelect: SelectTypes.MultiSelect }
+  );
 
   return (
     <div className="border border-neutral-600 rounded-lg flex flex-col gap-4 py-4">
@@ -97,6 +103,14 @@ const FinancialSection = () => {
               <MyTable
                 data={financialAssetConfig.getRowIncome(data)}
                 columns={columns}
+                select={select}
+                theme={{
+                  BaseRow: `
+                  &.row-select-selected {
+                    color: white
+                  }
+                  `,
+                }}
               />
             ),
           },
