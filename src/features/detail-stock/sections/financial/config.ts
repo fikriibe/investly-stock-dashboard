@@ -1,26 +1,30 @@
 import { StockType } from "@infra/services/stock/type";
 import { TextVariant } from "@type/general";
-import { formatNumberShort } from "@utils/string";
+import { formatNumberShort, formatNumber } from "@utils/string";
 
-export type FinancialAssetTableRow = {
+type RowBase = {
   period?: string;
   variant?: TextVariant;
-  formatter?: (num: number) => string;
+  chartType?: Highcharts.SeriesOptionsType["type"];
+};
+
+export interface FinancialAssetTableRow extends RowBase {
+  id: string;
+  isCanSelect: boolean;
+}
+
+export interface FinancialAssetTableRowTemplate extends RowBase {
   selector?: (
     item: StockType.FinancialAsset.Item
   ) => number | string | undefined;
-};
+}
 
 type Data = StockType.FinancialAsset.Item[];
 
-const rowIncomeStatement: FinancialAssetTableRow[] = [
+const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   {
     period: "Revenue",
     selector: (item) => item.income_statement?.revenue,
-  },
-  {
-    period: "Other Revenue",
-    selector: (item) => item.income_statement?.cost_of_revenue,
   },
   {
     period: "Total Revenue",
@@ -56,7 +60,7 @@ const rowIncomeStatement: FinancialAssetTableRow[] = [
     selector: () => "-",
   },
   {
-    period: "Operating Expense., Total",
+    period: "Total Operating Expenses",
     selector: (item) => item.income_statement?.operating_expense,
     variant: "heading-sm",
   },
@@ -66,51 +70,17 @@ const rowIncomeStatement: FinancialAssetTableRow[] = [
     selector: (item) => item.income_statement?.operating_income,
     variant: "heading-sm",
   },
+  {},
   {
     period: "Interest Expense",
     selector: (item) => item.income_statement?.interest_expense,
-  },
-  {
-    period: "Interest Income",
-    selector: (item) => item.income_statement?.interest_income,
-  },
-  {
-    period: "Net Income Exp.",
-    selector: () => "-",
-  },
-  {},
-  {
-    period: "Currency Exchange (Gains) Loss",
-    selector: () => "-",
-  },
-  {
-    period: "Other Non-Operating Exp. (Inc)",
-    selector: () => "-",
-  },
-  {
-    period: "EBT Excl. Unusual Items",
-    selector: () => "-",
-    variant: "heading-sm",
   },
   {},
   {
     period: "Income Tax Expense",
     selector: (item) => item.income_statement?.income_tax_expense,
   },
-  {
-    period: "Earnings from Cont. Ops.",
-    selector: () => "-",
-    variant: "heading-sm",
-  },
   {},
-  {
-    period: "Extraord. Item & Account. Change",
-    selector: () => "-",
-  },
-  {
-    period: "Minority Int. in Earnings",
-    selector: () => "-",
-  },
   {
     period: "Net Income",
     selector: (item) => item.income_statement?.net_income,
@@ -118,45 +88,8 @@ const rowIncomeStatement: FinancialAssetTableRow[] = [
   },
   {},
   {
-    period: "Pref. Dividends",
-    selector: (item) => item.income_statement?.revenue,
-  },
-  {
-    period: "Other Adj",
-    selector: (item) => item.income_statement?.revenue,
-  },
-  {},
-  {
-    period: "NI to Common Incl Extra Items",
-    selector: (item) => item.income_statement?.revenue,
-    variant: "heading-sm",
-  },
-  {
-    period: "Abnormal Losses (Gains)",
-    selector: (item) => item.income_statement?.revenue,
-  },
-  {
-    period: "Tax Effect on Abnormal Items",
-    selector: (item) => item.income_statement?.revenue,
-  },
-  {
-    period: "NI to Common Excl. Extra Items",
-    selector: (item) => item.income_statement?.revenue,
-    variant: "heading-sm",
-  },
-  {},
-  {
-    period: "Per Share Items",
-    selector: (item) => item.income_statement?.revenue,
-    variant: "heading-sm",
-  },
-  {
     period: "Basic EPS",
     selector: (item) => item.income_statement?.eps,
-  },
-  {
-    period: "Basic EPS Excl. Extra Items",
-    selector: () => "-",
   },
   {
     period: "Weighted Avg. Basic Shares Out.",
@@ -166,10 +99,6 @@ const rowIncomeStatement: FinancialAssetTableRow[] = [
   {
     period: "Diluted EPS",
     selector: (item) => item.income_statement?.eps_diluted,
-  },
-  {
-    period: "Diluted EPS Excl. Extra Items",
-    selector: () => "-",
   },
   {
     period: "Weighted Avg. Diluted Shares Out.",
@@ -182,21 +111,12 @@ const rowIncomeStatement: FinancialAssetTableRow[] = [
   },
   {
     period: "Payout Ratio %",
-    selector: (item) => item.ratio?.payout_ratio,
-  },
-  {},
-  {
-    period: "Supplemental Items",
-    variant: "heading-sm",
-    selector: (item) => "-",
-  },
-  {
-    period: "Effective Tax Rate %",
-    selector: (item) => "-",
+    selector: (item) => `${formatNumber(item.ratio?.payout_ratio)}%`,
+    chartType: "line",
   },
 ];
 
-const rowBalance: FinancialAssetTableRow[] = [
+const rowBalance: FinancialAssetTableRowTemplate[] = [
   {
     period: "Cash And Equivalents",
     selector: (item) => item.balance_sheet?.cash_and_cash_equivalent,
@@ -205,32 +125,10 @@ const rowBalance: FinancialAssetTableRow[] = [
     period: "Short Term Investments",
     selector: (item) => item.balance_sheet?.short_term_nvestment,
   },
-  {
-    period: "Total Cash & ST Investments",
-    selector: () => "-",
-    variant: "heading-sm",
-  },
-  {
-    period: "Director",
-    selector: () => "-",
-  },
-  {
-    period: "Total Receivables",
-    selector: () => "-",
-    variant: "heading-sm",
-  },
   {},
   {
     period: "Inventories",
     selector: (item) => item.balance_sheet?.inventory,
-  },
-  {
-    period: "Prepaid Exp.",
-    selector: (item) => "-",
-  },
-  {
-    period: "Restricted Cash",
-    selector: (item) => "-",
   },
   {
     period: "Other Current Assets",
@@ -253,27 +151,11 @@ const rowBalance: FinancialAssetTableRow[] = [
     selector: (item) => item.balance_sheet?.long_term_investment,
   },
   {
-    period: "Deferred Charges, LT",
-    selector: (item) => "-",
-  },
-  {
-    period: "Other Long-Term Assets",
-    selector: (item) => "-",
-  },
-  {
     period: "Total Assets",
     selector: (item) => item.balance_sheet?.total_asset,
     variant: "heading-sm",
   },
   {},
-  {
-    period: "Liabilities",
-    variant: "heading-sm",
-  },
-  {
-    period: "Accrued Exp.",
-    selector: () => "-",
-  },
   {
     period: "Accounts Payable",
     selector: (item) => item.balance_sheet?.account_payables,
@@ -297,10 +179,6 @@ const rowBalance: FinancialAssetTableRow[] = [
     selector: (item) => item.balance_sheet?.long_term_debt,
   },
   {
-    period: "Unearned Revenue, Non-Current",
-    selector: () => "-",
-  },
-  {
     period: "Other Non-Current Liabilities",
     selector: (item) => item.balance_sheet?.other_non_current_liabilities,
   },
@@ -311,38 +189,12 @@ const rowBalance: FinancialAssetTableRow[] = [
   },
   {},
   {
-    period: "Pref. Stock, Non-Redeem",
-    selector: () => "-",
-  },
-  {
-    period: "Total Pref. Equity",
-    selector: () => "-",
-    variant: "heading-sm",
-  },
-  {},
-  {
-    period: "Minority Interest",
-    selector: () => "-",
-  },
-  {
     period: "Common Stock",
     selector: (item) => item.balance_sheet?.common_stock,
   },
   {
-    period: "Additional Paid In Capital",
-    selector: () => "-",
-  },
-  {
     period: "Retained Earnings",
     selector: (item) => item.balance_sheet?.retained_earnings,
-  },
-  {
-    period: "Treasury Stock",
-    selector: () => "-",
-  },
-  {
-    period: "Comprehensive Inc. and Other",
-    selector: () => "-",
   },
   {
     period: "Total Equity",
@@ -358,18 +210,6 @@ const rowBalance: FinancialAssetTableRow[] = [
   },
   {},
   {
-    period: "Supplemental Items",
-    variant: "heading-sm",
-  },
-  {
-    period: "Total Shares Out. on Filing Date",
-    selector: () => "-",
-  },
-  {
-    period: "Total Shares Out. on Balance Sheet Date",
-    selector: () => "-",
-  },
-  {
     period: "Book Value/Share", //pending
     selector: () => "-",
   },
@@ -382,41 +222,9 @@ const rowBalance: FinancialAssetTableRow[] = [
     period: "Net Debt",
     selector: (item) => item.balance_sheet?.net_debt,
   },
-  {
-    period: "Total Minority Interest",
-    selector: () => "-",
-  },
-  {
-    period: "Inventory Method",
-    selector: () => "-",
-  },
-  {
-    period: "Raw Materials in Inventory",
-    selector: () => "-",
-  },
-  {
-    period: "Work in Progress Inventory",
-    selector: () => "-",
-  },
-  {
-    period: "Finished Goods Inventory",
-    selector: () => "-",
-  },
-  {
-    period: "Other Inventory Accounts",
-    selector: () => "-",
-  },
-  {
-    period: "Accum. Allowance for Doubtful Accts",
-    selector: () => "-",
-  },
-  {
-    period: "Full Time Employees",
-    selector: () => "-",
-  },
 ];
 
-const rowCashFlow: FinancialAssetTableRow[] = [
+const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   {
     period: "Net Income",
     selector: (item) => item.cash_flow?.net_income,
@@ -432,10 +240,6 @@ const rowCashFlow: FinancialAssetTableRow[] = [
     selector: (item) => item.cash_flow?.other_non_cash_item,
   },
   {
-    period: "Changes in Non-Cash Capital",
-    selector: (item) => "-",
-  },
-  {
     period: "Cash from Ops.", // pending
     selector: (item) => "-",
     variant: "heading-sm",
@@ -446,23 +250,7 @@ const rowCashFlow: FinancialAssetTableRow[] = [
     selector: (item) => item.cash_flow?.capital_expenditure,
   },
   {
-    period: "Sale of Property, Plant, and Equipment",
-    selector: (item) => "-",
-  },
-  {
     period: "Cash Acquisitions", //pending
-    selector: (item) => "-",
-  },
-  {
-    period: "Proceeds from Investment",
-    selector: (item) => "-",
-  },
-  {
-    period: "Divestitures",
-    selector: (item) => "-",
-  },
-  {
-    period: "Invest. in Marketable & Equity Securt.",
     selector: (item) => "-",
   },
   {
@@ -476,54 +264,11 @@ const rowCashFlow: FinancialAssetTableRow[] = [
   },
   {},
   {
-    period: "Net Short Term Debt Issued/Repaid",
-    selector: (item) => "-",
-  },
-  {
-    period: "Long-Term Debt Issued",
-    selector: (item) => "-",
-  },
-  {
-    period: "Long-Term Debt Repaid",
-    selector: (item) => "-",
-  },
-  {
-    period: "Total Debt Issued/Repaid",
-    selector: (item) => "-",
-    variant: "heading-sm",
-  },
-  {},
-  {
-    period: "Pref. Dividends Paid",
-    selector: (item) => "-",
-  },
-  {
     period: "Total Dividends Paid",
     selector: (item) => item.cash_flow?.dividends_paid,
     variant: "heading-sm",
   },
   {},
-
-  {
-    period: "Increase in CapItal Stocks",
-    selector: (item) => "-",
-  },
-  {
-    period: "Decrease in Capital Stocks",
-    selector: (item) => "-",
-  },
-  {
-    period: "Special Dividend Paid",
-    selector: (item) => "-",
-  },
-  {
-    period: "Incr(Decr) in Deposits",
-    selector: (item) => "-",
-  },
-  {
-    period: "Incr(Decr) Insurance Reserves",
-    selector: (item) => "-",
-  },
   {
     period: "Other Financing Activities",
     selector: (item) => item.cash_flow?.other_financing_activites,
@@ -539,30 +284,10 @@ const rowCashFlow: FinancialAssetTableRow[] = [
     selector: (item) => item.cash_flow?.net_change_in_cash,
     variant: "heading-sm",
   },
-  {},
-  {
-    period: "Supplemental Items",
-    variant: "heading-sm",
-  },
-  {
-    period: "Cash Interest Paid",
-    selector: (item) => "-",
-  },
-  {
-    period: "Cash Taxes Paid",
-    selector: (item) => "-",
-  },
-  {
-    period: "Free Cash Flow",
-    selector: (item) => "-",
-  },
-  {
-    period: "Change in Net Working Capital",
-    selector: (item) => "-",
-  },
 ];
 
-const rowRatio: FinancialAssetTableRow[] = [
+// TODO: check row
+const rowRatio: FinancialAssetTableRowTemplate[] = [
   {
     period: "Change in Net Working Capital",
     variant: "heading-sm",
@@ -723,27 +448,29 @@ const rowRatio: FinancialAssetTableRow[] = [
   },
 ];
 
-function getRow(row: FinancialAssetTableRow[]) {
-  return function generate(data: Data) {
-    return row.map(
-      ({ selector, formatter = formatNumberShort, ...item }, id) => {
-        if (!selector) {
-          return { ...item, id: String(id) };
-        }
-        return {
-          ...item,
-          id: String(id),
-          ...Object.values(data).reduce((acc, item) => {
-            const val = selector(item);
-            return {
-              ...acc,
-              [item.date]:
-                typeof val === "number" ? `Rp${formatter(val)}` : val,
-            };
-          }, {}),
-        };
+function getRow(
+  row: FinancialAssetTableRowTemplate[]
+): (data: Data) => FinancialAssetTableRow[] {
+  return function generate(data) {
+    return row.map(({ selector, period, ...item }, id) => {
+      if (!selector) {
+        return { ...item, period, isCanSelect: false, id: String(id) };
       }
-    );
+      return {
+        ...item,
+        id: String(id),
+        period,
+        isCanSelect: true,
+        ...Object.values(data).reduce((acc, item) => {
+          const val = selector(item);
+          return {
+            ...acc,
+            [item.date]:
+              typeof val === "number" ? `${formatNumberShort(val)}` : val,
+          };
+        }, {}),
+      };
+    });
   };
 }
 

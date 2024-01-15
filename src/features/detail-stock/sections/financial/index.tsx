@@ -12,6 +12,8 @@ import {
   SelectTypes,
   useRowSelect,
 } from "@table-library/react-table-library/select";
+import { Typograhpy } from "@utils/contants";
+import colors from "@styles/colors";
 
 type Periode = StockType.FinancialAsset.Request["period"];
 
@@ -30,15 +32,17 @@ const periodes: {
 ];
 
 const FinancialSection = () => {
+  const KEY_ROW_HAVE_DATA = "row-have-data";
   const { query } = useRouter();
-  const [period, setPeriod] = useState<Periode>("annual");
+  const [period, setPeriod] = useState<Periode>("quarter");
   const [limit, setLimit] = useState("10");
   const { data: response } = stockService.financialAsset.query(
     {
       code: String(query.code).toUpperCase(),
-      limit: Number(limit),
+      // limit: Number(limit),
       period,
-      sort: "desc",
+      timeframe: "3Y",
+      // sort: "desc",
     },
     { enabled: !!query.code }
   );
@@ -46,11 +50,20 @@ const FinancialSection = () => {
   const data = useMemo(() => response?.data ?? [], [response?.data]);
 
   const columns = useMemo<MyTableColumn[]>(() => {
-    function createCell<
-      T extends FinancialAssetTableRow & { [x: string]: string }
-    >(selector: (item: T) => string | undefined) {
+    function createCell<T extends FinancialAssetTableRow>(
+      selector: (item: T) => string | undefined
+    ) {
       return function renderCell(item: T) {
-        return <span>{selector(item) || ""}</span>;
+        const isRowHaveData = false;
+        return (
+          <span
+            className={`${Typograhpy[item.variant || "paragraph-md"]} ${
+              isRowHaveData ? KEY_ROW_HAVE_DATA : ""
+            } dark:text-white`}
+          >
+            {selector(item) || ""}
+          </span>
+        );
       };
     }
 
@@ -72,7 +85,7 @@ const FinancialSection = () => {
 
   const select = useRowSelect(
     { nodes: data },
-    { onChange: ( action, state) => console.log(action, state) },
+    { onChange: (action, state) => console.log(action, state) },
     { rowSelect: SelectTypes.MultiSelect }
   );
 
@@ -109,6 +122,21 @@ const FinancialSection = () => {
                   &.row-select-selected {
                     color: white
                   }
+                  &:hover>td:has(.${KEY_ROW_HAVE_DATA}) {
+                    background-color: ${colors.neutral[700]}
+                  }
+                  &.row-select-clickable:not(:has(.${KEY_ROW_HAVE_DATA})) {
+                    cursor: auto
+                  }
+                  &.row-select-selected>td:first-child::after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top:0;
+                    height:100%;
+                    width: 4px;
+                    background-color:#278EB0;
+                  }
                   `,
                 }}
               />
@@ -141,12 +169,6 @@ const FinancialSection = () => {
               />
             ),
           },
-          // NOT DATA
-          // {
-          //   title: "Capital Structure Summary",
-          //   children: <FinancialAssetCapitalTable data={data} />,
-          // },
-          // { title: "Segments", children: null },
         ]}
       />
     </div>
