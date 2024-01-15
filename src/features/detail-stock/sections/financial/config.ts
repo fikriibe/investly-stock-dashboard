@@ -2,11 +2,14 @@ import { StockType } from "@infra/services/stock/type";
 import { TextVariant } from "@type/general";
 import { formatNumberShort, formatNumber } from "@utils/string";
 
+//#region type
 type RowBase = {
   period?: string;
   variant?: TextVariant;
   chartType?: Highcharts.SeriesOptionsType["type"];
 };
+
+type Data = StockType.FinancialAsset.Item[];
 
 export interface FinancialAssetTableRow extends RowBase {
   id: string;
@@ -18,9 +21,9 @@ export interface FinancialAssetTableRowTemplate extends RowBase {
     item: StockType.FinancialAsset.Item
   ) => number | string | undefined;
 }
+//#endregion
 
-type Data = StockType.FinancialAsset.Item[];
-
+//#region template table
 const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   {
     period: "Revenue",
@@ -447,6 +450,7 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
     selector: (item) => "-",
   },
 ];
+//#endregion
 
 function getRow(
   row: FinancialAssetTableRowTemplate[]
