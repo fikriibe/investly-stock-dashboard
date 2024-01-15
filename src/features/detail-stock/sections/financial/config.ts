@@ -452,13 +452,13 @@ function getRow(
   row: FinancialAssetTableRowTemplate[]
 ): (data: Data) => FinancialAssetTableRow[] {
   return function generate(data) {
-    return row.map(({ selector, period, ...item }, id) => {
+    return row.map(({ selector, period, ...item }, index) => {
       if (!selector) {
-        return { ...item, period, isCanSelect: false, id: String(id) };
+        return { ...item, period, isCanSelect: false, id: `null-${index}` };
       }
       return {
         ...item,
-        id: String(id),
+        id: String(index),
         period,
         isCanSelect: true,
         ...Object.values(data).reduce((acc, item) => {
