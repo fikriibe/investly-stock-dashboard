@@ -19,16 +19,21 @@ type RowBase = {
 
 type Data = StockType.FinancialAsset.Item[];
 
-export type FinancialAssetTableRow = {
-  id: string;
-  isCanSelect: boolean;
-  data?: { [x: string]: number };
-} & RowBase;
-
 export interface FinancialAssetTableRowTemplate extends RowBase {
   selector?: (
     item: StockType.FinancialAsset.Item
   ) => number | string | undefined;
+}
+
+export interface FinancialAssetTableRow extends FinancialAssetTableRowTemplate {
+  id: string;
+  isCanSelect: boolean;
+}
+
+interface FinancialAssetRowSuggestion {
+  label: string;
+  id: string;
+  table: string;
 }
 //#endregion
 
@@ -370,6 +375,39 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
   },
 ];
 //#endregion
+
+export const financialRowSearchSuggestion: FinancialAssetRowSuggestion[] = [
+  ...getSuggestion(rowIncomeStatement, "income"),
+  ...getSuggestion(rowBalance, "balance"),
+  ...getSuggestion(rowCashFlow, "cashflow"),
+  ...getSuggestion(rowRatio, "ratio"),
+];
+
+export const chartFinancialFilterColor: string[] = [
+  "#278EB0",
+  "#FF6565",
+  "#68D4EF",
+  "#FFB74D",
+  "#9575CD",
+  "#FFF176",
+  "#4DB6AC",
+  "#AED581",
+  "#4DD0E1",
+  "#5D94EC",
+];
+
+function getSuggestion(
+  row: FinancialAssetTableRowTemplate[],
+  table: string
+): FinancialAssetRowSuggestion[] {
+  return row
+    .map((item, index) => ({
+      label: item?.period ?? "",
+      id: !!item.selector ? String(index) : "",
+      table,
+    }))
+    .filter((item) => !!item.id);
+}
 
 function getRow(
   row: FinancialAssetTableRowTemplate[],
