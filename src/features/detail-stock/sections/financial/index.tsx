@@ -134,19 +134,6 @@ const FinancialSection = () => {
           maxSuggestion={10}
         />
       </div>
-      <div className="flex gap-2 items-center px-4">
-        <FinancialSelect
-          options={periodeOptions}
-          value={period}
-          onChange={setPeriod}
-        />
-        <FinancialSelect
-          options={timeFrameOptions}
-          value={timeframe}
-          onChange={setTimeFrame}
-        />
-        <FinancialSelect options={[{ value: "idr", label: "IDR" }]} />
-      </div>
       <MyTabs
         data={[
           {

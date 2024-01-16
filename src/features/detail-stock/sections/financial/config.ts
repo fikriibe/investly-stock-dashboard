@@ -19,6 +19,8 @@ type RowBase = {
 
 type Data = StockType.FinancialAsset.Item[];
 
+export type TableName = "income" | "balance" | "cashflow" | "ratio";
+
 export interface FinancialAssetTableRowTemplate extends RowBase {
   selector?: (
     item: StockType.FinancialAsset.Item
@@ -432,7 +434,9 @@ function getRow(
   });
 }
 
-export const getAllRow = (data: Data) => {
+export const getAllRow = (
+  data: Data
+): Record<TableName, FinancialAssetTableRow[]> => {
   return {
     income: getRow(rowIncomeStatement, data),
     balance: getRow(rowBalance, data),
