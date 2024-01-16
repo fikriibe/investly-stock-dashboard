@@ -1,26 +1,29 @@
 import { StockType } from "@infra/services/stock/type";
 import { TextVariant } from "@type/general";
-import { formatNumberShort, formatNumber } from "@utils/string";
+import { formatNumber } from "@utils/string";
 
 //#region type
-type RowBase = {
-  period?: string;
-  variant?: TextVariant;
-  chartType?: Highcharts.SeriesOptionsType["type"];
-};
-
 export type Periode = StockType.FinancialAsset.Request["period"];
+
 type Selections<T> = {
   value: T;
   label: string;
 };
 
+type RowBase = {
+  period?: string;
+  variant?: TextVariant;
+  chartType?: Highcharts.SeriesOptionsType["type"];
+  formatter?: (val: number) => string;
+};
+
 type Data = StockType.FinancialAsset.Item[];
 
-export interface FinancialAssetTableRow extends RowBase {
+export type FinancialAssetTableRow = {
   id: string;
   isCanSelect: boolean;
-}
+  data?: { [x: string]: number };
+} & RowBase;
 
 export interface FinancialAssetTableRowTemplate extends RowBase {
   selector?: (
@@ -120,7 +123,9 @@ const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Payout Ratio %",
-    selector: (item) => `${formatNumber(item.ratio?.payout_ratio)}%`,
+    selector: (item) => item.ratio?.payout_ratio,
+    formatter: (val) =>
+      typeof val === "number" ? `${formatNumber(val)}%` : "",
     chartType: "line",
   },
 ];
@@ -367,36 +372,35 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
 //#endregion
 
 function getRow(
-  row: FinancialAssetTableRowTemplate[]
-): (data: Data) => FinancialAssetTableRow[] {
-  return function generate(data) {
-    return row.map(({ selector, period, ...item }, index) => {
-      if (!selector) {
-        return { ...item, period, isCanSelect: false, id: `null-${index}` };
-      }
-      return {
-        ...item,
-        id: String(index),
-        period,
-        isCanSelect: true,
-        ...Object.values(data).reduce((acc, item) => {
-          const val = selector(item);
-          return {
-            ...acc,
-            [item.date]:
-              typeof val === "number" ? `${formatNumberShort(val)}` : val,
-          };
-        }, {}),
-      };
-    });
-  };
+  row: FinancialAssetTableRowTemplate[],
+  data: Data
+): FinancialAssetTableRow[] {
+  return row.map(({ selector, ...item }, index) => {
+    if (!selector) {
+      return { ...item, isCanSelect: false, id: `null-${index}` };
+    }
+    return {
+      ...item,
+      id: String(index),
+      isCanSelect: true,
+      data: Object.values(data).reduce((acc, item) => {
+        const val = selector(item);
+        return {
+          ...acc,
+          [item.date]: val,
+        };
+      }, {}),
+    };
+  });
 }
 
-export const financialAssetConfig = {
-  getRowIncome: getRow(rowIncomeStatement),
-  getRowBalance: getRow(rowBalance),
-  getRowCashFlow: getRow(rowCashFlow),
-  getRowRatio: getRow(rowRatio),
+export const getAllRow = (data: Data) => {
+  return {
+    income: getRow(rowIncomeStatement, data),
+    balance: getRow(rowBalance, data),
+    cashflow: getRow(rowCashFlow, data),
+    ratio: getRow(rowRatio, data),
+  };
 };
 
 //#region OptionsFilter
@@ -434,4 +438,9 @@ export const timeFrameOptions: Selections<StockType.FinancialAsset.TimeFrame>[] 
       label: "All",
     },
   ];
+
+export const currencyOptions: Selections<"IDR" | "USD">[] = [
+  { value: "IDR", label: "IDR" },
+  { value: "USD", label: "USD" },
+];
 //#endregion

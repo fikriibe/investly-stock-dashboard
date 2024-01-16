@@ -6,9 +6,10 @@ import { shortMonth } from "@utils/dateFormat";
 import {
   FinancialAssetTableRow,
   Periode,
-  financialAssetConfig,
+  getAllRow,
   periodeOptions,
   timeFrameOptions,
+  currencyOptions,
 } from "./config";
 import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
@@ -39,19 +40,24 @@ const FinancialSection = () => {
 
   const data = useMemo(() => response?.data ?? [], [response?.data]);
 
+  const formatter = (val: number): string => String(val);
+
   const columns = useMemo<MyTableColumn[]>(() => {
     function createCell<T extends FinancialAssetTableRow>(
-      selector: (item: T) => string | undefined
+      selector: (item: T) => string | number | undefined
     ) {
       return function renderCell(item: T) {
         const isRowHaveData = false;
+        const cellValue = selector(item);
         return (
           <span
             className={`${Typograhpy[item.variant || "paragraph-md"]} ${
               isRowHaveData ? KEY_ROW_HAVE_DATA : ""
             } dark:text-white`}
           >
-            {selector(item) || ""}
+            {typeof cellValue === "number"
+              ? item.formatter?.(cellValue) ?? formatter(cellValue)
+              : cellValue}
           </span>
         );
       };
@@ -66,7 +72,7 @@ const FinancialSection = () => {
       ...data.map<MyTableColumn>(({ date, period }) => {
         return {
           label: `${shortMonth(date)}|${period}`,
-          renderCell: createCell((item) => item[date]),
+          renderCell: createCell((item) => item.data?.[date]),
           align: "right",
         };
       }),
@@ -97,13 +103,18 @@ const FinancialSection = () => {
               value={timeframe}
               onChange={setTimeFrame}
             />
-            <FinancialSelect options={[{ value: "idr", label: "IDR" }]} />
+            <FinancialSelect options={currencyOptions} />
           </div>
           {table}
         </>
       );
     },
     [period, timeframe]
+  );
+
+  const rowsTable = useMemo<{ [x: string]: FinancialAssetTableRow[] }>(
+    () => (data ? getAllRow(data) : {}),
+    [data]
   );
 
   return (
@@ -114,7 +125,7 @@ const FinancialSection = () => {
             title: "Income Statement",
             children: withTab(
               <MyTable
-                data={financialAssetConfig.getRowIncome(data)}
+                data={rowsTable.income ?? []}
                 columns={columns}
                 select={select}
                 theme={{
@@ -145,28 +156,19 @@ const FinancialSection = () => {
           {
             title: "Balance Sheet",
             children: withTab(
-              <MyTable
-                data={financialAssetConfig.getRowBalance(data)}
-                columns={columns}
-              />
+              <MyTable data={rowsTable.balance ?? []} columns={columns} />
             ),
           },
           {
             title: "Cash Flow",
             children: withTab(
-              <MyTable
-                data={financialAssetConfig.getRowCashFlow(data)}
-                columns={columns}
-              />
+              <MyTable data={rowsTable.cashflow ?? []} columns={columns} />
             ),
           },
           {
             title: "Ratios",
             children: withTab(
-              <MyTable
-                data={financialAssetConfig.getRowRatio(data)}
-                columns={columns}
-              />
+              <MyTable data={rowsTable.ratio ?? []} columns={columns} />
             ),
           },
         ]}
