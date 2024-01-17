@@ -36,7 +36,7 @@ export interface FinancialAssetTableRow extends FinancialAssetTableRowTemplate {
 interface FinancialAssetRowSuggestion {
   label: string;
   id: string;
-  table: string;
+  table: TableName;
 }
 //#endregion
 
@@ -401,7 +401,7 @@ export const chartFinancialFilterColor: string[] = [
 
 function getSuggestion(
   row: FinancialAssetTableRowTemplate[],
-  table: string
+  table: TableName
 ): FinancialAssetRowSuggestion[] {
   return row
     .map((item, index) => ({

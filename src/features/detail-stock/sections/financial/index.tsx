@@ -1,15 +1,11 @@
 import { MyTabs } from "@components/molecules";
-import MyTable, { MyTableColumn } from "@components/molecules/table";
+import { MyTableColumn } from "@components/molecules/table";
 import FinancialCompareChart from "@features/detail-stock/components/financial-compare-chart";
 import FinancialSearchRow from "@features/detail-stock/components/financial-search-row";
+import FinancialTable from "@features/detail-stock/components/financial-table";
 import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
 import { StockType } from "@infra/services/stock/type";
-import colors from "@styles/colors";
-import {
-  SelectTypes,
-  useRowSelect,
-} from "@table-library/react-table-library/select";
 import { Typograhpy } from "@utils/contants";
 import { shortMonth } from "@utils/dateFormat";
 import { useRouter } from "next/router";
@@ -18,6 +14,7 @@ import { toast } from "react-toastify";
 import {
   FinancialAssetTableRow,
   Periode,
+  TableName,
   chartFinancialFilterColor,
   currencyOptions,
   financialRowSearchSuggestion,
@@ -55,7 +52,7 @@ const FinancialSection = () => {
         return (
           <span
             className={`${Typograhpy[item.variant || "paragraph-md"]} ${
-              item.isCanSelect ? KEY_ROW_HAVE_DATA : ""
+              item.isCanSelect ? "can-select" : ""
             } dark:text-white`}
           >
             {typeof cellValue === "number"
@@ -82,10 +79,16 @@ const FinancialSection = () => {
     ];
   }, [data]);
 
-  const { select, onSelect } = useFilterFinancial(data);
+  const rowsTable = useMemo(() => (data ? getAllRow(data) : null), [data]);
+
+  const {
+    state: selected,
+    chartData,
+    onSelect,
+  } = useFilterFinancial(rowsTable);
 
   const withTab = useCallback(
-    (table: React.ReactElement) => {
+    (tableName: TableName, selected: Record<string, string>) => {
       return (
         <>
           <div
@@ -104,65 +107,50 @@ const FinancialSection = () => {
             />
             <FinancialSelect options={currencyOptions} />
           </div>
-          {table}
+          <FinancialTable
+            data={rowsTable?.[tableName] ?? []}
+            columns={columns}
+            onSelect={onSelect}
+            selected={selected}
+            tableName={tableName}
+          />
         </>
       );
     },
-    [period, timeframe]
+    [columns, onSelect, period, rowsTable, timeframe]
   );
-
-  const rowsTable = useMemo(() => (data ? getAllRow(data) : null), [data]);
 
   return (
     <div className="border border-neutral-600 rounded-lg flex flex-col gap-4 pb-4 mb-40">
       <div className="mx-4 grid gap-6">
         <FinancialCompareChart
           colors={chartFinancialFilterColor}
-          rows={rowsTable?.income.filter((_, index) => index < 2) ?? []}
+          rows={chartData}
           onDismiss={() => {}}
         />
         <FinancialSearchRow
           suggestion={financialRowSearchSuggestion}
-          onSelectSuggestion={(item) => onSelect(item.id)}
+          onSelectSuggestion={(item) => onSelect(item.id, item.table)}
           maxSuggestion={10}
         />
       </div>
       <MyTabs
-        onChange={(e) => console.log(e)}
         data={[
           {
             title: "Income Statement",
-            children: withTab(
-              <MyTable
-                data={rowsTable?.income ?? []}
-                columns={columns}
-                select={select}
-                theme={themeTable}
-              />
-            ),
+            children: withTab("income", selected.income),
           },
           {
             title: "Balance Sheet",
-            children: withTab(
-              <MyTable
-                data={rowsTable?.balance ?? []}
-                columns={columns}
-                select={select}
-                theme={themeTable}
-              />
-            ),
+            children: withTab("balance", selected.balance),
           },
           {
             title: "Cash Flow Statement",
-            children: withTab(
-              <MyTable data={rowsTable?.cashflow ?? []} columns={columns} />
-            ),
+            children: withTab("cashflow", selected.cashflow),
           },
           {
             title: "Financial Ratios",
-            children: withTab(
-              <MyTable data={rowsTable?.ratio ?? []} columns={columns} />
-            ),
+            children: withTab("ratio", selected.ratio),
           },
         ]}
       />
@@ -170,56 +158,66 @@ const FinancialSection = () => {
   );
 };
 
-function useFilterFinancial(nodes: StockType.FinancialAsset.Item[]) {
-  const [ids, setIds] = useState<string[]>([]);
-
-  const select = useRowSelect(
-    { nodes },
-    { onChange: ({ payload }) => onSelect(payload.id) },
-    { rowSelect: SelectTypes.MultiSelect }
+function useFilterFinancial(
+  rowTable: Record<TableName, FinancialAssetTableRow[]> | null
+) {
+  const MAX = 10;
+  const [state, setState] = useState<Record<TableName, Record<string, string>>>(
+    {
+      balance: {},
+      cashflow: {},
+      income: {},
+      ratio: {},
+    }
   );
 
-  const onSelect = useCallback((id: string) => {
-    if (id.includes("null-")) {
-      return;
-    }
-    setIds((prev) => {
-      if (prev.includes(id)) {
-        return prev.filter((item) => item !== id);
+  const onSelect = useCallback(
+    (id: string, tableName: TableName) => {
+      if (id.includes("null-")) {
+        return;
       }
-      if (prev.length >= 10) {
+      const allData = Object.values(state)
+        .map((item) => Object.keys(item))
+        .flat();
+      if (allData.length >= MAX && !Object.keys(allData).includes(id)) {
         toast.error("Max. 10 Row");
-        return prev;
+        return;
       }
-      return [...prev, id];
-    });
-  }, []);
 
-  return { select: { ...select, state: { id: "", ids } }, onSelect };
-}
+      setState((prev) => {
+        if (Object.keys(prev[tableName]).includes(id)) {
+          delete prev[tableName][id];
+          return { ...prev };
+        }
+        return {
+          ...prev,
+          [tableName]: {
+            ...prev[tableName],
+            [id]: chartFinancialFilterColor[allData.length],
+          },
+        };
+      });
+    },
+    [state]
+  );
 
-const KEY_ROW_HAVE_DATA = "row-have-data";
-const themeTable = {
-  BaseRow: `
-&.row-select-selected {
-  color: white
+  const chartData = useMemo(
+    () =>
+      rowTable
+        ? Object.entries(state).reduce<FinancialAssetTableRow[]>(
+            (acc, [tableName, value]) => [
+              ...acc,
+              ...(Object.keys(value).map((id) =>
+                rowTable[tableName as TableName].find((item) => item.id === id)
+              ) as FinancialAssetTableRow[]),
+            ],
+            []
+          )
+        : [],
+    [rowTable, state]
+  );
+
+  return { state, chartData, onSelect };
 }
-&:hover>td:has(.${KEY_ROW_HAVE_DATA}) {
-  background-color: ${colors.neutral[700]}
-}
-&.row-select-clickable:not(:has(.${KEY_ROW_HAVE_DATA})) {
-  cursor: auto
-}
-&.row-select-selected>td:first-child::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top:0;
-  height:100%;
-  width: 4px;
-  background-color:#278EB0;
-}
-`,
-};
 
 export default memo(FinancialSection);

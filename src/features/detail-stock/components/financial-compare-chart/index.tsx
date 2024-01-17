@@ -7,22 +7,22 @@ import { formatNumber, formatNumberShort } from "@utils/string";
 import { Options, SeriesOptionsType } from "highcharts";
 import { memo, useMemo } from "react";
 
-interface Props<T = FinancialAssetTableRow> {
+interface Props<T = FinancialAssetTableRow & { color: string }> {
   rows: T[];
-  colors: string[];
   onDismiss: (data: T) => void;
 }
 
-const FinancialCompareChart = ({ colors, rows, onDismiss }: Props) => {
+const FinancialCompareChart = ({ rows, onDismiss }: Props) => {
   const optionChart = useMemo<Options>(() => {
     const categories: string[] = [];
     const series = rows.map<SeriesOptionsType>((row, index) => {
       return {
         type: row.chartType || "column",
         name: row.period,
+        color: row.color,
         data: row.data
           ? Object.entries(row.data).map(([date, value]) => {
-              if (index) {
+              if (!index) {
                 categories.push(shortMonth(date));
               }
               return typeof value === "number" ? value : 0;
@@ -69,13 +69,16 @@ const FinancialCompareChart = ({ colors, rows, onDismiss }: Props) => {
     };
   }, [rows]);
 
+  if (!rows.length) {
+    return null;
+  }
   return (
     <>
       <MyChart
         id="financial-compare"
         options={{
           ...optionChart,
-          colors,
+          // colors,
         }}
         className="h-[400px] w-full"
       />
@@ -84,7 +87,7 @@ const FinancialCompareChart = ({ colors, rows, onDismiss }: Props) => {
           <div key={index} className="flex items-center px-4">
             <div
               className="w-3 h-3 rounded-sm"
-              style={{ backgroundColor: colors[index] }}
+              style={{ backgroundColor: item.color }}
             />
             <MyText textClass="mr-auto ml-2" variant="paragraph-sm">
               {item.period}
