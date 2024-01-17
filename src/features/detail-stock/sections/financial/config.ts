@@ -13,7 +13,7 @@ type Selections<T> = {
 type RowBase = {
   period?: string;
   variant?: TextVariant;
-  chartType?: Highcharts.SeriesOptionsType["type"];
+  chartType?: "column" | "line";
   formatter?: (val: number) => string;
 };
 
@@ -30,6 +30,7 @@ export interface FinancialAssetTableRowTemplate extends RowBase {
 export interface FinancialAssetTableRow extends FinancialAssetTableRowTemplate {
   id: string;
   isCanSelect: boolean;
+  data?: Record<string, number | string | undefined>;
 }
 
 interface FinancialAssetRowSuggestion {

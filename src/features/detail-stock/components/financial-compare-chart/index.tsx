@@ -1,57 +1,111 @@
+import { MyButton, MyIcon, MyText } from "@components/atoms";
 import { MyChart } from "@components/molecules";
 import { FinancialAssetTableRow } from "@features/detail-stock/sections/financial/config";
-import { StockType } from "@infra/services/stock/type";
 import { getTwColor } from "@utils/color";
 import { shortMonth } from "@utils/dateFormat";
-import { memo } from "react";
+import { formatNumber, formatNumberShort } from "@utils/string";
+import { Options, SeriesOptionsType } from "highcharts";
+import { memo, useMemo } from "react";
 
-interface Props {
-  data: StockType.FinancialAsset.Item[];
-  rows: FinancialAssetTableRow[];
+interface Props<T = FinancialAssetTableRow> {
+  rows: T[];
   colors: string[];
+  onDismiss: (data: T) => void;
 }
 
-const FinancialCompareChart = ({ colors, data, rows }: Props) => {
-  console.log(data, rows);
-  return (
-    <MyChart
-      id="financial-compare"
-      options={{
-        colors,
+const FinancialCompareChart = ({ colors, rows, onDismiss }: Props) => {
+  const optionChart = useMemo<Options>(() => {
+    const categories: string[] = [];
+    const series = rows.map<SeriesOptionsType>((row, index) => {
+      return {
+        type: row.chartType || "column",
+        name: row.period,
+        data: row.data
+          ? Object.entries(row.data).map(([date, value]) => {
+              if (index) {
+                categories.push(shortMonth(date));
+              }
+              return typeof value === "number" ? value : 0;
+            })
+          : [],
+      };
+    });
+    return {
+      chart: { backgroundColor: "transparent" },
+      plotOptions: {
+        column: {
+          borderColor: "transparent",
+        },
+      },
+      yAxis: {
+        gridLineColor: getTwColor("neutral-700"),
+        title: {
+          text: "",
+        },
+        labels: {
+          formatter: (props) => `${formatNumberShort(Number(props.value))}`,
+          style: {
+            color: "white",
+          },
+        },
+      },
+      xAxis: {
+        type: "category",
+        categories,
+        labels: {
+          style: { color: "white" },
+        },
+      },
+      tooltip: {
+        formatter: function () {
+          return `${this.x}<br/><span style="color:${
+            this.color
+          };font-size:18px;">•</span> <p style="font-size:14px">${
+            this.series.name
+          }: <strong>${formatNumber(Number(this.y))}</strong></p>`;
+        },
+      },
+      series,
+    };
+  }, [rows]);
 
-        chart: { backgroundColor: "transparent" },
-        plotOptions: {
-          column: {
-            borderColor: "transparent",
-          },
-        },
-        yAxis: {
-          gridLineColor: getTwColor("neutral-700"),
-          title: {
-            text: "",
-          },
-          labels: {
-            style: {
-              color: "white",
-            },
-          },
-        },
-        xAxis: {
-          categories: data.map(
-            (item) => `${shortMonth(item.date)}|${item.period}`
-          ),
-          labels: {
-            style: { color: "white" },
-          },
-        },
-        series: rows.map((row) => ({
-          type: "column",
-          name: row.period,
-          data: data.map((item) => item.income_statement?.revenue ?? 0),
-        })),
-      }}
-      className="h-[400px] w-full"
-    />
+  return (
+    <>
+      <MyChart
+        id="financial-compare"
+        options={{
+          ...optionChart,
+          colors,
+        }}
+        className="h-[400px] w-full"
+      />
+      <div className="mx-4 border border-neutral-700 py-3 flex flex-col gap-1 rounded-lg">
+        {rows.map((item, index) => (
+          <div key={index} className="flex items-center px-4">
+            <div
+              className="w-3 h-3 rounded-sm"
+              style={{ backgroundColor: colors[index] }}
+            />
+            <MyText textClass="mr-auto ml-2" variant="paragraph-sm">
+              {item.period}
+            </MyText>
+            <MyButton
+              size="small"
+              isIcon
+              variant="link"
+              onClick={() => onDismiss(item)}
+            >
+              <MyIcon
+                name="times"
+                width={16}
+                height={16}
+                fill={getTwColor("neutral-500")}
+              />
+            </MyButton>
+          </div>
+        ))}
+      </div>
+    </>
   );
 };
 

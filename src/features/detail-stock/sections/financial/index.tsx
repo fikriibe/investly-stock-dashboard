@@ -27,7 +27,6 @@ import {
 } from "./config";
 
 const FinancialSection = () => {
-  const KEY_ROW_HAVE_DATA = "row-have-data";
   const { query } = useRouter();
   const [period, setPeriod] = useState<Periode>("quarter");
   const [timeframe, setTimeFrame] =
@@ -83,13 +82,7 @@ const FinancialSection = () => {
     ];
   }, [data]);
 
-  const { ids, onSelect } = useFilterFinancial();
-
-  const select = useRowSelect(
-    { nodes: data },
-    { onChange: ({ payload }) => onSelect(payload.id) },
-    { rowSelect: SelectTypes.MultiSelect }
-  );
+  const { select, onSelect } = useFilterFinancial(data);
 
   const withTab = useCallback(
     (table: React.ReactElement) => {
@@ -122,11 +115,11 @@ const FinancialSection = () => {
 
   return (
     <div className="border border-neutral-600 rounded-lg flex flex-col gap-4 pb-4 mb-40">
-      <div className="mx-4">
+      <div className="mx-4 grid gap-6">
         <FinancialCompareChart
-          data={data}
           colors={chartFinancialFilterColor}
           rows={rowsTable?.income.filter((_, index) => index < 2) ?? []}
+          onDismiss={() => {}}
         />
         <FinancialSearchRow
           suggestion={financialRowSearchSuggestion}
@@ -135,6 +128,7 @@ const FinancialSection = () => {
         />
       </div>
       <MyTabs
+        onChange={(e) => console.log(e)}
         data={[
           {
             title: "Income Statement",
@@ -142,36 +136,20 @@ const FinancialSection = () => {
               <MyTable
                 data={rowsTable?.income ?? []}
                 columns={columns}
-                select={{ ...select, state: { id: "", ids } }}
-                theme={{
-                  BaseRow: `
-                &.row-select-selected {
-                  color: white
-                }
-                &:hover>td:has(.${KEY_ROW_HAVE_DATA}) {
-                  background-color: ${colors.neutral[700]}
-                }
-                &.row-select-clickable:not(:has(.${KEY_ROW_HAVE_DATA})) {
-                  cursor: auto
-                }
-                &.row-select-selected>td:first-child::after {
-                  content: '';
-                  position: absolute;
-                  left: 0;
-                  top:0;
-                  height:100%;
-                  width: 4px;
-                  background-color:#278EB0;
-                }
-                `,
-                }}
+                select={select}
+                theme={themeTable}
               />
             ),
           },
           {
             title: "Balance Sheet",
             children: withTab(
-              <MyTable data={rowsTable?.balance ?? []} columns={columns} />
+              <MyTable
+                data={rowsTable?.balance ?? []}
+                columns={columns}
+                select={select}
+                theme={themeTable}
+              />
             ),
           },
           {
@@ -192,8 +170,14 @@ const FinancialSection = () => {
   );
 };
 
-function useFilterFinancial() {
+function useFilterFinancial(nodes: StockType.FinancialAsset.Item[]) {
   const [ids, setIds] = useState<string[]>([]);
+
+  const select = useRowSelect(
+    { nodes },
+    { onChange: ({ payload }) => onSelect(payload.id) },
+    { rowSelect: SelectTypes.MultiSelect }
+  );
 
   const onSelect = useCallback((id: string) => {
     if (id.includes("null-")) {
@@ -211,7 +195,31 @@ function useFilterFinancial() {
     });
   }, []);
 
-  return { ids, onSelect };
+  return { select: { ...select, state: { id: "", ids } }, onSelect };
 }
+
+const KEY_ROW_HAVE_DATA = "row-have-data";
+const themeTable = {
+  BaseRow: `
+&.row-select-selected {
+  color: white
+}
+&:hover>td:has(.${KEY_ROW_HAVE_DATA}) {
+  background-color: ${colors.neutral[700]}
+}
+&.row-select-clickable:not(:has(.${KEY_ROW_HAVE_DATA})) {
+  cursor: auto
+}
+&.row-select-selected>td:first-child::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top:0;
+  height:100%;
+  width: 4px;
+  background-color:#278EB0;
+}
+`,
+};
 
 export default memo(FinancialSection);
