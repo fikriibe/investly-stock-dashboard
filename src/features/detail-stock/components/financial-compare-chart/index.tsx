@@ -12,7 +12,6 @@ interface Props {
 }
 
 const FinancialCompareChart = ({ colors, data, rows }: Props) => {
-  console.log(data, rows);
   return (
     <MyChart
       id="financial-compare"

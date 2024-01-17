@@ -26,3 +26,31 @@ export function transformMetricName(metric: string): string {
   const transformedMetric = capitalizedWords.join(" ");
   return transformedMetric;
 }
+
+export function monetaryUnitFormat(
+  val: number,
+  unit: "million" | "billion" | "thousands" | "ones",
+  prefix: string = ""
+) {
+  let num: number;
+  let sufix: string;
+  switch (unit) {
+    case "thousands":
+      num = val / 1000;
+      sufix = "K";
+      break;
+    case "million":
+      num = val / 1000000;
+      sufix = "M";
+      break;
+    case "billion":
+      num = val / 1000000000;
+      sufix = "B";
+      break;
+    default:
+      num = val;
+      sufix = "";
+      break;
+  }
+  return `${prefix}${formatNumber(num)} ${sufix}`;
+}

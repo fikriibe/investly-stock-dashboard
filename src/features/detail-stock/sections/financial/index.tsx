@@ -2,9 +2,7 @@ import { MyTabs } from "@components/molecules";
 import MyTable, { MyTableColumn } from "@components/molecules/table";
 import FinancialCompareChart from "@features/detail-stock/components/financial-compare-chart";
 import FinancialSearchRow from "@features/detail-stock/components/financial-search-row";
-import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
-import { StockType } from "@infra/services/stock/type";
 import colors from "@styles/colors";
 import {
   SelectTypes,
@@ -17,26 +15,23 @@ import { memo, useCallback, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import {
   FinancialAssetTableRow,
-  Periode,
   chartFinancialFilterColor,
-  currencyOptions,
   financialRowSearchSuggestion,
   getAllRow,
-  periodeOptions,
-  timeFrameOptions,
 } from "./config";
+import useFinanceFilter from "@features/detail-stock/hooks/useFinanceFilter";
+import { monetaryUnitFormat } from "@utils/string";
 
 const FinancialSection = () => {
   const KEY_ROW_HAVE_DATA = "row-have-data";
   const { query } = useRouter();
-  const [period, setPeriod] = useState<Periode>("quarter");
-  const [timeframe, setTimeFrame] =
-    useState<StockType.FinancialAsset.TimeFrame>("3Y");
+  const { state: filter, withTab } = useFinanceFilter();
   const { data: response } = stockService.financialAsset.query(
     {
       code: String(query.code).toUpperCase(),
-      period,
-      timeframe,
+      period: filter.period,
+      timeframe: filter.timeframe,
+      currency: filter.currency,
       // limit: Number(limit),
       // sort: "desc",
     },
@@ -45,7 +40,15 @@ const FinancialSection = () => {
 
   const data = useMemo(() => response?.data ?? [], [response?.data]);
 
-  const formatter = (val: number): string => String(val);
+  const formatter = useCallback(
+    (val: number): string =>
+      monetaryUnitFormat(
+        val,
+        filter.monetaryUnit,
+        filter.currency === "IDR" ? "Rp" : "$"
+      ),
+    [filter.currency, filter.monetaryUnit]
+  );
 
   const columns = useMemo<MyTableColumn[]>(() => {
     function createCell<T extends FinancialAssetTableRow>(
@@ -81,7 +84,7 @@ const FinancialSection = () => {
         };
       }),
     ];
-  }, [data]);
+  }, [data, formatter]);
 
   const { ids, onSelect } = useFilterFinancial();
 
@@ -89,33 +92,6 @@ const FinancialSection = () => {
     { nodes: data },
     { onChange: ({ payload }) => onSelect(payload.id) },
     { rowSelect: SelectTypes.MultiSelect }
-  );
-
-  const withTab = useCallback(
-    (table: React.ReactElement) => {
-      return (
-        <>
-          <div
-            className="flex gap-2 items-center px-4 border-b border-neutral-700 pb-4"
-            key="filter-tab"
-          >
-            <FinancialSelect
-              options={periodeOptions}
-              value={period}
-              onChange={setPeriod}
-            />
-            <FinancialSelect
-              options={timeFrameOptions}
-              value={timeframe}
-              onChange={setTimeFrame}
-            />
-            <FinancialSelect options={currencyOptions} />
-          </div>
-          {table}
-        </>
-      );
-    },
-    [period, timeframe]
   );
 
   const rowsTable = useMemo(() => (data ? getAllRow(data) : null), [data]);
