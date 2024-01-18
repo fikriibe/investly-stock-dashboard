@@ -101,7 +101,10 @@ const FinancialSection = () => {
   return (
     <div className="border border-neutral-600 rounded-lg flex flex-col gap-4 pb-4 mb-40">
       <div className="mx-4 grid gap-6">
-        <FinancialCompareChart rows={compareData} onDismiss={() => {}} />
+        <FinancialCompareChart
+          rows={compareData}
+          onDismiss={({ id }) => onSelect({ action: "REMOVE_BY_ID", id })}
+        />
         <FinancialSearchRow
           suggestion={financialRowSearchSuggestion}
           onSelectSuggestion={({ id, table }) =>
