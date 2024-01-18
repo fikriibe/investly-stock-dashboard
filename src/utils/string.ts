@@ -30,7 +30,8 @@ export function transformMetricName(metric: string): string {
 export function monetaryUnitFormat(
   val: number,
   unit: "million" | "billion" | "thousands" | "ones",
-  prefix: string = ""
+  prefix: string = "",
+  withSuffix?: boolean
 ) {
   let num: number;
   let sufix: string;
@@ -52,5 +53,5 @@ export function monetaryUnitFormat(
       sufix = "";
       break;
   }
-  return `${prefix}${formatNumber(num)} ${sufix}`;
+  return `${prefix}${formatNumber(num)} ${withSuffix ? sufix : ""}`;
 }

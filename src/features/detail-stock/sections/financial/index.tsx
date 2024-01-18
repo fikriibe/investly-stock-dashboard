@@ -42,7 +42,8 @@ const FinancialSection = () => {
       monetaryUnitFormat(
         val,
         filter.monetaryUnit,
-        filter.currency === "IDR" ? "Rp" : "$"
+        filter.currency === "IDR" ? "Rp" : "$",
+        false
       ),
     [filter.currency, filter.monetaryUnit]
   );
