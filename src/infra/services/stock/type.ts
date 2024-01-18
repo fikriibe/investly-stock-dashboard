@@ -364,6 +364,9 @@ export namespace StockType {
         short_term_coverage_ratio: number;
         enterprise_value_multiple: number;
       };
+      key_metric: {
+        book_value_per_share: number;
+      };
     }
     export interface Request {
       code: string;

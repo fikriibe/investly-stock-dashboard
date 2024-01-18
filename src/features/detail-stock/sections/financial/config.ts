@@ -227,8 +227,8 @@ const rowBalance: FinancialAssetTableRowTemplate[] = [
   },
   {},
   {
-    period: "Book Value/Share", //pending
-    selector: () => "-",
+    period: "Book Value/Share",
+    selector: (item) => item.key_metric.book_value_per_share,
   },
   {},
   {
@@ -268,7 +268,7 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Cash Acquisitions", //pending
-    selector: (item) => "-",
+    selector: (item) => item.cash_flow.acquisitions_net,
   },
   {
     period: "Other Investing Activities",
