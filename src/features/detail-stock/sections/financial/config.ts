@@ -3,12 +3,6 @@ import { TextVariant } from "@type/general";
 import { formatNumber } from "@utils/string";
 
 //#region type
-export type Periode = StockType.FinancialAsset.Request["period"];
-
-type Selections<T> = {
-  value: T;
-  label: string;
-};
 
 type RowBase = {
   period?: string;
@@ -445,45 +439,3 @@ export const getAllRow = (
     ratio: getRow(rowRatio, data),
   };
 };
-
-//#region OptionsFilter
-export const periodeOptions: Selections<Periode>[] = [
-  {
-    value: "annual",
-    label: "Annuals",
-  },
-  {
-    value: "quarter",
-    label: "Quartal",
-  },
-];
-
-export const timeFrameOptions: Selections<StockType.FinancialAsset.TimeFrame>[] =
-  [
-    {
-      value: "1Y",
-      label: "1 Years",
-    },
-    {
-      value: "3Y",
-      label: "3 Years",
-    },
-    {
-      value: "5Y",
-      label: "5 Years",
-    },
-    {
-      value: "10Y",
-      label: "10 Years",
-    },
-    {
-      value: "ALL",
-      label: "All",
-    },
-  ];
-
-export const currencyOptions: Selections<"IDR" | "USD">[] = [
-  { value: "IDR", label: "IDR" },
-  { value: "USD", label: "USD" },
-];
-//#endregion

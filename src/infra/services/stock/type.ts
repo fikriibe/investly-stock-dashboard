@@ -371,6 +371,7 @@ export namespace StockType {
       limit?: number;
       sort?: "desc" | "asc";
       timeframe?: TimeFrame;
+      currency?: "IDR" | "USD";
     }
 
     export type Response = InvestlyApiResponse<Item[]>;
