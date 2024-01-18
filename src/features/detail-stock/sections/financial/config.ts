@@ -1,25 +1,35 @@
 import { StockType } from "@infra/services/stock/type";
 import { TextVariant } from "@type/general";
-import { formatNumberShort, formatNumber } from "@utils/string";
+import { formatNumber } from "@utils/string";
 
 //#region type
+
 type RowBase = {
   period?: string;
   variant?: TextVariant;
   chartType?: Highcharts.SeriesOptionsType["type"];
+  formatter?: (val: number) => string;
 };
 
 type Data = StockType.FinancialAsset.Item[];
 
-export interface FinancialAssetTableRow extends RowBase {
-  id: string;
-  isCanSelect: boolean;
-}
+export type TableName = "income" | "balance" | "cashflow" | "ratio";
 
 export interface FinancialAssetTableRowTemplate extends RowBase {
   selector?: (
     item: StockType.FinancialAsset.Item
   ) => number | string | undefined;
+}
+
+export interface FinancialAssetTableRow extends FinancialAssetTableRowTemplate {
+  id: string;
+  isCanSelect: boolean;
+}
+
+interface FinancialAssetRowSuggestion {
+  label: string;
+  id: string;
+  table: string;
 }
 //#endregion
 
@@ -114,7 +124,9 @@ const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Payout Ratio %",
-    selector: (item) => `${formatNumber(item.ratio?.payout_ratio)}%`,
+    selector: (item) => item.ratio?.payout_ratio,
+    formatter: (val) =>
+      typeof val === "number" ? `${formatNumber(val)}%` : "",
     chartType: "line",
   },
 ];
@@ -292,57 +304,20 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
 // TODO: check row
 const rowRatio: FinancialAssetTableRowTemplate[] = [
   {
-    period: "Change in Net Working Capital",
+    period: "Profitability",
     variant: "heading-sm",
   },
   {
     period: "Return on Assets",
-    selector: (item) => "-",
+    selector: (item) => item.ratio?.return_on_asset,
   },
   {
     period: "Return on Capital",
-    selector: (item) => "-",
+    selector: (item) => item.ratio?.return_on_capital_employed,
   },
   {
     period: "Return on Equity",
-    selector: (item) => "-",
-  },
-  {},
-  {
-    period: "Margin Analysis",
-    variant: "heading-sm",
-  },
-  {
-    period: "Gross Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "SG&A Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "EBITDA Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "EBIT Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "Earnings from Cont. Ops Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "Net Income Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "Normalized Net Income Margin",
-    selector: (item) => "-",
-  },
-  {
-    period: "Free Cash Flow Margin",
-    selector: (item) => "-",
+    selector: (item) => item.ratio?.return_on_equity,
   },
   {},
   {
@@ -351,19 +326,19 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Total Asset Turnover",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.asset_turnover,
   },
   {
     period: "Fixed Asset Turnover",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.fixed_asset_turnover,
   },
   {
-    period: "Accounts Receivable Turnover",
-    selector: (item) => "-",
+    period: "Account Receivable Turnover",
+    selector: (item) => item?.ratio?.receivables_turnover,
   },
   {
     period: "Inventory Turnover",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.inventory_turnover,
   },
   {},
   {
@@ -372,115 +347,94 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Current Ratio",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.current_ratio,
   },
   {
     period: "Quick Ratio",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.quick_ratio,
   },
   {
-    period: "Cash from Ops. To Curr Liab",
-    selector: (item) => "-",
+    period: "Avg. Days Sales Out",
+    selector: (item) => item?.ratio?.days_of_sales_outstanding,
   },
   {
-    period: "Avg. Days Sales Out.",
-    selector: (item) => "-",
+    period: "Avg. Days Inventory Out",
+    selector: (item) => item?.ratio?.days_of_inventory_outstanding,
   },
   {
-    period: "Avg. Days Inventory Out.",
-    selector: (item) => "-",
-  },
-  {
-    period: "Avg. Days Payable Out.",
-    selector: (item) => "-",
+    period: "Avg. Days Payable Out",
+    selector: (item) => item?.ratio?.days_of_payables_outstanding,
   },
   {
     period: "Avg. Cash Conversion Cycle",
-    selector: (item) => "-",
-  },
-  {},
-  {
-    period: "Long Term Solvency",
-    variant: "heading-sm",
-  },
-  {
-    period: "Total Debt/Equity",
-    selector: (item) => "-",
-  },
-  {
-    period: "Total Debt/Capital",
-    selector: (item) => "-",
-  },
-  {
-    period: "LT Debt/Equity",
-    selector: (item) => "-",
-  },
-  {
-    period: "LT Debt/Capital",
-    selector: (item) => "-",
-  },
-  {
-    period: "Total Liabilities/Total Assets",
-    selector: (item) => "-",
-  },
-  {},
-  {
-    period: "EBIT / Interest Exp.",
-    selector: (item) => "-",
-  },
-  {
-    period: "EBITDA / Interest Exp.",
-    selector: (item) => "-",
-  },
-  {
-    period: "(EBITDA-CAPEX) / Interest Exp.",
-    selector: (item) => "-",
-  },
-  {
-    period: "Total Debt/EBITDA",
-    selector: (item) => "-",
-  },
-  {
-    period: "Net Debt/EBITDA",
-    selector: (item) => "-",
-  },
-  {},
-  {
-    period: "Altman Z Score",
-    selector: (item) => "-",
+    selector: (item) => item?.ratio?.cash_conversion_cycle,
   },
 ];
 //#endregion
 
-function getRow(
-  row: FinancialAssetTableRowTemplate[]
-): (data: Data) => FinancialAssetTableRow[] {
-  return function generate(data) {
-    return row.map(({ selector, period, ...item }, index) => {
-      if (!selector) {
-        return { ...item, period, isCanSelect: false, id: `null-${index}` };
-      }
-      return {
-        ...item,
-        id: String(index),
-        period,
-        isCanSelect: true,
-        ...Object.values(data).reduce((acc, item) => {
-          const val = selector(item);
-          return {
-            ...acc,
-            [item.date]:
-              typeof val === "number" ? `${formatNumberShort(val)}` : val,
-          };
-        }, {}),
-      };
-    });
-  };
+export const financialRowSearchSuggestion: FinancialAssetRowSuggestion[] = [
+  ...getSuggestion(rowIncomeStatement, "income"),
+  ...getSuggestion(rowBalance, "balance"),
+  ...getSuggestion(rowCashFlow, "cashflow"),
+  ...getSuggestion(rowRatio, "ratio"),
+];
+
+export const chartFinancialFilterColor: string[] = [
+  "#278EB0",
+  "#FF6565",
+  "#68D4EF",
+  "#FFB74D",
+  "#9575CD",
+  "#FFF176",
+  "#4DB6AC",
+  "#AED581",
+  "#4DD0E1",
+  "#5D94EC",
+];
+
+function getSuggestion(
+  row: FinancialAssetTableRowTemplate[],
+  table: string
+): FinancialAssetRowSuggestion[] {
+  return row
+    .map((item, index) => ({
+      label: item?.period ?? "",
+      id: !!item.selector ? String(index) : "",
+      table,
+    }))
+    .filter((item) => !!item.id);
 }
 
-export const financialAssetConfig = {
-  getRowIncome: getRow(rowIncomeStatement),
-  getRowBalance: getRow(rowBalance),
-  getRowCashFlow: getRow(rowCashFlow),
-  getRowRatio: getRow(rowRatio),
+function getRow(
+  row: FinancialAssetTableRowTemplate[],
+  data: Data
+): FinancialAssetTableRow[] {
+  return row.map(({ selector, ...item }, index) => {
+    if (!selector) {
+      return { ...item, isCanSelect: false, id: `null-${index}` };
+    }
+    return {
+      ...item,
+      id: String(index),
+      isCanSelect: true,
+      data: Object.values(data).reduce((acc, item) => {
+        const val = selector(item);
+        return {
+          ...acc,
+          [item.date]: val,
+        };
+      }, {}),
+    };
+  });
+}
+
+export const getAllRow = (
+  data: Data
+): Record<TableName, FinancialAssetTableRow[]> => {
+  return {
+    income: getRow(rowIncomeStatement, data),
+    balance: getRow(rowBalance, data),
+    cashflow: getRow(rowCashFlow, data),
+    ratio: getRow(rowRatio, data),
+  };
 };
