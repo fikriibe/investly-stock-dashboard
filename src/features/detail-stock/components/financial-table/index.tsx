@@ -12,8 +12,8 @@ import { FC, useMemo } from "react";
 interface Props<Name = TableName> {
   data: FinancialAssetTableRow[];
   columns: MyTableColumn<FinancialAssetTableRow>[];
-  selected: Record<string, string>;
-  onSelect: (id: string, tableName: Name) => void;
+  selected: { id: string; color: string }[];
+  onSelect: (params: { id: string; tableName: Name; action: string }) => void;
   tableName: Name;
 }
 
@@ -26,14 +26,19 @@ const FinancialTable: FC<Props> = ({
 }) => {
   const select = useRowSelect(
     { nodes: data },
-    { onChange: ({ payload }) => onSelect(payload.id, tableName) },
+    {
+      onChange: ({ payload, type }) =>
+        onSelect({ action: type, id: payload.id, tableName }),
+    },
     { rowSelect: SelectTypes.MultiSelect }
   );
 
-  const theme = useMemo(() => {
+  const { theme, ids } = useMemo(() => {
     const KEY_ROW_HAVE_DATA = "can-select";
     return {
-      BaseRow: `
+      ids: selected.map(({ id }) => id),
+      theme: {
+        BaseRow: `
     &:hover>td:has(.${KEY_ROW_HAVE_DATA}) {
       background-color:  ${getTwColor("neutral-700")};
     }
@@ -41,7 +46,7 @@ const FinancialTable: FC<Props> = ({
       cursor: auto
     }
     // TODO: taro di parent
-    &.row-select-selected>td:first-child::after {
+    &.row-select-selected>td:first-of-type::after {
       content: '';
       position: absolute;
       left: 0;
@@ -49,14 +54,17 @@ const FinancialTable: FC<Props> = ({
       height:100%;
       width: 4px;
     }
-    ${Object.entries(selected).map(
-      ([key, color]) => `
-    &.row-select-selected:nth-child(${Number(key) + 1})>td:first-child::after {
+    ${selected.map(
+      ({ id, color }) => `
+    &.row-select-selected:nth-of-type(${
+      Number(id) + 1
+    })>td:first-of-type::after {
       background-color: ${color}
     }
     `
     )}
     `,
+      },
     };
   }, [selected]);
 
@@ -64,7 +72,7 @@ const FinancialTable: FC<Props> = ({
     <MyTable
       data={data}
       columns={columns}
-      select={{ ...select, state: { id: "", ids: Object.keys(selected) } }}
+      select={{ ...select, state: { id: "", ids } }}
       theme={theme}
     />
   );

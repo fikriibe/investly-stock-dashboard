@@ -25,6 +25,7 @@ export interface FinancialAssetTableRow extends FinancialAssetTableRowTemplate {
   id: string;
   isCanSelect: boolean;
   data?: Record<string, number | string | undefined>;
+  color?: string;
 }
 
 interface FinancialAssetRowSuggestion {

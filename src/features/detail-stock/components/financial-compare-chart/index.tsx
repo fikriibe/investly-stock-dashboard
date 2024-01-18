@@ -7,7 +7,7 @@ import { formatNumber, formatNumberShort } from "@utils/string";
 import { Options, SeriesOptionsType } from "highcharts";
 import { memo, useMemo } from "react";
 
-interface Props<T = FinancialAssetTableRow & { color: string }> {
+interface Props<T = FinancialAssetTableRow> {
   rows: T[];
   onDismiss: (data: T) => void;
 }
