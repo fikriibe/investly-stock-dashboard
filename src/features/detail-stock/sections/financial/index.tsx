@@ -1,36 +1,35 @@
 import { MyTabs } from "@components/molecules";
-import MyTable, { MyTableColumn } from "@components/molecules/table";
+import { MyTableColumn } from "@components/molecules/table";
 import FinancialCompareChart from "@features/detail-stock/components/financial-compare-chart";
 import FinancialSearchRow from "@features/detail-stock/components/financial-search-row";
+import FinancialTable from "@features/detail-stock/components/financial-table";
+import useFinanceFilter from "@features/detail-stock/hooks/useFinanceFilter";
 import { stockService } from "@infra/services";
-import colors from "@styles/colors";
-import {
-  SelectTypes,
-  useRowSelect,
-} from "@table-library/react-table-library/select";
 import { Typograhpy } from "@utils/contants";
 import { shortMonth } from "@utils/dateFormat";
+import { monetaryUnitFormat } from "@utils/string";
 import { useRouter } from "next/router";
 import { memo, useCallback, useMemo, useState } from "react";
-import { toast } from "react-toastify";
 import {
   FinancialAssetTableRow,
-  chartFinancialFilterColor,
+  TableName,
   financialRowSearchSuggestion,
   getAllRow,
 } from "./config";
-import useFinanceFilter from "@features/detail-stock/hooks/useFinanceFilter";
-import { monetaryUnitFormat } from "@utils/string";
+import useStockFinanceCompare, {
+  UseStockFinanceComparePayload,
+} from "./useCompare";
+import FinancialCaptureResult from "@features/detail-stock/components/financial-capture-result";
 
 const FinancialSection = () => {
-  const KEY_ROW_HAVE_DATA = "row-have-data";
   const { query } = useRouter();
+  const [showCapture, setShowCapture] = useState(false);
   const { state: filter, withTab } = useFinanceFilter();
   const { data: response } = stockService.financialAsset.query(
     {
       code: String(query.code).toUpperCase(),
-      period: filter.period,
-      timeframe: filter.timeframe,
+      period: "quarter",
+      timeframe: "3Y",
       currency: filter.currency,
       // limit: Number(limit),
       // sort: "desc",
@@ -45,7 +44,8 @@ const FinancialSection = () => {
       monetaryUnitFormat(
         val,
         filter.monetaryUnit,
-        filter.currency === "IDR" ? "Rp" : "$"
+        filter.currency === "IDR" ? "Rp" : "$",
+        false
       ),
     [filter.currency, filter.monetaryUnit]
   );
@@ -59,7 +59,7 @@ const FinancialSection = () => {
         return (
           <span
             className={`${Typograhpy[item.variant || "paragraph-md"]} ${
-              item.isCanSelect ? KEY_ROW_HAVE_DATA : ""
+              item.isCanSelect ? "can-select" : ""
             } dark:text-white`}
           >
             {typeof cellValue === "number"
@@ -86,108 +86,67 @@ const FinancialSection = () => {
     ];
   }, [data, formatter]);
 
-  const { ids, onSelect } = useFilterFinancial();
-
-  const select = useRowSelect(
-    { nodes: data },
-    { onChange: ({ payload }) => onSelect(payload.id) },
-    { rowSelect: SelectTypes.MultiSelect }
-  );
-
   const rowsTable = useMemo(() => (data ? getAllRow(data) : null), [data]);
+
+  const { onSelect, idByTable, compareData } =
+    useStockFinanceCompare(rowsTable);
+
+  const renderTable = (tableName: TableName) => (
+    <FinancialTable
+      data={rowsTable?.[tableName] ?? []}
+      columns={columns}
+      onSelect={(props) => onSelect(props as UseStockFinanceComparePayload)}
+      selected={idByTable?.[tableName] ?? []}
+      tableName={tableName}
+    />
+  );
 
   return (
     <div className="border border-neutral-600 rounded-lg flex flex-col gap-4 pb-4 mb-40">
-      <div className="mx-4">
+      <div className="mx-4 grid gap-6 mt-8">
         <FinancialCompareChart
-          data={data}
-          colors={chartFinancialFilterColor}
-          rows={rowsTable?.income.filter((_, index) => index < 2) ?? []}
+          rows={compareData}
+          onDismiss={({ id }) => onSelect({ action: "REMOVE_BY_ID", id })}
         />
-        <FinancialSearchRow
-          suggestion={financialRowSearchSuggestion}
-          onSelectSuggestion={(item) => onSelect(item.id)}
-          maxSuggestion={10}
-        />
+        <div className="flex items-center">
+          <FinancialSearchRow
+            suggestion={financialRowSearchSuggestion}
+            onSelectSuggestion={({ id, table }) =>
+              onSelect({ action: "ADD_BY_ID", id, tableName: table })
+            }
+            maxSuggestion={10}
+          />
+        </div>
       </div>
+      {showCapture && (
+        <FinancialCaptureResult
+          rows={compareData}
+          onClose={() => setShowCapture(false)}
+        />
+      )}
+
       <MyTabs
         data={[
           {
             title: "Income Statement",
-            children: withTab(
-              <MyTable
-                data={rowsTable?.income ?? []}
-                columns={columns}
-                select={{ ...select, state: { id: "", ids } }}
-                theme={{
-                  BaseRow: `
-                &.row-select-selected {
-                  color: white
-                }
-                &:hover>td:has(.${KEY_ROW_HAVE_DATA}) {
-                  background-color: ${colors.neutral[700]}
-                }
-                &.row-select-clickable:not(:has(.${KEY_ROW_HAVE_DATA})) {
-                  cursor: auto
-                }
-                &.row-select-selected>td:first-child::after {
-                  content: '';
-                  position: absolute;
-                  left: 0;
-                  top:0;
-                  height:100%;
-                  width: 4px;
-                  background-color:#278EB0;
-                }
-                `,
-                }}
-              />
-            ),
+            children: withTab(renderTable("income")),
           },
           {
             title: "Balance Sheet",
-            children: withTab(
-              <MyTable data={rowsTable?.balance ?? []} columns={columns} />
-            ),
+            children: withTab(renderTable("balance")),
           },
           {
             title: "Cash Flow Statement",
-            children: withTab(
-              <MyTable data={rowsTable?.cashflow ?? []} columns={columns} />
-            ),
+            children: withTab(renderTable("cashflow")),
           },
           {
             title: "Financial Ratios",
-            children: withTab(
-              <MyTable data={rowsTable?.ratio ?? []} columns={columns} />
-            ),
+            children: withTab(renderTable("ratio")),
           },
         ]}
       />
     </div>
   );
 };
-
-function useFilterFinancial() {
-  const [ids, setIds] = useState<string[]>([]);
-
-  const onSelect = useCallback((id: string) => {
-    if (id.includes("null-")) {
-      return;
-    }
-    setIds((prev) => {
-      if (prev.includes(id)) {
-        return prev.filter((item) => item !== id);
-      }
-      if (prev.length >= 10) {
-        toast.error("Max. 10 Row");
-        return prev;
-      }
-      return [...prev, id];
-    });
-  }, []);
-
-  return { ids, onSelect };
-}
 
 export default memo(FinancialSection);

@@ -1,8 +1,12 @@
 export function formatNumberShort(num: number, decimals = 2): string {
   const sizes = ["", "rb", "jt", "m", "t", "kuad", "kuin"];
   const k = 1000;
+  let symbol = num < 0 ? "-" : "";
+  if (num < 0) {
+    num *= -1;
+  }
   const i = Math.floor(Math.log(num) / Math.log(k + k / 10));
-  return `${formatNumber(Number((num / k ** i).toFixed(decimals)))}${
+  return `${symbol}${formatNumber(Number((num / k ** i).toFixed(decimals)))}${
     sizes[i] ?? ""
   }`;
 }
@@ -30,7 +34,8 @@ export function transformMetricName(metric: string): string {
 export function monetaryUnitFormat(
   val: number,
   unit: "million" | "billion" | "thousands" | "ones",
-  prefix: string = ""
+  prefix: string = "",
+  withSuffix?: boolean
 ) {
   let num: number;
   let sufix: string;
@@ -52,5 +57,5 @@ export function monetaryUnitFormat(
       sufix = "";
       break;
   }
-  return `${prefix}${formatNumber(num)} ${sufix}`;
+  return `${prefix}${formatNumber(num)} ${withSuffix ? sufix : ""}`;
 }

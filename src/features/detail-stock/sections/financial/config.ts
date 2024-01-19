@@ -7,7 +7,7 @@ import { formatNumber } from "@utils/string";
 type RowBase = {
   period?: string;
   variant?: TextVariant;
-  chartType?: Highcharts.SeriesOptionsType["type"];
+  chartType?: "column" | "line";
   formatter?: (val: number) => string;
 };
 
@@ -24,12 +24,14 @@ export interface FinancialAssetTableRowTemplate extends RowBase {
 export interface FinancialAssetTableRow extends FinancialAssetTableRowTemplate {
   id: string;
   isCanSelect: boolean;
+  data?: Record<string, number | string | undefined>;
+  color?: string;
 }
 
 interface FinancialAssetRowSuggestion {
   label: string;
   id: string;
-  table: string;
+  table: TableName;
 }
 //#endregion
 
@@ -45,10 +47,6 @@ const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
     variant: "heading-sm",
   },
   {},
-  {
-    period: "Cost of Goods Sold",
-    selector: () => "-",
-  },
   {
     period: "Gross Profit",
     variant: "heading-sm",
@@ -67,10 +65,6 @@ const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   {
     period: "Depreciation & Amort",
     selector: (item) => item.income_statement?.depreciation_and_amortization,
-  },
-  {
-    period: "Other Operating Expense/(Income)",
-    selector: () => "-",
   },
   {
     period: "Total Operating Expenses",
@@ -103,24 +97,29 @@ const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   {
     period: "Basic EPS",
     selector: (item) => item.income_statement?.eps,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Weighted Avg. Basic Shares Out.",
     selector: (item) => item.income_statement?.weighted_average_shs_out,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {},
   {
     period: "Diluted EPS",
     selector: (item) => item.income_statement?.eps_diluted,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Weighted Avg. Diluted Shares Out.",
     selector: (item) => item.income_statement?.weighted_average_shs_out_dil,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {},
   {
     period: "Dividends per Share",
     selector: (item) => item.ratio?.dividend_yield,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Payout Ratio %",
@@ -225,8 +224,8 @@ const rowBalance: FinancialAssetTableRowTemplate[] = [
   },
   {},
   {
-    period: "Book Value/Share", //pending
-    selector: () => "-",
+    period: "Book Value/Share",
+    selector: (item) => item.key_metric.book_value_per_share,
   },
   {},
   {
@@ -256,7 +255,8 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Cash from Ops.", // pending
-    selector: (item) => "-",
+    selector: (item) =>
+      item.cash_flow?.net_cash_provided_by_operating_activities,
     variant: "heading-sm",
   },
   {},
@@ -266,7 +266,7 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Cash Acquisitions", //pending
-    selector: (item) => "-",
+    selector: (item) => item.cash_flow?.acquisitions_net,
   },
   {
     period: "Other Investing Activities",
@@ -274,7 +274,7 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Cash from Investing",
-    selector: (item) => "-",
+    selector: (item) => item.cash_flow?.net_cash_used_for_investing_activites,
     variant: "heading-sm",
   },
   {},
@@ -290,7 +290,8 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Cash from Financing",
-    selector: (item) => "-",
+    selector: (item) =>
+      item.cash_flow?.net_cash_used_provided_by_financing_activities,
     variant: "heading-sm",
   },
   {},
@@ -301,7 +302,6 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   },
 ];
 
-// TODO: check row
 const rowRatio: FinancialAssetTableRowTemplate[] = [
   {
     period: "Profitability",
@@ -310,14 +310,17 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
   {
     period: "Return on Assets",
     selector: (item) => item.ratio?.return_on_asset,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Return on Capital",
     selector: (item) => item.ratio?.return_on_capital_employed,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Return on Equity",
     selector: (item) => item.ratio?.return_on_equity,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {},
   {
@@ -327,18 +330,22 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
   {
     period: "Total Asset Turnover",
     selector: (item) => item?.ratio?.asset_turnover,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Fixed Asset Turnover",
     selector: (item) => item?.ratio?.fixed_asset_turnover,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Account Receivable Turnover",
     selector: (item) => item?.ratio?.receivables_turnover,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Inventory Turnover",
     selector: (item) => item?.ratio?.inventory_turnover,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {},
   {
@@ -348,26 +355,32 @@ const rowRatio: FinancialAssetTableRowTemplate[] = [
   {
     period: "Current Ratio",
     selector: (item) => item?.ratio?.current_ratio,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Quick Ratio",
     selector: (item) => item?.ratio?.quick_ratio,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Avg. Days Sales Out",
     selector: (item) => item?.ratio?.days_of_sales_outstanding,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Avg. Days Inventory Out",
     selector: (item) => item?.ratio?.days_of_inventory_outstanding,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Avg. Days Payable Out",
     selector: (item) => item?.ratio?.days_of_payables_outstanding,
+    formatter: (val) => `${formatNumber(val)}`,
   },
   {
     period: "Avg. Cash Conversion Cycle",
     selector: (item) => item?.ratio?.cash_conversion_cycle,
+    formatter: (val) => `${formatNumber(val)}`,
   },
 ];
 //#endregion
@@ -394,7 +407,7 @@ export const chartFinancialFilterColor: string[] = [
 
 function getSuggestion(
   row: FinancialAssetTableRowTemplate[],
-  table: string
+  table: TableName
 ): FinancialAssetRowSuggestion[] {
   return row
     .map((item, index) => ({
