@@ -1,8 +1,12 @@
 export function formatNumberShort(num: number, decimals = 2): string {
   const sizes = ["", "rb", "jt", "m", "t", "kuad", "kuin"];
   const k = 1000;
+  let symbol = num < 0 ? "-" : "";
+  if (num < 0) {
+    num *= -1;
+  }
   const i = Math.floor(Math.log(num) / Math.log(k + k / 10));
-  return `${formatNumber(Number((num / k ** i).toFixed(decimals)))}${
+  return `${symbol}${formatNumber(Number((num / k ** i).toFixed(decimals)))}${
     sizes[i] ?? ""
   }`;
 }

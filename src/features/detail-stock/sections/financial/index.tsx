@@ -9,7 +9,7 @@ import { Typograhpy } from "@utils/contants";
 import { shortMonth } from "@utils/dateFormat";
 import { monetaryUnitFormat } from "@utils/string";
 import { useRouter } from "next/router";
-import { memo, useCallback, useMemo } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import {
   FinancialAssetTableRow,
   TableName,
@@ -19,9 +19,11 @@ import {
 import useStockFinanceCompare, {
   UseStockFinanceComparePayload,
 } from "./useCompare";
+import FinancialCaptureResult from "@features/detail-stock/components/financial-capture-result";
 
 const FinancialSection = () => {
   const { query } = useRouter();
+  const [showCapture, setShowCapture] = useState(false);
   const { state: filter, withTab } = useFinanceFilter();
   const { data: response } = stockService.financialAsset.query(
     {
@@ -106,14 +108,23 @@ const FinancialSection = () => {
           rows={compareData}
           onDismiss={({ id }) => onSelect({ action: "REMOVE_BY_ID", id })}
         />
-        <FinancialSearchRow
-          suggestion={financialRowSearchSuggestion}
-          onSelectSuggestion={({ id, table }) =>
-            onSelect({ action: "ADD_BY_ID", id, tableName: table })
-          }
-          maxSuggestion={10}
-        />
+        <div className="flex items-center">
+          <FinancialSearchRow
+            suggestion={financialRowSearchSuggestion}
+            onSelectSuggestion={({ id, table }) =>
+              onSelect({ action: "ADD_BY_ID", id, tableName: table })
+            }
+            maxSuggestion={10}
+          />
+        </div>
       </div>
+      {showCapture && (
+        <FinancialCaptureResult
+          rows={compareData}
+          onClose={() => setShowCapture(false)}
+        />
+      )}
+
       <MyTabs
         data={[
           {
