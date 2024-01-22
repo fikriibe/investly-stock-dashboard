@@ -1,3 +1,4 @@
+import { MyTableColumn } from "@components/molecules/table";
 import { StockType } from "@infra/services/stock/type";
 import { TextVariant } from "@type/general";
 import { formatNumber } from "@utils/string";
@@ -14,6 +15,13 @@ type RowBase = {
 type Data = StockType.FinancialAsset.Item[];
 
 export type TableName = "income" | "balance" | "cashflow" | "ratio";
+
+export const EnumTab: { [key: number]: string } = {
+  0: "income",
+  1: "balance",
+  2: "cashflow",
+  3: "ratio",
+};
 
 export interface FinancialAssetTableRowTemplate extends RowBase {
   selector?: (
@@ -464,6 +472,22 @@ export const getAllRow = (
     cashflow: getRow(rowCashFlow, data),
     ratio: getRow(rowRatio, data),
   };
+};
+
+export const getExportData = (
+  columns: MyTableColumn[],
+  rowTable?: FinancialAssetTableRow[]
+) => {
+  if (!!columns.length && !!rowTable?.length) {
+    return [
+      [...columns?.map((item) => item?.label)],
+      ...rowTable?.map((item) => [
+        item?.period,
+        ...Object.values(item?.data ?? {}),
+      ]),
+    ];
+  }
+  return [];
 };
 
 //NOTES FEEDBACK:

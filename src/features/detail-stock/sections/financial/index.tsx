@@ -9,12 +9,14 @@ import { Typograhpy } from "@utils/contants";
 import { shortMonth } from "@utils/dateFormat";
 import { monetaryUnitFormat } from "@utils/string";
 import { useRouter } from "next/router";
-import { memo, useCallback, useMemo, useState } from "react";
+import { memo, useCallback, useMemo, useRef, useState } from "react";
 import {
+  EnumTab,
   FinancialAssetTableRow,
   TableName,
   financialRowSearchSuggestion,
   getAllRow,
+  getExportData,
 } from "./config";
 import useStockFinanceCompare, {
   UseStockFinanceComparePayload,
@@ -26,6 +28,7 @@ import { MyFilter } from "@components/atoms";
 const FinancialSection = () => {
   const { query } = useRouter();
   const [showCapture, setShowCapture] = useState(false);
+  const [activeTab, setActiveTab] = useState<TableName>("income");
   const { state: filter, withTab } = useFinanceFilter();
   const { data: response } = stockService.financialAsset.query(
     {
@@ -38,6 +41,10 @@ const FinancialSection = () => {
     },
     { enabled: !!query.code }
   );
+
+  const onChangeTab = useCallback((tab: number) => {
+    setActiveTab(EnumTab[tab] as TableName);
+  }, []);
 
   const data = useMemo(() => response?.data ?? [], [response?.data]);
 
@@ -90,6 +97,10 @@ const FinancialSection = () => {
 
   const rowsTable = useMemo(() => (data ? getAllRow(data) : null), [data]);
 
+  const dataExport = useMemo(() => {
+    return getExportData(columns, rowsTable?.[activeTab]);
+  }, [columns, rowsTable, activeTab]);
+
   const { onSelect, idByTable, compareData } =
     useStockFinanceCompare(rowsTable);
 
@@ -120,7 +131,7 @@ const FinancialSection = () => {
           />
           <div className="flex-row flex gap-2">
             <MyFilter leftIcon="camera">Capture</MyFilter>
-            <ExportButton data={[]} />
+            <ExportButton data={dataExport} />
           </div>
         </div>
       </div>
@@ -132,6 +143,7 @@ const FinancialSection = () => {
       )}
 
       <MyTabs
+        onActiveTabChange={onChangeTab}
         data={[
           {
             title: "Income Statement",
