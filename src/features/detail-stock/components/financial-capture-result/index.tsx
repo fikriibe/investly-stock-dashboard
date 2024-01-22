@@ -29,7 +29,7 @@ const FinancialCaptureResult = ({ rows, onClose, stock }: Props) => {
         Object.keys(rows.at(0)?.data ?? {}).at(0)
       ).format("YYYYMMDD")}.png`
     );
-  }, []);
+  }, [rows, stock.name]);
 
   return (
     <Modal show size="4xl">
