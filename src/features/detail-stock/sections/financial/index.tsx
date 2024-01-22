@@ -9,33 +9,42 @@ import { Typograhpy } from "@utils/contants";
 import { shortMonth } from "@utils/dateFormat";
 import { monetaryUnitFormat } from "@utils/string";
 import { useRouter } from "next/router";
-import { memo, useCallback, useMemo, useState } from "react";
+import { memo, useCallback, useMemo, useRef, useState } from "react";
 import {
+  EnumTab,
   FinancialAssetTableRow,
   TableName,
   financialRowSearchSuggestion,
   getAllRow,
+  getExportData,
 } from "./config";
 import useStockFinanceCompare, {
   UseStockFinanceComparePayload,
 } from "./useCompare";
 import FinancialCaptureResult from "@features/detail-stock/components/financial-capture-result";
+import { ExportButton } from "@features/detail-stock/components/export-button";
+import { MyFilter } from "@components/atoms";
 
 const FinancialSection = () => {
   const { query } = useRouter();
   const [showCapture, setShowCapture] = useState(false);
+  const [activeTab, setActiveTab] = useState<TableName>("income");
   const { state: filter, withTab } = useFinanceFilter();
   const { data: response } = stockService.financialAsset.query(
     {
       code: String(query.code).toUpperCase(),
-      period: "quarter",
-      timeframe: "3Y",
+      period: filter.period,
+      timeframe: filter.timeframe,
       currency: filter.currency,
       // limit: Number(limit),
       // sort: "desc",
     },
     { enabled: !!query.code }
   );
+
+  const onChangeTab = useCallback((tab: number) => {
+    setActiveTab(EnumTab[tab] as TableName);
+  }, []);
 
   const data = useMemo(() => response?.data ?? [], [response?.data]);
 
@@ -88,6 +97,10 @@ const FinancialSection = () => {
 
   const rowsTable = useMemo(() => (data ? getAllRow(data) : null), [data]);
 
+  const dataExport = useMemo(() => {
+    return getExportData(columns, rowsTable?.[activeTab]);
+  }, [columns, rowsTable, activeTab]);
+
   const { onSelect, idByTable, compareData } =
     useStockFinanceCompare(rowsTable);
 
@@ -108,7 +121,7 @@ const FinancialSection = () => {
           rows={compareData}
           onDismiss={({ id }) => onSelect({ action: "REMOVE_BY_ID", id })}
         />
-        <div className="flex items-center">
+        <div className="flex items-center justify-between">
           <FinancialSearchRow
             suggestion={financialRowSearchSuggestion}
             onSelectSuggestion={({ id, table }) =>
@@ -116,6 +129,10 @@ const FinancialSection = () => {
             }
             maxSuggestion={10}
           />
+          <div className="flex-row flex gap-2">
+            <MyFilter leftIcon="camera">Capture</MyFilter>
+            <ExportButton data={dataExport} />
+          </div>
         </div>
       </div>
       {showCapture && (
@@ -126,6 +143,7 @@ const FinancialSection = () => {
       )}
 
       <MyTabs
+        onActiveTabChange={onChangeTab}
         data={[
           {
             title: "Income Statement",

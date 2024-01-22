@@ -1,3 +1,4 @@
+import { MyTableColumn } from "@components/molecules/table";
 import { StockType } from "@infra/services/stock/type";
 import { TextVariant } from "@type/general";
 import { formatNumber } from "@utils/string";
@@ -14,6 +15,13 @@ type RowBase = {
 type Data = StockType.FinancialAsset.Item[];
 
 export type TableName = "income" | "balance" | "cashflow" | "ratio";
+
+export const EnumTab: { [key: number]: string } = {
+  0: "income",
+  1: "balance",
+  2: "cashflow",
+  3: "ratio",
+};
 
 export interface FinancialAssetTableRowTemplate extends RowBase {
   selector?: (
@@ -35,54 +43,75 @@ interface FinancialAssetRowSuggestion {
 }
 //#endregion
 
+//NOTE:
+//Revenue growth: penjualan bersih 2 / penjualan bersih 1 - 1
+
 //#region template table
 const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   {
+    //Revenue: penjualan bersih
     period: "Revenue",
-    selector: (item) => item.income_statement?.revenue,
-  },
-  {
-    period: "Total Revenue",
     selector: (item) => item.income_statement?.revenue,
     variant: "heading-sm",
   },
-  {},
   {
+    //Cost of Revenue: Beban pokok penjualan : NEW
+    period: "Cost of Revenue",
+    selector: (item) => item.income_statement?.cost_of_revenue,
+  },
+  {
+    //NOTE: Gross Profit masih kosong
     period: "Gross Profit",
     variant: "heading-sm",
     selector: (item) => item.income_statement?.gross_profit,
   },
   {},
+  // accordion start
   {
-    period: "Selling General & Admin Exp.",
+    period: "Total Operating Expenses",
+    selector: (item) => item.income_statement?.operating_expense,
+    variant: "heading-sm",
+  },
+  // accordion body
+  {
+    period: "Selling Expense",
+    selector: (item) => item.income_statement?.selling_and_marketing_expense,
+  },
+  {
+    period: "General & Admin. Expense",
     selector: (item) =>
-      item.income_statement?.selling_general_and_administrative_expense,
+      item.income_statement?.general_and_administrative_expense,
   },
   {
     period: "R & D Exp.",
     selector: (item) => item.income_statement?.research_and_development_expense,
   },
   {
-    period: "Depreciation & Amort",
-    selector: (item) => item.income_statement?.depreciation_and_amortization,
+    period: "Other Expense",
+    selector: (item) => item.income_statement?.other_expense,
   },
-  {
-    period: "Total Operating Expenses",
-    selector: (item) => item.income_statement?.operating_expense,
-    variant: "heading-sm",
-  },
+  // accordion start
+
   {},
   {
+    //LABA USAHA: Operating income belum sama dengan rumus x = gross profit - operation expense
     period: "Operating Income",
     selector: (item) => item.income_statement?.operating_income,
     variant: "heading-sm",
   },
-  {},
+  {
+    period: "Interest Income",
+    selector: (item) => item.income_statement?.interest_income,
+  },
   {
     period: "Interest Expense",
     selector: (item) => item.income_statement?.interest_expense,
   },
   {},
+  {
+    period: "Income Before Tax",
+    selector: (item) => item.income_statement?.income_before_tax,
+  },
   {
     period: "Income Tax Expense",
     selector: (item) => item.income_statement?.income_tax_expense,
@@ -100,19 +129,13 @@ const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
     formatter: (val) => `${formatNumber(val)}`,
   },
   {
-    period: "Weighted Avg. Basic Shares Out.",
-    selector: (item) => item.income_statement?.weighted_average_shs_out,
-    formatter: (val) => `${formatNumber(val)}`,
-  },
-  {},
-  {
     period: "Diluted EPS",
     selector: (item) => item.income_statement?.eps_diluted,
     formatter: (val) => `${formatNumber(val)}`,
   },
   {
-    period: "Weighted Avg. Diluted Shares Out.",
-    selector: (item) => item.income_statement?.weighted_average_shs_out_dil,
+    period: "Weighted Avg. Basic Shares Out.",
+    selector: (item) => item.income_statement?.weighted_average_shs_out,
     formatter: (val) => `${formatNumber(val)}`,
   },
   {},
@@ -139,7 +162,6 @@ const rowBalance: FinancialAssetTableRowTemplate[] = [
     period: "Short Term Investments",
     selector: (item) => item.balance_sheet?.short_term_nvestment,
   },
-  {},
   {
     period: "Inventories",
     selector: (item) => item.balance_sheet?.inventory,
@@ -451,3 +473,23 @@ export const getAllRow = (
     ratio: getRow(rowRatio, data),
   };
 };
+
+export const getExportData = (
+  columns: MyTableColumn[],
+  rowTable?: FinancialAssetTableRow[]
+) => {
+  if (!!columns.length && !!rowTable?.length) {
+    return [
+      [...columns?.map((item) => item?.label)],
+      ...rowTable?.map((item) => [
+        item?.period,
+        ...Object.values(item?.data ?? {}),
+      ]),
+    ];
+  }
+  return [];
+};
+
+//NOTES FEEDBACK:
+//1. TAMPILAN DATA MUNGKIN BISA ACCORDION
+//2. FONTNYA KECIL DAN THIN
