@@ -20,6 +20,8 @@ import useStockFinanceCompare, {
   UseStockFinanceComparePayload,
 } from "./useCompare";
 import FinancialCaptureResult from "@features/detail-stock/components/financial-capture-result";
+import { ExportButton } from "@features/detail-stock/components/export-button";
+import { MyFilter } from "@components/atoms";
 
 const FinancialSection = () => {
   const { query } = useRouter();
@@ -28,8 +30,8 @@ const FinancialSection = () => {
   const { data: response } = stockService.financialAsset.query(
     {
       code: String(query.code).toUpperCase(),
-      period: "quarter",
-      timeframe: "3Y",
+      period: filter.period,
+      timeframe: filter.timeframe,
       currency: filter.currency,
       // limit: Number(limit),
       // sort: "desc",
@@ -108,7 +110,7 @@ const FinancialSection = () => {
           rows={compareData}
           onDismiss={({ id }) => onSelect({ action: "REMOVE_BY_ID", id })}
         />
-        <div className="flex items-center">
+        <div className="flex items-center justify-between">
           <FinancialSearchRow
             suggestion={financialRowSearchSuggestion}
             onSelectSuggestion={({ id, table }) =>
@@ -116,6 +118,10 @@ const FinancialSection = () => {
             }
             maxSuggestion={10}
           />
+          <div className="flex-row flex gap-2">
+            <MyFilter leftIcon="camera">Capture</MyFilter>
+            <ExportButton data={[]} />
+          </div>
         </div>
       </div>
       {showCapture && (
