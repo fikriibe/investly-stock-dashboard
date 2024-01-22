@@ -59,7 +59,8 @@ export type IconName =
   | "redo"
   | "star"
   | "info-circle"
-  | "download";
+  | "download"
+  | "undo";
 
 interface MyIconProp extends SVGProps<SVGElement> {
   name: IconName;
@@ -123,6 +124,7 @@ const EnumIcon: Record<IconName, React.FC> = {
   star: require("./Icons/IcStar").default,
   "info-circle": require("./Icons/IcInfoCircle").default,
   download: require("./Icons/IcDownload").default,
+  undo: require("./Icons/IcUndo").default,
 };
 
 const MyIcon: FC<MyIconProp> = ({
