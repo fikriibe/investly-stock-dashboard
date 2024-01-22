@@ -86,7 +86,7 @@ const FinancialCompareChart = ({
       },
       series,
     };
-  }, [rows]);
+  }, [hideInteraction, rows]);
 
   if (!rows.length) {
     return null;
@@ -140,6 +140,7 @@ function generateYAxis(
     gridLineColor: getTwColor("neutral-700"),
     title: { text: "" },
     labels: { formatter, style: { color: "white" } },
+    opposite: true,
   };
 }
 
