@@ -25,9 +25,9 @@ const FinancialCaptureResult = ({ rows, onClose, stock }: Props) => {
     downloadPng(
       ref.current,
       "download",
-      `${stock.name.replace(/\s/g, "")}_ChartType_${getMoment(
-        Object.keys(rows.at(0)?.data ?? {}).at(0)
-      ).format("YYYYMMDD")}.png`
+      `${stock.name.replace(/\s/g, "")}_ChartType_${getMoment().format(
+        "YYYYMMDD"
+      )}.png`
     );
   }, [rows, stock.name]);
 
