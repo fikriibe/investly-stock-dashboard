@@ -33,7 +33,7 @@ const AnalysisRatings: FC<AnalysisRatingProps> = ({
     }
     if (!!consensus?.consensus.length) {
       return consensus?.consensus.map(
-        ({ code, id, initial_price, created_at, ...item }) => ({ ...item })
+        ({ code, initial_price, created_at, ...item }) => ({ ...item })
       );
     }
     return [];
