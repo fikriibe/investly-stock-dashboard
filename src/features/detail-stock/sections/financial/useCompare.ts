@@ -66,7 +66,16 @@ export default function useStockFinanceCompare(
 
     let data = state.data;
     if (payload.action === "RESET") {
-      return INITIALSTATE;
+      return {
+        data: [],
+        idByTable: {
+          balance: [],
+          income: [],
+          cashflow: [],
+          ratio: [],
+        },
+        compareData: [],
+      };
     }
     if (payload.id.includes("null-")) {
       return state;

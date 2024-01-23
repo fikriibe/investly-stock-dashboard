@@ -32,3 +32,7 @@ export const convertEpoch = (epoch?: number) => {
   }
   return moment().format("ll");
 };
+
+export const getMoment = (date?: string) => {
+  return moment(date);
+};

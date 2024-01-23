@@ -24,8 +24,13 @@ import useStockFinanceCompare, {
 import FinancialCaptureResult from "@features/detail-stock/components/financial-capture-result";
 import { ExportButton } from "@features/detail-stock/components/export-button";
 import { MyFilter } from "@components/atoms";
+import { StockType } from "@infra/services/stock/type";
 
-const FinancialSection = () => {
+const FinancialSection = ({
+  stock,
+}: {
+  stock: StockType.Price.Response["data"]["stock"] | undefined;
+}) => {
   const { query } = useRouter();
   const [showCapture, setShowCapture] = useState(false);
   const [activeTab, setActiveTab] = useState<TableName>("income");
@@ -36,8 +41,6 @@ const FinancialSection = () => {
       period: filter.period,
       timeframe: filter.timeframe,
       currency: filter.currency,
-      // limit: Number(limit),
-      // sort: "desc",
     },
     { enabled: !!query.code }
   );
@@ -130,13 +133,30 @@ const FinancialSection = () => {
             maxSuggestion={10}
           />
           <div className="flex-row flex gap-2">
-            <MyFilter leftIcon="camera">Capture</MyFilter>
+            {!!compareData.length && !!stock && (
+              <>
+                <MyFilter
+                  leftIcon="undo"
+                  onClick={() => onSelect({ action: "RESET" })}
+                >
+                  Reset
+                </MyFilter>
+                <MyFilter
+                  leftIcon="camera"
+                  onClick={() => setShowCapture(true)}
+                >
+                  Capture
+                </MyFilter>
+              </>
+            )}
+
             <ExportButton data={dataExport} />
           </div>
         </div>
       </div>
-      {showCapture && (
+      {!!stock && showCapture && (
         <FinancialCaptureResult
+          stock={stock}
           rows={compareData}
           onClose={() => setShowCapture(false)}
         />
