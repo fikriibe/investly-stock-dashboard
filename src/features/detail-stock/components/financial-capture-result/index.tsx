@@ -29,7 +29,7 @@ const FinancialCaptureResult = ({ rows, onClose, stock }: Props) => {
         "YYYYMMDD"
       )}.png`
     );
-  }, [rows, stock.name]);
+  }, [stock.name]);
 
   return (
     <Modal show size="4xl">
