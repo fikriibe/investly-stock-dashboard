@@ -47,7 +47,7 @@ const AnalysisRatingItem = memo<{
             alt=""
             width={40}
             height={40}
-            objectFit="center"
+            style={{ objectFit: "cover" }}
           />
         </div>
         <div className="flex-1 max-w-[40%]">

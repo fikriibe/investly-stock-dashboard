@@ -101,6 +101,7 @@ const MyHeader = () => {
           height={"28"}
           width={"106"}
           className="self-center"
+          priority
         />
       </Link>
       <div className="w-full max-w-lg relative" ref={componentRef}>
