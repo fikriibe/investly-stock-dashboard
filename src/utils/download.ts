@@ -27,7 +27,7 @@ export async function downloadPng(
   }
 }
 
-export function downloadExcel(data: any) {
+export function downloadExcel(data: unknown[], fileName?: string) {
   // Create a new workbook
   const workbook = XLSX.utils.book_new();
 
@@ -38,5 +38,5 @@ export function downloadExcel(data: any) {
   XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet 1");
 
   // Save the workbook to an Excel file
-  XLSX.writeFile(workbook, `${"exported-data"}.xlsx`);
+  XLSX.writeFile(workbook, `${fileName ?? "exported-data"}.xlsx`);
 }

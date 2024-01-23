@@ -6,7 +6,7 @@ import FinancialTable from "@features/detail-stock/components/financial-table";
 import useFinanceFilter from "@features/detail-stock/hooks/useFinanceFilter";
 import { stockService } from "@infra/services";
 import { Typograhpy } from "@utils/contants";
-import { shortMonth } from "@utils/dateFormat";
+import { getMoment, shortMonth } from "@utils/dateFormat";
 import { monetaryUnitFormat } from "@utils/string";
 import { useRouter } from "next/router";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
@@ -150,7 +150,13 @@ const FinancialSection = ({
               </>
             )}
 
-            <ExportButton data={dataExport} />
+            <ExportButton
+              data={dataExport}
+              fileName={`${stock?.name.replace(
+                /\s/g,
+                ""
+              )}_FinancialData_TableType_${getMoment().format("YYYYMMDD")}`}
+            />
           </div>
         </div>
       </div>

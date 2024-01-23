@@ -6,9 +6,10 @@ import { downloadExcel } from "@utils/download";
 
 type Props = {
   data: any[];
+  fileName?: string;
 };
 
-const ExportButton: FC<Props> = ({ data }) => {
+const ExportButton: FC<Props> = ({ data, fileName }) => {
   const [isShowPopup, setShowPopup] = useState(false);
 
   const { componentRef } = useClickOutside(() => togglePopup());
@@ -20,9 +21,9 @@ const ExportButton: FC<Props> = ({ data }) => {
 
   const onDownloadExcel = useCallback(() => {
     setShowPopup(false);
-    downloadExcel(data);
+    downloadExcel(data, fileName);
     return;
-  }, [data]);
+  }, [data, fileName]);
 
   return (
     <div className="relative">
@@ -33,7 +34,7 @@ const ExportButton: FC<Props> = ({ data }) => {
         >
           <CSVLink
             data={data}
-            filename={"my-file.csv"}
+            filename={`${fileName ?? "FinancialData"}.csv`}
             target="_blank"
             className="cursor-pointer hover:bg-neutral-600 active:bg-neutral-700 font-inter text-neutral-100 text-sm px-4 py-2"
           >
