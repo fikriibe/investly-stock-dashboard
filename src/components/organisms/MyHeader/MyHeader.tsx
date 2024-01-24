@@ -17,6 +17,9 @@ const MyHeader = () => {
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { componentRef } = useClickOutside(() => setFocus(false));
+  const { componentRef: profileBarRef } = useClickOutside(() =>
+    setShowDropdown(false)
+  );
 
   const { data, mutate } = stockService.stockList.mutation({
     onSettled: () => setIsLoading(false),
@@ -122,20 +125,22 @@ const MyHeader = () => {
         )}
       </div>
 
-      <div className="relative">
+      <div className="relative" ref={profileBarRef}>
         <MyAvatar
           type="icon"
           onClick={() => setShowDropdown((prev) => !prev)}
         />
-        <div
-          className={`h-fit absolute w-40 flex flex-col bg-neutral-700 shadow-2xl rounded-lg right-0 ${
-            showDropdown ? "visible" : "hidden"
-          }`}
-        >
-          <button onClick={logout}>
-            <MyText containerStyle="px-4 py-4 text-left">Logout</MyText>
-          </button>
-        </div>
+        {showDropdown && (
+          <div
+            className={
+              "h-fit absolute w-40 flex flex-col bg-neutral-700 shadow-2xl rounded-lg right-0 top-6"
+            }
+          >
+            <button onClick={logout}>
+              <MyText containerStyle="px-4 py-4 text-left">Logout</MyText>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

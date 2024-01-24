@@ -39,7 +39,7 @@ function generateSortAndCellPerformance(
   key: keyof StockType.MarketOverview.Item["performance"]
 ): MyTableColumn<StockType.MarketOverview.Item> {
   return generateColumnNumber({
-    label: `PC ${key.toUpperCase()}`,
+    label: `PC ${key?.toUpperCase()}`,
     align: "right",
     selector: (item) => item.performance?.[key],
     renderCell: renderCellPercentage,

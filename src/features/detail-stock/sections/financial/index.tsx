@@ -31,7 +31,7 @@ const FinancialSection = () => {
   const [limit, setLimit] = useState("10");
   const { data: response } = stockService.financialAsset.query(
     {
-      code: String(query.code).toUpperCase(),
+      code: String(query.code)?.toUpperCase(),
       limit: Number(limit),
       period,
       sort: "desc",

@@ -37,7 +37,7 @@ const HistoryFinance = dynamic(
 
 const OverviewSection = () => {
   const { query } = useRouter();
-  const code = String(query.code).toUpperCase();
+  const code = String(query.code)?.toUpperCase();
   const [priceTimeframe, setPriceTimeframe] =
     useState<StockType.ChartPrice.Request["timeframe"]>("1M");
 
@@ -104,6 +104,7 @@ const OverviewSection = () => {
     <div>
       <div className="flex flex-row justify-between gap-4">
         <FinancialHealth
+          code={code}
           item={stockData?.data}
           health={chartSummary?.data.current}
           isLoading={loadingProfile || loadingChart}

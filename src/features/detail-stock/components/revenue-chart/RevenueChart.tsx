@@ -43,11 +43,14 @@ const RevenueChart = () => {
     data: response,
     isLoading,
     refetch,
-  } = stockService.revenueDiagram.query({
-    code: query?.code as string,
-    period,
-    year: Number(year),
-  });
+  } = stockService.revenueDiagram.query(
+    {
+      code: query?.code as string,
+      period,
+      year: Number(year),
+    },
+    { enabled: !!query?.code }
+  );
   const data = response?.data?.data;
 
   const options = useMemo<Highcharts.Options>(() => {

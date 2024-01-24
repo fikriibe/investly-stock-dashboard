@@ -47,7 +47,7 @@ const analysisColumn: MyTableColumn<any>[] = [
         <MyText
           color={item.action === "buy" ? "text-success-300" : "text-error-300"}
         >
-          {item.action.toUpperCase()}
+          {item.action?.toUpperCase()}
         </MyText>
       ) : (
         <div className="w-full justify-end flex flex-row h-4 rounded-sm bg-neutral-500 animate-pulse" />
