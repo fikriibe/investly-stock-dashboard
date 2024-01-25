@@ -106,7 +106,7 @@ const DetailStock = () => {
       <MyTabs
         data={[
           { title: "Overview", children: <OverviewSection /> },
-          { title: "Financials", children: <FinancialSection /> },
+          { title: "Financials", children: <FinancialSection stock={stock} /> },
           { title: "Compare", children: null },
         ]}
       />

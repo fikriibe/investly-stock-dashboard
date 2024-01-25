@@ -9,7 +9,7 @@ interface MyFilterProps {
   active?: boolean;
   disabled?: boolean;
   size?: FilterSize;
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent<HTMLButtonElement>) => void;
   children?: React.ReactNode | string;
   leftIcon?: IconName;
   rightIcon?: IconName;

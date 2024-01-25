@@ -102,6 +102,7 @@ export namespace StockType {
   }
 
   export namespace FinancialAsset {
+    export type TimeFrame = "1Y" | "3Y" | "5Y" | "10Y" | "ALL";
     export interface Item {
       id: string;
       code: string;
@@ -322,7 +323,7 @@ export namespace StockType {
         debt_equity_ratio: number;
         payables_turnover: number;
         inventory_turnover: number;
-        fixedAsset_turnover: number;
+        fixed_asset_turnover: number;
         asset_turnover: number;
         operating_cashflow_per_share: number;
         free_cashflow_per_share: number;
@@ -363,13 +364,17 @@ export namespace StockType {
         short_term_coverage_ratio: number;
         enterprise_value_multiple: number;
       };
+      key_metric: {
+        book_value_per_share: number;
+      };
     }
     export interface Request {
       code: string;
       period: "annual" | "quarter";
       limit?: number;
       sort?: "desc" | "asc";
-      timeframe?: "1Y" | "3Y" | "5Y" | "10Y" | "ALL";
+      timeframe?: TimeFrame;
+      currency?: "IDR" | "USD";
     }
 
     export type Response = InvestlyApiResponse<Item[]>;

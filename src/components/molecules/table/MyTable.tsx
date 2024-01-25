@@ -1,35 +1,36 @@
 import { MyIcon } from "@components/atoms";
 import { CompactTable } from "@table-library/react-table-library/compact";
 import { useSort } from "@table-library/react-table-library/sort";
-import { useTheme } from "@table-library/react-table-library/theme";
+import { Theme, useTheme } from "@table-library/react-table-library/theme";
 import {
   MyTableColumn,
   myTableCreateTemplate,
   myTableGenerateStyleColumn,
 } from "./config";
 import { useCallback } from "react";
+import { Select } from "@table-library/react-table-library/select";
+import { TableNode } from "@table-library/react-table-library/types/table";
 
-interface Props<T> {
+interface Props<T extends TableNode> {
   data: T[];
   columns: MyTableColumn<T>[];
   sorting?: (data: T[], onSort: (data: T[]) => void) => void;
   isLoading?: boolean;
-
-  // sorting: {
-  //   sort: "asc" | "desc";
-  //   order_by: null | string;
-  //   onClick: (selector: string) => void;
-  // };
+  select?: Select<T>;
+  theme?: Theme;
 }
 
-function MyTable<T extends { id: string; [x: string]: any }>({
+function MyTable<T extends TableNode>({
   data,
   columns,
   sorting,
   isLoading,
+  select,
+  theme,
 }: Props<T>) {
-  const themes = useTheme({
-    HeaderCell: `
+  const themes = useTheme([
+    {
+      HeaderCell: `
       font-family: "Inter", sans-serif;
       font-size: 12px;
       font-weight: 400;
@@ -39,21 +40,23 @@ function MyTable<T extends { id: string; [x: string]: any }>({
         font-weight: 400;
       }
     `,
-    Cell: `
+      Cell: `
       min-height: 42px
     `,
-    Table: `
+      Table: `
     --data-table-library_grid-template-columns:  ${myTableCreateTemplate(
       columns
     )} !important;
     `,
-    BaseCell: `
+      BaseCell: `
     border-bottom: 1px solid #383842;
     padding-right: 16px;
     padding-left: 16px;
     ${myTableGenerateStyleColumn(columns)}
     `,
-  });
+    },
+    theme || {},
+  ]);
 
   const sort = useSort(
     { nodes: data },
@@ -107,6 +110,7 @@ function MyTable<T extends { id: string; [x: string]: any }>({
         theme={themes}
         sort={sort}
         layout={{ custom: true, horizontalScroll: true, fixedHeader: true }}
+        select={select}
       />
     </div>
   );
