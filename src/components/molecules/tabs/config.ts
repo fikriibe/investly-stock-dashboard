@@ -12,7 +12,7 @@ export const tabThemes = {
         "w-full text-sm font-medium divide-x divide-gray-200 shadow grid grid-flow-col dark:divide-gray-700 dark:text-gray-400 rounded-none",
     },
     tabitem: {
-      base: "flex items-center justify-center px-6 py-[9px] rounded-t-lg text-sm font-medium first:ml-0 disabled:cursor-not-allowed disabled:text-gray-400 disabled:dark:text-gray-500 focus:ring-4 focus:ring-cyan-300 focus:outline-none",
+      base: "flex items-center justify-center px-6 py-[9px] rounded-t-lg text-sm font-medium first:ml-0 disabled:cursor-not-allowed disabled:text-gray-400 disabled:dark:text-gray-500",
       styles: {
         default: {
           base: "rounded-t-lg",
@@ -56,4 +56,4 @@ export const tabThemes = {
     },
   },
   tabpanel: "py-3",
-}
+};

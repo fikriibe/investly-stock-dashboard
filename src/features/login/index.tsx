@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Card, Label, TextInput } from "flowbite-react";
+import { Card, Label, TextInput } from "flowbite-react";
 import Image from "next/image";
-import { authService, userAccountService } from "@infra/services";
+import { userAccountService } from "@infra/services";
 import { useCallback } from "react";
 import { localTemp } from "@infra/libs/storage";
+import { MyButton } from "@components/atoms";
 
 const loginSchema = z.object({
   email: z.string().min(1).email(),
@@ -21,7 +22,7 @@ const defaultValues: LoginSchema = {
 
 const Login = () => {
   const { login } = localTemp.useAuthStore();
-  const { mutate } = userAccountService.login.mutation();
+  const { mutate, isLoading } = userAccountService.login.mutation();
   const { register, handleSubmit } = useForm({
     defaultValues,
     resolver: zodResolver(loginSchema),
@@ -40,10 +41,11 @@ const Login = () => {
       <Card className="m-auto w-full max-w-md">
         <Image
           alt="Investly logo"
-          height="62"
-          src="/vercel.svg"
-          width="62"
+          height={"28"}
+          width={"106"}
+          src="/logo-white.webp"
           className="self-center"
+          priority
         />
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
           <div>
@@ -52,12 +54,12 @@ const Login = () => {
             </div>
             <TextInput
               id="email"
-              placeholder="email"
+              placeholder="Email"
               required
               {...register("email")}
             />
           </div>
-          <div>
+          <div className="mb-4">
             <div className="mb-2 block">
               <Label htmlFor="password" value="Password" />
             </div>
@@ -65,10 +67,18 @@ const Login = () => {
               id="password"
               type="password"
               required
+              placeholder="Password"
               {...register("password")}
             />
           </div>
-          <Button type="submit">Submit</Button>
+          <MyButton
+            isLoading={isLoading}
+            isFull
+            variant="primary"
+            type="submit"
+          >
+            Submit
+          </MyButton>
         </form>
       </Card>
     </div>

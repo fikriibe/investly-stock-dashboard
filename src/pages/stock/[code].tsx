@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 
 const Page = () => {
   const { query } = useRouter();
-  const code = String(query?.code).toUpperCase() || "stock";
+  const code = String(query?.code)?.toUpperCase() || "stock";
   return (
     <MyLayoutUser title={code} desc={`detail ${code}`}>
       <DetailStock />

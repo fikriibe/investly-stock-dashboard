@@ -12,9 +12,7 @@ interface WatchListProp {
   data?: WatchlistServiceType.WatchList.Response["data"];
   isLoading?: boolean;
   onRefresh?: () => void;
-  // onEditClicked: () => void;
   onItemDelete?: (code: string, type?: "add" | "remove") => void;
-  // TODO: CHANGE TYPE WHEN API READY
 }
 
 const WatchList: FC<WatchListProp> = ({
@@ -22,7 +20,6 @@ const WatchList: FC<WatchListProp> = ({
   isLoading,
   onRefresh,
   onItemDelete,
-  // onEditClicked,
 }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);

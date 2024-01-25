@@ -87,7 +87,6 @@ const Dashboard = () => {
       <WatchListLazy
         data={watchList?.data}
         isLoading={watchlistLoading}
-        // onEditClicked={onEdit}
         onRefresh={refecthWatchList}
         onItemDelete={addOrRemoveIndex}
       />

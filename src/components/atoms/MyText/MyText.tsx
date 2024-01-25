@@ -23,19 +23,18 @@ const MyText: FC<MyTextProps> = ({
 
   const renderColor = color ?? "text-neutral-300";
 
-  const renderContent = useMemo(
-    () => (
-      <p
-        data-testid={`my-text-${testId}`}
-        className={`font-inter ${renderColor} ${renderVariant} ${
-          textClass ?? ""
-        }`}
-      >
-        {children}
-      </p>
-    ),
-    [children, renderColor, renderVariant, testId, textClass]
-  );
+  const renderContent = useMemo(() => {
+    let style = `font-inter ${renderColor} ${renderVariant} ${textClass ?? ""}`;
+    if (typeof children === "string") {
+      return (
+        <p data-testid={`my-text-${testId}`} className={style}>
+          {children}
+        </p>
+      );
+    }
+    return <div className={style}>{children}</div>;
+  }, [children, renderColor, renderVariant, testId, textClass]);
+
   if (containerStyle) {
     return (
       <div

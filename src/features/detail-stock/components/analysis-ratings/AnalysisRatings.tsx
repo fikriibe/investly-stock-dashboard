@@ -33,7 +33,7 @@ const AnalysisRatings: FC<AnalysisRatingProps> = ({
     }
     if (!!consensus?.consensus.length) {
       return consensus?.consensus.map(
-        ({ code, id, initial_price, created_at, ...item }) => ({ ...item })
+        ({ code, initial_price, created_at, ...item }) => ({ ...item })
       );
     }
     return [];
@@ -41,7 +41,11 @@ const AnalysisRatings: FC<AnalysisRatingProps> = ({
 
   return (
     <div className="border border-neutral-600 rounded-[12px] w-1/2 overflow-hidden">
-      {!isError ? (
+      {isError || !resolveData?.length ? (
+        <div className="flex items-center justify-center h-[400px]">
+          <MyEmptyList onRefresh={onRefresh} />
+        </div>
+      ) : (
         <>
           <div className="p-4 border-b border-neutral-700">
             <MyText variant="heading-md" containerStyle="mb-4">
@@ -64,10 +68,6 @@ const AnalysisRatings: FC<AnalysisRatingProps> = ({
             />
           </div>
         </>
-      ) : (
-        <div className="flex items-center justify-center h-[400px]">
-          <MyEmptyList onRefresh={onRefresh} />
-        </div>
       )}
     </div>
   );
