@@ -9,6 +9,7 @@ import {
 } from "@features/detail-stock/sections/overview/config";
 
 type Props = {
+  code?: string;
   item?: StockType.Profile.Item;
   health?: StockType.ChartSummary.Item;
   isLoading?: boolean;
@@ -17,10 +18,17 @@ type Props = {
 
 type OmitCode = Omit<StockType.ChartSummary.Item, "code">;
 
-const FinancialHealth: FC<Props> = ({ item, health, isLoading, onRefresh }) => {
+const FinancialHealth: FC<Props> = ({
+  code,
+  item,
+  health,
+  isLoading,
+  onRefresh,
+}) => {
   const [isShowFullDesc, setIsShowFullDesc] = useState<boolean>(true);
-  const { code, name, market_cap, ...data } = health ?? {};
-  const isShowButtonLess = item?.description?.length ?? 0 < 500;
+  const { code: stockCode, name, market_cap, ...data } = health ?? {};
+
+  const isShowButtonLess = (item?.description?.length ?? 0) > 500;
   const options = useMemo(() => {
     const categories = generateCategoriesHealth(data as OmitCode);
     const scoresArray = generateValueHealth(data as OmitCode);

@@ -22,31 +22,35 @@ const quarterList: { value: Period; label: string }[] = [
   { value: "Q2", label: "Q2" },
   { value: "Q3", label: "Q3" },
   { value: "Q4", label: "Q4" },
+  { value: "FY", label: "FY" },
 ];
 
 const thisYear = new Date().getFullYear();
 
 const RevenueChart = () => {
   const yearList = useRef(
-    Array(5)
+    Array(10)
       .fill("")
       .map((_, index) => {
-        const value = String(thisYear - index);
+        const value = String(thisYear - index - 1);
         return { value, label: value };
       })
   );
   const { query } = useRouter();
-  const [period, setPeriod] = useState<Period>("Q1");
+  const [period, setPeriod] = useState<Period>("FY");
   const [year, setYear] = useState(yearList.current[0].value);
   const {
     data: response,
     isLoading,
     refetch,
-  } = stockService.revenueDiagram.query({
-    code: query?.code as string,
-    period,
-    year: Number(year),
-  });
+  } = stockService.revenueDiagram.query(
+    {
+      code: query?.code as string,
+      period,
+      year: Number(year),
+    },
+    { enabled: !!query?.code }
+  );
   const data = response?.data?.data;
 
   const options = useMemo<Highcharts.Options>(() => {

@@ -6,7 +6,7 @@ export function generateCategoriesHealth(
 ) {
   return Object.keys(data ?? {}).map((item) => {
     const strFirstIndex = item.split("_")?.[0];
-    const str = strFirstIndex.charAt(0).toUpperCase() + strFirstIndex.slice(1);
+    const str = strFirstIndex.charAt(0)?.toUpperCase() + strFirstIndex.slice(1);
     return str;
   });
 }

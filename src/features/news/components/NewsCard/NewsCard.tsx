@@ -1,4 +1,4 @@
-import React, { FC, useMemo } from "react";
+import React, { FC, useCallback, useMemo } from "react";
 import { MyBadge, MyText } from "@components/atoms";
 import Image from "next/image";
 import { findTimeDiff, shortMonth } from "@utils/dateFormat";
@@ -6,6 +6,7 @@ import { TWColor } from "@type/general";
 import Link from "next/link";
 import { NewsServiceType } from "@infra/services/news/type";
 import { formatNumber } from "@utils/string";
+import { useRouter } from "next/router";
 
 interface NewsCardProps extends NewsServiceType.NewsItem {
   className?: string;
@@ -21,18 +22,42 @@ const NewsCard: FC<NewsCardProps> = ({
   className,
   link,
 }) => {
+  const router = useRouter();
+  const onBadgeClick = useCallback(
+    (
+      code: string,
+      type: "INDEX" | "STOCK",
+      e?: React.MouseEvent<HTMLButtonElement>
+    ) => {
+      if (type === "STOCK") {
+        e?.preventDefault();
+        router.push(`/stock/${code}`);
+      }
+    },
+    [router]
+  );
+
   const renderTag = useMemo(() => {
     if (!!tag?.stock?.length) {
       return (
         <div className="flex flex-wrap items-center gap-y-1 gap-x-3 mt-4">
-          {tag?.stock.map(({ code, change_percentage }, idx) => (
-            <Link
-              key={idx}
-              href={`/stock/${code}`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <MyBadge variant="secondary" color="neutral">
-                <div className="flex flex-row items-center gap-2">
+          {tag?.stock.map(({ code, change_percentage, Type }) => {
+            const linkClass =
+              Type === "INDEX"
+                ? "pointer-events-none cursor-none"
+                : "hover:transform hover:scale-105 ease-in-out duration-300 active:scale-100";
+            const handleClick = (e?: React.MouseEvent<HTMLButtonElement>) =>
+              onBadgeClick(code, Type, e);
+            return (
+              <MyBadge
+                key={code}
+                variant="secondary"
+                color="neutral"
+                onClick={handleClick}
+              >
+                <div
+                  className={`flex flex-row items-center gap-2 ${linkClass}`}
+                >
                   <MyText variant="heading-xs">{code}</MyText>{" "}
                   <MyText
                     variant="heading-xs"
@@ -45,13 +70,13 @@ const NewsCard: FC<NewsCardProps> = ({
                   </MyText>
                 </div>
               </MyBadge>
-            </Link>
-          ))}
+            );
+          })}
         </div>
       );
     }
     return <></>;
-  }, [tag?.stock]);
+  }, [onBadgeClick, tag?.stock]);
 
   const renderDate = useMemo(() => {
     const timeDiff = findTimeDiff(published_date);

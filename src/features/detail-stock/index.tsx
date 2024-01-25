@@ -16,7 +16,10 @@ const FinancialSection = dynamic(() => import("./sections/financial"));
 const DetailStock = () => {
   const { query } = useRouter();
   const code = query?.code as string;
-  const { data: response } = stockService.price.query({ code });
+  const { data: response } = stockService.price.query(
+    { code },
+    { enabled: !!code }
+  );
 
   const BREAD_CRUMBS = [
     {
@@ -43,10 +46,10 @@ const DetailStock = () => {
             />
             <div>
               <MyText variant="heading-lg" textClass="mb-1">
-                {stock.name}
+                {stock?.name}
               </MyText>
               <MyText variant="paragraph-md" color="text-neutral-400">
-                {stock.code}
+                {stock?.code}
               </MyText>
             </div>
           </div>

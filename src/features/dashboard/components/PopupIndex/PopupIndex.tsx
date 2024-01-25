@@ -87,6 +87,11 @@ const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
     actionItemIndex,
   ]);
 
+  const onReset = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    reset();
+  };
+
   useEffect(() => {
     const debouncedCb = debounce((formValue) => {
       if (formValue["searchIndex"]) {
@@ -111,7 +116,7 @@ const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
       </MyText>
       <MySearchInput
         placeholder="Search here"
-        handleReset={() => reset()}
+        handleReset={onReset}
         {...register("searchIndex")}
         showReset={isDirty}
       />
