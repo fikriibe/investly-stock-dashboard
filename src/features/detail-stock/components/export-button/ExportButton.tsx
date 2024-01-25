@@ -4,14 +4,13 @@ import { CSVLink } from "react-csv";
 import { useClickOutside } from "src/hooks/useClickOutside";
 import { downloadExcel } from "@utils/download";
 
-type Props<T = string[]> = {
-  data: T[];
+type Props = {
+  data: (string | number | undefined)[][];
   fileName?: string;
 };
 
 const ExportButton: FC<Props> = ({ data, fileName }) => {
   const [isShowPopup, setShowPopup] = useState(false);
-
   const { componentRef } = useClickOutside(() => togglePopup());
 
   const togglePopup = useCallback((e?: React.MouseEvent<HTMLButtonElement>) => {

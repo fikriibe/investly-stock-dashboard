@@ -477,7 +477,7 @@ export const getAllRow = (
 export const getExportData = (
   columns: MyTableColumn[],
   rowTable?: FinancialAssetTableRow[]
-) => {
+): (string | number | undefined)[][] => {
   if (!!columns.length && !!rowTable?.length) {
     return [
       [...columns?.map((item) => item?.label)],
