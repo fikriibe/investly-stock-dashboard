@@ -27,7 +27,7 @@ export async function downloadPng(
   }
 }
 
-export function downloadExcel(data: unknown[], fileName?: string) {
+export function downloadExcel<T>(data: T[], fileName?: string) {
   // Create a new workbook
   const workbook = XLSX.utils.book_new();
 

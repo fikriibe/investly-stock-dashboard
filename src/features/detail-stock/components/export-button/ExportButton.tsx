@@ -4,8 +4,8 @@ import { CSVLink } from "react-csv";
 import { useClickOutside } from "src/hooks/useClickOutside";
 import { downloadExcel } from "@utils/download";
 
-type Props = {
-  data: any[];
+type Props<T = string[]> = {
+  data: T[];
   fileName?: string;
 };
 
