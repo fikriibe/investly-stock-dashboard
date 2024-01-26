@@ -90,7 +90,7 @@ const FinancialSection = ({
       },
       ...data.map<MyTableColumn>(({ date, period }) => {
         return {
-          label: `${shortMonth(date)}|${period}`,
+          label: `${shortMonth(date)}`,
           renderCell: createCell((item) => item.data?.[date]),
           align: "right",
         };
