@@ -62,7 +62,7 @@ function periodeColumnGenerator(arrayPeriod: number[]) {
         //@ts-ignore
         selector: (item) => item[year],
         renderCell: (val) => (
-          <MyText variant="paragraph-md">Rp{formatNumberShort(val)}</MyText>
+          <MyText variant="paragraph-md">Rp {formatNumberShort(val)}</MyText>
         ),
         disableSort: true,
       });

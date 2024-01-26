@@ -50,7 +50,11 @@ function FinacialSearchRow<T extends { label: string }>({
             {data
               .filter((_, index) => maxSuggestion > index)
               .map((item, index) => (
-                <ListGroup.Item key={index} onClick={onSelect(item)}>
+                <ListGroup.Item
+                  key={index}
+                  onClick={onSelect(item)}
+                  className="[&>button]:text-left"
+                >
                   {item.label}
                 </ListGroup.Item>
               ))}

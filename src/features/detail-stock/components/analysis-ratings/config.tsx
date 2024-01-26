@@ -34,7 +34,7 @@ const analysisColumn: MyTableColumn<any>[] = [
     selector: (item) => item.target_price,
     renderCell: (item) =>
       item ? (
-        <MyText>Rp{formatNumber(item)}</MyText>
+        <MyText>Rp {formatNumber(item)}</MyText>
       ) : (
         <div className="w-10 h-4 rounded-md bg-neutral-500 animate-pulse" />
       ),

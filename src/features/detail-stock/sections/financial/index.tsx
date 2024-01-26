@@ -7,7 +7,7 @@ import useFinanceFilter from "@features/detail-stock/hooks/useFinanceFilter";
 import { stockService } from "@infra/services";
 import { Typograhpy } from "@utils/contants";
 import { getMoment, shortMonth } from "@utils/dateFormat";
-import { monetaryUnitFormat } from "@utils/string";
+import { formatNumberShort, monetaryUnitFormat } from "@utils/string";
 import { useRouter } from "next/router";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import {
@@ -167,7 +167,6 @@ const FinancialSection = ({
           onClose={() => setShowCapture(false)}
         />
       )}
-
       <MyTabs
         onActiveTabChange={onChangeTab}
         data={[

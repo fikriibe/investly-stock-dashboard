@@ -119,7 +119,7 @@ const RevenueChart = () => {
           const label = !isPoint
             ? `<b>${options.from}</b> &#8594; <b>${options.to}</b>`
             : name;
-          return `<span>Revenue</span><br />${label} : <b>Rp${formatNumber(
+          return `<span>Revenue</span><br />${label} : <b>Rp ${formatNumber(
             isPoint ? sum : options.weight
           )}</b>`;
         },
@@ -135,7 +135,7 @@ const RevenueChart = () => {
             nodeFormatter: function () {
               return `<span>${
                 this.point.name
-              }</span><br /> Rp${formatNumberShort(
+              }</span><br /> Rp ${formatNumberShort(
                 (this.point as PointSankeyChart).sum
               )}`;
             },
