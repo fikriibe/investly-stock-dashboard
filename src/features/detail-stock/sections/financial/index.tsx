@@ -90,13 +90,15 @@ const FinancialSection = ({
       },
       ...data.map<MyTableColumn>(({ date, period }) => {
         return {
-          label: `${shortMonth(date)}`,
+          label: `${shortMonth(date)}${
+            filter.period === "quarter" ? "|" + period : ""
+          }`,
           renderCell: createCell((item) => item.data?.[date]),
           align: "right",
         };
       }),
     ];
-  }, [data, formatter]);
+  }, [data, filter.period, formatter]);
 
   const rowsTable = useMemo(() => (data ? getAllRow(data) : null), [data]);
 
