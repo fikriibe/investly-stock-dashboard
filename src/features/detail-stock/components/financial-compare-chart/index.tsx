@@ -99,7 +99,7 @@ const FinancialCompareChart = ({
           ...optionChart,
           // colors,
         }}
-        className="h-[400px] w-full"
+        className="h-[400px] w-full mt-4"
       />
       <div className="mx-4 border border-neutral-700 py-3 flex flex-col gap-1 rounded-lg">
         {rows.map((item, index) => (

@@ -51,60 +51,11 @@ const RevenueChart = () => {
     },
     { enabled: !!query?.code }
   );
-  const data = response?.data?.data;
+  const data = response?.data;
 
   const options = useMemo<Highcharts.Options>(() => {
     if (!data) {
       return {};
-    }
-    function convertData(data: Data): DataChart[] {
-      let dataResult: DataChart[] = [];
-      if (data.income) {
-        data.income.forEach((income) => {
-          dataResult.push([
-            data.label,
-            income.label,
-            income.value,
-            getTwColor("success-600") || "",
-          ]);
-          dataResult = dataResult.concat(convertData(income));
-        });
-      }
-      if (data.expense) {
-        data.expense.forEach((expense) => {
-          dataResult.push([
-            data.label,
-            expense.label,
-            expense.value,
-            getTwColor("error-600") || "",
-          ]);
-          dataResult = dataResult.concat(convertData(expense));
-        });
-      }
-      return dataResult;
-    }
-
-    function getNodes(
-      data: Data,
-      isExpense = false
-    ): { id: string; color: string }[] {
-      let result = [
-        {
-          id: data.label,
-          color: getTwColor(`${isExpense ? "error" : "success"}-600`) || "",
-        },
-      ];
-      if (data.expense) {
-        data.expense.forEach((expense) => {
-          result = result.concat(getNodes(expense, true));
-        });
-      }
-      if (data.income) {
-        data.income.forEach((income) => {
-          result = result.concat(getNodes(income));
-        });
-      }
-      return result;
     }
 
     return {
@@ -119,8 +70,8 @@ const RevenueChart = () => {
           const label = !isPoint
             ? `<b>${options.from}</b> &#8594; <b>${options.to}</b>`
             : name;
-          return `<span>Revenue</span><br />${label} : <b>Rp ${formatNumber(
-            isPoint ? sum : options.weight
+          return `<strong>Revenue</strong><br />${label} : <b>Rp ${formatNumberShort(
+            Number(isPoint ? sum : options.weight)
           )}</b>`;
         },
       },
@@ -146,8 +97,16 @@ const RevenueChart = () => {
         {
           type: "sankey",
           keys: ["from", "to", "weight", "color"],
-          data: convertData(data),
-          nodes: getNodes(data),
+          data: [
+            ...data.source.map(({ label, value }) =>
+              createSeriesData(label, data.data.label, value)
+            ),
+            ...convertData(data.data),
+          ],
+          nodes: [
+            ...data.source.map((item) => getNodes(item)[0]),
+            ...getNodes(data.data),
+          ],
         },
       ],
     };
@@ -208,5 +167,63 @@ const RevenueChart = () => {
     </div>
   );
 };
+
+//#region handler
+function convertData(data: Data): DataChart[] {
+  let dataResult: DataChart[] = [];
+  if (data.income) {
+    data.income.forEach((income) => {
+      dataResult.push(createSeriesData(data.label, income.label, income.value));
+      dataResult = dataResult.concat(convertData(income));
+    });
+  }
+  if (data.expense) {
+    data.expense.forEach((expense) => {
+      dataResult.push(
+        createSeriesData(data.label, expense.label, expense.value, true)
+      );
+      dataResult = dataResult.concat(convertData(expense));
+    });
+  }
+  return dataResult;
+}
+
+function createSeriesData(
+  from: string,
+  to: string,
+  value: number,
+  isExpense: boolean = false
+): [string, string, number, string] {
+  return [
+    from,
+    to,
+    value,
+    getTwColor(isExpense ? "error-600" : "success-600") ?? "",
+  ];
+}
+
+function getNodes(
+  data: Data,
+  isExpense = false
+): { id: string; color: string }[] {
+  let result = [
+    {
+      id: data.label,
+      color: getTwColor(`${isExpense ? "error" : "success"}-600`) || "",
+    },
+  ];
+  if (data.expense) {
+    data.expense.forEach((expense) => {
+      result = result.concat(getNodes(expense, true));
+    });
+  }
+  if (data.income) {
+    data.income.forEach((income) => {
+      result = result.concat(getNodes(income));
+    });
+  }
+  return result;
+}
+//#endregion
 
 export default RevenueChart;

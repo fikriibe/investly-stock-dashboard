@@ -90,13 +90,15 @@ const FinancialSection = ({
       },
       ...data.map<MyTableColumn>(({ date, period }) => {
         return {
-          label: `${shortMonth(date)}|${period}`,
+          label: `${shortMonth(date)}${
+            filter.period === "quarter" ? "|" + period : ""
+          }`,
           renderCell: createCell((item) => item.data?.[date]),
           align: "right",
         };
       }),
     ];
-  }, [data, formatter]);
+  }, [data, filter.period, formatter]);
 
   const rowsTable = useMemo(() => (data ? getAllRow(data) : null), [data]);
 
@@ -119,7 +121,7 @@ const FinancialSection = ({
 
   return (
     <div className="border border-neutral-600 rounded-lg flex flex-col gap-4 pb-4 mb-40">
-      <div className="mx-4 grid gap-6 mt-8">
+      <div className="mx-4 grid gap-6 mt-4">
         <FinancialCompareChart
           rows={compareData}
           onDismiss={({ id }) => onSelect({ action: "REMOVE_BY_ID", id })}
