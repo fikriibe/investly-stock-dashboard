@@ -77,13 +77,13 @@ const overviewColumn: MyTableColumn<MarketOverviewItem>[] = [
     label: "Closed Price",
     align: "right",
     selector: (item) => item.overview?.closed_price,
-    renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumber(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "Market Cap",
     align: "right",
     selector: (item) => item.overview?.market_cap,
-    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumberShort(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "PC 1D",
@@ -95,7 +95,7 @@ const overviewColumn: MyTableColumn<MarketOverviewItem>[] = [
     label: "Volume 1D",
     align: "right",
     selector: (item) => item.overview?.volume,
-    renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumber(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "PE",
@@ -115,7 +115,7 @@ const performanceColumn: MyTableColumn<MarketOverviewItem>[] = [
     label: "Price",
     align: "right",
     selector: (item) => item.performance?.price,
-    renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumber(val)}</MyText>,
   }),
   generateSortAndCellPerformance("1d"),
   generateSortAndCellPerformance("1m"),
@@ -133,7 +133,7 @@ export const incomeStatementColumn: MyTableColumn<MarketOverviewItem>[] = [
     label: "Total Revenue",
     align: "right",
     selector: (item) => item.income_statement?.revenue,
-    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumberShort(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "Rev. Growth",
@@ -145,31 +145,31 @@ export const incomeStatementColumn: MyTableColumn<MarketOverviewItem>[] = [
     label: "Gross Profit",
     align: "right",
     selector: (item) => item.income_statement?.gross_profit,
-    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumberShort(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "Op. Income",
     align: "right",
     selector: (item) => item.income_statement?.operating_income,
-    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumberShort(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "Net Income",
     align: "right",
     selector: (item) => item.income_statement?.net_income,
-    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumberShort(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "EBITDA",
     align: "right",
     selector: (item) => item.income_statement?.ebitda,
-    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumberShort(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "EPS Diluted",
     align: "right",
     selector: (item) => item.income_statement?.eps_diluted,
-    renderCell: (val) => <MyText>Rp{formatNumberShort(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumberShort(val)}</MyText>,
   }),
   generateColumnNumber({
     label: "EPS Diluted Growth",
@@ -214,10 +214,10 @@ const valuationColumn: MyTableColumn<MarketOverviewItem>[] = [
     renderCell: (val) => <MyText>{formatNumber(val)}x</MyText>,
   }),
   generateColumnNumber({
-    label: "Enterprise Value",
+    label: "Enterp rise Value",
     align: "right",
     selector: (item) => item.valuation?.enterprise_value,
-    renderCell: (val) => <MyText>Rp{formatNumber(val)}</MyText>,
+    renderCell: (val) => <MyText>Rp {formatNumber(val)}</MyText>,
   }),
 ];
 

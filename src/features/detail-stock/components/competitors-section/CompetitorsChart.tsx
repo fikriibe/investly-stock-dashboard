@@ -41,7 +41,7 @@ const CompetitorsChart: FC<Props> = ({ categories, data, stock, color }) => {
       </MyText>
       <MyText variant="paragraph-md">{stock?.code ?? "Stock"}</MyText>
       <MyText variant="paragraph-md" color="text-neutral-500">
-        Rp{formatNumberShort(stock?.market_cap ?? 0) ?? "0"}
+        Rp {formatNumberShort(stock?.market_cap ?? 0) ?? "0"}
       </MyText>
     </div>
   );

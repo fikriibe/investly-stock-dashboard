@@ -61,7 +61,7 @@ const generateConfig = (data: number[][], chartColor: string) => {
         return (
           moment(this.x).format("D MMM") +
           " - " +
-          `Rp${formatNumber(this.y ?? 0)}`
+          `Rp ${formatNumber(this.y ?? 0)}`
         );
       },
     },
@@ -104,9 +104,9 @@ const generateConfig = (data: number[][], chartColor: string) => {
 const addRupiahPrefix = (value: number) => {
   let tempVal = "";
   if (value > 0) {
-    tempVal = `Rp${value}`;
+    tempVal = `Rp ${value}`;
   } else {
-    tempVal = `-Rp${value.toString().replace(/-/g, "")}`;
+    tempVal = `-Rp ${value.toString().replace(/-/g, "")}`;
   }
   return `${tempVal}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };

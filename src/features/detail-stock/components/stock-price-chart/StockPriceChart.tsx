@@ -146,7 +146,7 @@ const StockPriceChart: FC<Props> = ({
           <InfoItem
             title={"Market"}
             value={market_cap}
-            valueFormater={(number) => `Rp${formatNumberShort(number)}`}
+            valueFormater={(number) => `Rp ${formatNumberShort(number)}`}
           />
           <InfoItem
             title={"Year High"}

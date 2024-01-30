@@ -122,7 +122,7 @@ const AnalysisRatingItem = memo<{
             {
               label: "Target Price",
               renderCell: ({ target_price }) => (
-                <MyText>Rp{formatNumber(target_price)}</MyText>
+                <MyText>Rp {formatNumber(target_price)}</MyText>
               ),
               onSort: (data) =>
                 data.sort((a, b) => a.target_price - b.target_price),

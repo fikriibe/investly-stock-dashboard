@@ -61,7 +61,7 @@ const DetailStock = () => {
                 </MyText>
                 <span>
                   <MyText variant="heading-sm" textClass="inline-block">
-                    Rp{formatNumber(price)}
+                    Rp {formatNumber(price)}
                   </MyText>{" "}
                   <MyText
                     variant="paragraph-md"
@@ -82,7 +82,7 @@ const DetailStock = () => {
                   Market Capital
                 </MyText>
                 <MyText variant="heading-sm">
-                  Rp{formatNumberShort(market_cap || 0)}
+                  Rp {formatNumberShort(market_cap || 0)}
                 </MyText>
               </div>
               <div className="border-l border-l-neutral-600 h-6 self-center" />
