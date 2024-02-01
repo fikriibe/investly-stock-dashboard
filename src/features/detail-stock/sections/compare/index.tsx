@@ -1,26 +1,106 @@
 import { MySearchInput } from "@components/molecules";
 import EmitenTags from "@features/detail-stock/components/emiten-tags";
-import React from "react";
+import React, { useMemo } from "react";
 import { chartColor } from "@utils/color";
 import useCompare from "@features/detail-stock/hooks/useCompare";
 import { MyText } from "@components/atoms";
 import ComparePriceChart from "@features/detail-stock/components/compare-price-chart";
 import { useRouter } from "next/router";
+import useCompareStockSearch from "@features/detail-stock/hooks/useCompareStockSearch";
+import { ListGroup } from "flowbite-react";
+import { StockType } from "@infra/services/stock/type";
+import Image from "next/image";
 
 const CompareSection = () => {
   const { query } = useRouter();
+  const {
+    onSearch,
+    resetSearch,
+    searchRef,
+    containerRef,
+    showSearch,
+    suggestion,
+    loading,
+    showReset,
+    onFocusSearch,
+  } = useCompareStockSearch();
   const { emiten, price, timeFilter, onClickEmitenTags, onChangeTimeFilter } =
     useCompare({
       code: query.code,
     });
 
+  const renderSuggestion = useMemo(() => {
+    function renderSearchLoading(_: string, index: number) {
+      return (
+        <div className="animate-pulse flex gap-2 py-2 px-4 w-full" key={index}>
+          <div className="rounded-full bg-neutral-500 w-6 h-6" />
+          <div className="h-5 w-10 bg-neutral-500" />
+          <div className="h-5 w-full max-w-[300px]  bg-neutral-500" />
+        </div>
+      );
+    }
+    if (loading) {
+      return Array(5).fill("").map(renderSearchLoading);
+    }
+    if (!suggestion.length) {
+      return (
+        <MyText
+          variant="paragraph-md"
+          textClass="text-center py-5"
+          color="text-neutral-300"
+        >
+          Data tidak ditemukan
+        </MyText>
+      );
+    }
+
+    function render({
+      code,
+      logo_url,
+      name,
+      id,
+    }: StockType.StockList.IndexItem) {
+      return (
+        <ListGroup.Item
+          key={id}
+          onClick={() => {
+            // TODO: HANDLER
+          }}
+        >
+          <div className="rounded-full w-6 h-6 overflow-hidden">
+            <Image src={logo_url} alt="" width={24} height={24} />
+          </div>
+          <MyText
+            variant="paragraph-md"
+            color="text-primary-300"
+            textClass="mx-2 uppercase"
+          >
+            {code}
+          </MyText>
+          <MyText variant="paragraph-md">{name}</MyText>
+        </ListGroup.Item>
+      );
+    }
+    return suggestion.map(render);
+  }, [loading, suggestion]);
+
   return (
     <div>
-      <MySearchInput
-        size="small"
-        placeholder="Search emiten"
-        className="w-[400px]"
-      />
+      <div className="w-[400px] relative" ref={containerRef}>
+        <MySearchInput
+          ref={searchRef}
+          size="small"
+          placeholder="Search emiten"
+          onChange={onSearch}
+          showReset={showReset}
+          handleReset={resetSearch}
+          onFocus={onFocusSearch}
+        />
+        <div className="absolute top-[100%] w-full">
+          {showSearch && <ListGroup>{renderSuggestion}</ListGroup>}
+        </div>
+      </div>
+
       <div id="selected-emiten-list" className="flex flex-row gap-2 mt-3 mb-6">
         {emiten.map(({ id, code, name }, idx) => (
           <EmitenTags
