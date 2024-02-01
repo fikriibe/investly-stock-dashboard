@@ -414,19 +414,6 @@ export const financialRowSearchSuggestion: FinancialAssetRowSuggestion[] = [
   ...getSuggestion(rowRatio, "ratio"),
 ];
 
-export const chartFinancialFilterColor: string[] = [
-  "#278EB0",
-  "#FF6565",
-  "#68D4EF",
-  "#FFB74D",
-  "#9575CD",
-  "#FFF176",
-  "#4DB6AC",
-  "#AED581",
-  "#4DD0E1",
-  "#5D94EC",
-];
-
 function getSuggestion(
   row: FinancialAssetTableRowTemplate[],
   table: TableName
