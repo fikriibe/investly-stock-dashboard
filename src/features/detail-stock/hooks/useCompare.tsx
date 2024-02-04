@@ -1,12 +1,29 @@
+import { stockService } from "@infra/services";
 import { StockType } from "@infra/services/stock/type";
-import { useEffect, useState } from "react";
+import { chartColor } from "@utils/color";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 export default function useCompare({ code }: { code?: string | string[] }) {
   //TODO: CAN CHANGE INTO TANSTACK CACHE
   const [emiten, setEmiten] = useState<StockType.StockList.IndexItem[]>([]);
+  const [priceCompare, setPriceCompare] = useState<any>([]);
   const [timeFilter, setTimeFilter] =
     useState<StockType.ChartPrice.Request["timeframe"]>("1M");
+
+  const { mutateAsync, isLoading } = stockService.priceChart.mutation();
+
+  const fetchPrice = useCallback(async () => {
+    const mappedPromise = emiten.map(async (item) => {
+      return await mutateAsync({ code: item.code, timeframe: timeFilter });
+    });
+    const result = await Promise.all(mappedPromise);
+    return result.map(({ data }, idx) => ({
+      name: emiten[idx].code,
+      data: formatDatePrice(data),
+      color: chartColor[idx],
+    }));
+  }, [emiten, mutateAsync, timeFilter]);
 
   const onClickEmitenTags = (code: string) => {
     if (emiten.length > 1) {
@@ -23,25 +40,11 @@ export default function useCompare({ code }: { code?: string | string[] }) {
     setTimeFilter(time);
   };
 
-  //TODO: GET REAL PRICE
-  const price = [
-    {
-      name: "Series 1",
-      data: [
-        [Date.UTC(2022, 0, 1), 10],
-        [Date.UTC(2022, 1, 1), 15],
-        [Date.UTC(2022, 2, 1), 20],
-      ],
-    },
-    {
-      name: "Series 2",
-      data: [
-        [Date.UTC(2022, 0, 1), 5],
-        [Date.UTC(2022, 1, 1), 12],
-        [Date.UTC(2022, 2, 1), 18],
-      ],
-    },
-  ];
+  useEffect(() => {
+    fetchPrice().then((mutatedResults) => {
+      setPriceCompare(mutatedResults);
+    });
+  }, [fetchPrice]);
 
   useEffect(() => {
     //TODO: GETCOMPARISON
@@ -67,6 +70,11 @@ export default function useCompare({ code }: { code?: string | string[] }) {
     timeFilter,
     onClickEmitenTags,
     onChangeTimeFilter,
-    price,
+    setEmiten,
+    priceCompare,
   };
 }
+
+const formatDatePrice = (data: StockType.ChartPrice.Response["data"]) => {
+  return data?.map((item) => [new Date(item.date).getTime(), item.price]);
+};

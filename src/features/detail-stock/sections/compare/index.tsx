@@ -1,6 +1,6 @@
 import { MySearchInput } from "@components/molecules";
 import EmitenTags from "@features/detail-stock/components/emiten-tags";
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 import { chartColor } from "@utils/color";
 import useCompare from "@features/detail-stock/hooks/useCompare";
 import { MyText } from "@components/atoms";
@@ -23,11 +23,26 @@ const CompareSection = () => {
     loading,
     showReset,
     onFocusSearch,
+    setShowSearch,
   } = useCompareStockSearch();
-  const { emiten, price, timeFilter, onClickEmitenTags, onChangeTimeFilter } =
-    useCompare({
-      code: query.code,
-    });
+  const {
+    emiten,
+    priceCompare,
+    timeFilter,
+    onClickEmitenTags,
+    onChangeTimeFilter,
+    setEmiten,
+  } = useCompare({
+    code: query.code,
+  });
+
+  const onClickEmiten = useCallback(
+    (emiten: StockType.StockList.IndexItem) => {
+      setEmiten((prev) => [...prev, emiten]);
+      setShowSearch(false);
+    },
+    [setEmiten, setShowSearch]
+  );
 
   const renderSuggestion = useMemo(() => {
     function renderSearchLoading(_: string, index: number) {
@@ -54,35 +69,25 @@ const CompareSection = () => {
       );
     }
 
-    function render({
-      code,
-      logo_url,
-      name,
-      id,
-    }: StockType.StockList.IndexItem) {
+    function render(props: StockType.StockList.IndexItem) {
       return (
-        <ListGroup.Item
-          key={id}
-          onClick={() => {
-            // TODO: HANDLER
-          }}
-        >
+        <ListGroup.Item key={props?.id} onClick={() => onClickEmiten(props)}>
           <div className="rounded-full w-6 h-6 overflow-hidden">
-            <Image src={logo_url} alt="" width={24} height={24} />
+            <Image src={props?.logo_url} alt="" width={24} height={24} />
           </div>
           <MyText
             variant="paragraph-md"
             color="text-primary-300"
             textClass="mx-2 uppercase"
           >
-            {code}
+            {props?.code}
           </MyText>
-          <MyText variant="paragraph-md">{name}</MyText>
+          <MyText variant="paragraph-md">{props?.name}</MyText>
         </ListGroup.Item>
       );
     }
     return suggestion.map(render);
-  }, [loading, suggestion]);
+  }, [loading, onClickEmiten, suggestion]);
 
   return (
     <div>
@@ -117,7 +122,7 @@ const CompareSection = () => {
           <MyText variant="heading-md">Price Performance History</MyText>
         </div>
         <ComparePriceChart
-          data={price}
+          data={priceCompare}
           timeFrame={timeFilter}
           onPressFilter={onChangeTimeFilter}
         />

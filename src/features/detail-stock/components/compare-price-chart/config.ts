@@ -5,12 +5,10 @@ import moment from "moment";
 export interface TimeSeries {
   name: string;
   data: number[][];
+  color: string;
 }
 
-export const generateConfig = (
-  seriesData: TimeSeries[],
-  chartColor: string
-) => {
+export const generateConfig = (seriesData: TimeSeries[]) => {
   return {
     chart: {
       type: "line",
@@ -64,11 +62,9 @@ export const generateConfig = (
     },
     plotOptions: {
       line: {
-        // Update the plotOptions to use "line" type
         marker: {
           radius: 2,
         },
-        color: getTwColor(chartColor), // Set line color
         lineWidth: 1,
         states: {
           hover: {
@@ -78,9 +74,10 @@ export const generateConfig = (
         threshold: null,
       },
     },
-    series: seriesData.map((series) => ({
-      name: series.name,
-      data: series.data,
+    series: seriesData.map(({ name, data, color }) => ({
+      name,
+      data,
+      color,
     })) as Highcharts.SeriesOptionsType[],
   } as Highcharts.Options;
 };

@@ -49,5 +49,6 @@ export default function useCompareStockSearch() {
     containerRef: componentRef,
     onFocusSearch,
     showReset: isFill.current,
+    setShowSearch,
   };
 }

@@ -38,10 +38,7 @@ const ComparePriceChart: FC<Props> = ({
     if (!isLoading && !!data?.length) {
       return (
         <div className="w-full">
-          <MyChart
-            id="stock-price-chart"
-            options={generateConfig(data, "#fafa")}
-          />
+          <MyChart id="stock-price-chart" options={generateConfig(data)} />
           <div className="flex px-4 pt-2 flex-row items-center gap-2">
             <MyIcon name="info-circle" fill="primary-300" size={16} />
             <MyText variant="special-xs" color="text-neutral-500">
