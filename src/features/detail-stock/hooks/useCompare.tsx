@@ -4,7 +4,7 @@ import { chartColor } from "@utils/color";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
-export default function useCompare({ code }: { code?: string | string[] }) {
+export default function useCompare({ code }: { code?: string }) {
   //TODO: CAN CHANGE INTO TANSTACK CACHE
   const [emiten, setEmiten] = useState<StockType.StockList.IndexItem[]>([]);
   const [priceCompare, setPriceCompare] = useState<any>([]);
@@ -12,27 +12,57 @@ export default function useCompare({ code }: { code?: string | string[] }) {
     useState<StockType.ChartPrice.Request["timeframe"]>("1M");
 
   const { mutateAsync, isLoading } = stockService.priceChart.mutation();
+  const {} = stockService.comparison.query(
+    { code: code ?? "" },
+    {
+      enabled: !!code,
+      onSuccess: (data) => {
+        setEmiten(data.data);
+      },
+    }
+  );
+  const { mutate: saveComparison } = stockService.saveComparison.mutation({});
 
   const fetchPrice = useCallback(async () => {
-    const mappedPromise = emiten.map(async (item) => {
-      return await mutateAsync({ code: item.code, timeframe: timeFilter });
-    });
-    const result = await Promise.all(mappedPromise);
-    return result.map(({ data }, idx) => ({
-      name: emiten[idx].code,
-      data: formatDatePrice(data),
-      color: chartColor[idx],
-    }));
+    try {
+      const mappedPromise = emiten.map(async (item) => {
+        return await mutateAsync({ code: item.code, timeframe: timeFilter });
+      });
+      const result = await Promise.all(mappedPromise);
+      return result.map(({ data }, idx) => ({
+        name: emiten[idx].code,
+        data: formatDatePrice(data),
+        color: chartColor[idx],
+      }));
+    } catch (error) {
+      return [];
+    }
   }, [emiten, mutateAsync, timeFilter]);
 
-  const onClickEmitenTags = (code: string) => {
-    if (emiten.length > 1) {
-      setEmiten((prev) => prev.filter((item) => item.code !== code));
-      //TODO: SAVE PREFERENCE
-      return;
-    }
-    toast.info("Minimum at least contain one item to compare");
-  };
+  const onSaveComparison = useCallback(
+    (emitens: StockType.StockList.IndexItem[]) => {
+      saveComparison({
+        code: code ?? "",
+        comparisons: emitens.map(({ code }) => code),
+      });
+    },
+    [code, saveComparison]
+  );
+
+  const onClickEmitenTags = useCallback(
+    (emitenCode: string) => {
+      if (emiten.length > 1) {
+        setEmiten((prev) => {
+          const saved = prev.filter((item) => item.code !== emitenCode);
+          onSaveComparison(saved);
+          return saved;
+        });
+        return;
+      }
+      toast.info("Minimum at least contain one item to compare");
+    },
+    [emiten.length, onSaveComparison]
+  );
 
   const onChangeTimeFilter = (
     time: StockType.ChartPrice.Request["timeframe"]
@@ -46,25 +76,6 @@ export default function useCompare({ code }: { code?: string | string[] }) {
     });
   }, [fetchPrice]);
 
-  useEffect(() => {
-    //TODO: GETCOMPARISON
-    setEmiten([
-      {
-        id: "655eecdfca1c439c20628a48",
-        code: "BBCA",
-        name: "PT Bank Central Asia Tbk",
-        logo_url: "https://assets.investly.id/symbol-logo/BBCA.png",
-        sector: "",
-      },
-      {
-        id: "65703c643aa5d8902033c5fd",
-        code: "IHSG",
-        name: "Index Harga Saham Gabungan",
-        logo_url: "-",
-        sector: "",
-      },
-    ]);
-  }, []);
   return {
     emiten,
     timeFilter,
@@ -72,6 +83,8 @@ export default function useCompare({ code }: { code?: string | string[] }) {
     onChangeTimeFilter,
     setEmiten,
     priceCompare,
+    isLoading,
+    onSaveComparison,
   };
 }
 

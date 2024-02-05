@@ -15,7 +15,6 @@ export default function useCompareStockSearch(selected: string[]) {
   const searchRef = useRef<HTMLInputElement>(null);
   const isFill = useRef(false);
   const [showSearch, setShowSearch] = useState(false);
-  // TODO: NEED API TO GET ALL STOCK AND INDEX
   const { data, mutate, isLoading } = stockService.stockList.mutation();
   const { componentRef } = useClickOutside(() => setShowSearch(false));
 

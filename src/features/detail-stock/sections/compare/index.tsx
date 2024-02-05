@@ -13,7 +13,7 @@ import Image from "next/image";
 
 const CompareSection = () => {
   const { query } = useRouter();
-
+  const code = query.code as string;
   const {
     emiten,
     priceCompare,
@@ -21,8 +21,9 @@ const CompareSection = () => {
     onClickEmitenTags,
     onChangeTimeFilter,
     setEmiten,
+    onSaveComparison,
   } = useCompare({
-    code: query.code,
+    code,
   });
   const {
     onSearch,
@@ -43,11 +44,13 @@ const CompareSection = () => {
         if (prev.find((item) => item.code == emiten.code)) {
           return prev;
         }
-        return [...prev, emiten];
+        const saved = [...prev, emiten];
+        onSaveComparison(saved);
+        return saved;
       });
       setShowSearch(false);
     },
-    [setEmiten, setShowSearch]
+    [onSaveComparison, setEmiten, setShowSearch]
   );
 
   const renderSuggestion = useMemo(() => {
