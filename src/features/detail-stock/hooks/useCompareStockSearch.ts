@@ -9,7 +9,9 @@ import {
 } from "react";
 import { useClickOutside } from "src/hooks/useClickOutside";
 
-export default function useCompareStockSearch() {
+// @ selected: list code from suggestion selected
+
+export default function useCompareStockSearch(selected: string[]) {
   const searchRef = useRef<HTMLInputElement>(null);
   const isFill = useRef(false);
   const [showSearch, setShowSearch] = useState(false);
@@ -22,7 +24,7 @@ export default function useCompareStockSearch() {
   const onSearch = useCallback<ChangeEventHandler<HTMLInputElement>>(
     (e) => {
       const q = e.target.value;
-      getData({ q, perpage: 5, page: 1, type: "STOCK" });
+      getData({ q, perpage: 10, page: 1, type: "STOCK,INDEX" });
       isFill.current = !!q;
       setShowSearch(!!q);
     },
@@ -38,13 +40,14 @@ export default function useCompareStockSearch() {
   }, []);
 
   const onFocusSearch = useCallback(() => setShowSearch(true), []);
-
   return {
     searchRef,
     showSearch: showSearch && (!!data || isLoading),
     resetSearch,
     onSearch,
-    suggestion: data?.data ?? [],
+    suggestion: (data?.data ?? []).filter(
+      (item) => selected.indexOf(item.code) < 0
+    ),
     loading: isLoading,
     containerRef: componentRef,
     onFocusSearch,

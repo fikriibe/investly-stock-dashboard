@@ -13,6 +13,17 @@ import Image from "next/image";
 
 const CompareSection = () => {
   const { query } = useRouter();
+
+  const {
+    emiten,
+    priceCompare,
+    timeFilter,
+    onClickEmitenTags,
+    onChangeTimeFilter,
+    setEmiten,
+  } = useCompare({
+    code: query.code,
+  });
   const {
     onSearch,
     resetSearch,
@@ -24,21 +35,16 @@ const CompareSection = () => {
     showReset,
     onFocusSearch,
     setShowSearch,
-  } = useCompareStockSearch();
-  const {
-    emiten,
-    priceCompare,
-    timeFilter,
-    onClickEmitenTags,
-    onChangeTimeFilter,
-    setEmiten,
-  } = useCompare({
-    code: query.code,
-  });
+  } = useCompareStockSearch(emiten.map(({ code }) => code));
 
   const onClickEmiten = useCallback(
     (emiten: StockType.StockList.IndexItem) => {
-      setEmiten((prev) => [...prev, emiten]);
+      setEmiten((prev) => {
+        if (prev.find((item) => item.code == emiten.code)) {
+          return prev;
+        }
+        return [...prev, emiten];
+      });
       setShowSearch(false);
     },
     [setEmiten, setShowSearch]
@@ -55,7 +61,7 @@ const CompareSection = () => {
       );
     }
     if (loading) {
-      return Array(5).fill("").map(renderSearchLoading);
+      return Array(10).fill("").map(renderSearchLoading);
     }
     if (!suggestion.length) {
       return (
