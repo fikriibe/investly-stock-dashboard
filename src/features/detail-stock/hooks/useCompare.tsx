@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 export default function useCompare({ code }: { code?: string }) {
-  //TODO: CAN CHANGE INTO TANSTACK CACHE
   const [emiten, setEmiten] = useState<StockType.StockList.IndexItem[]>([]);
   const [priceCompare, setPriceCompare] = useState<any>([]);
   const [timeFilter, setTimeFilter] =

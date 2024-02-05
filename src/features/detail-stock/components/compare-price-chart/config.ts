@@ -53,12 +53,23 @@ export const generateConfig = (seriesData: TimeSeries[]) => {
         color: "white", // Set the font color for the tooltip
       },
       formatter: function () {
-        return (
-          moment(this.x).format("D MMM") +
-          " - " +
-          `Rp ${formatNumber(this.y ?? 0)}`
-        );
+        var tooltip =
+          '<span style="font-size: 12px">' +
+          moment(this.x).format("DD MMM YYYY") +
+          "</span><br>";
+        this.points?.forEach(function (point) {
+          tooltip +=
+            '<span style="color:' +
+            point.color +
+            '">\u25CF</span> ' +
+            point.series.name +
+            ": <b>" +
+            `Rp ${formatNumber(point.y ?? 0)}` +
+            "</b><br>";
+        });
+        return tooltip;
       },
+      shared: true,
     },
     plotOptions: {
       line: {

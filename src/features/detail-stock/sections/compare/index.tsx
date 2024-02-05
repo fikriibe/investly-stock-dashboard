@@ -115,7 +115,10 @@ const CompareSection = () => {
         </div>
       </div>
 
-      <div id="selected-emiten-list" className="flex flex-row gap-2 mt-3 mb-6">
+      <div
+        id="selected-emiten-list"
+        className="flex flex-row gap-2 mt-3 mb-6 flex-wrap"
+      >
         {emiten.map(({ id, code, name }, idx) => (
           <EmitenTags
             key={id}
