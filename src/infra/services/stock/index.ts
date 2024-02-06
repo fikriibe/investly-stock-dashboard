@@ -106,4 +106,21 @@ export class StockService extends HttpBaseClient {
     ): Promise<StockType.ConsensusOverview.Response> =>
       this.get("/consensus-overview", { params })
   );
+
+  comparison = this.withQuery(
+    "stock/comparison",
+    ({
+      code,
+    }: StockType.Comparison.Request): Promise<StockType.Comparison.Response> =>
+      this.get(`/${code}/comparison-preference`)
+  );
+
+  saveComparison = this.withQuery(
+    "stock/save-comparison",
+    ({
+      code,
+      comparisons,
+    }: StockType.Comparison.RequestSave): Promise<StockType.Comparison.Response> =>
+      this.put(`/${code}/comparison-preference`, { comparisons })
+  );
 }

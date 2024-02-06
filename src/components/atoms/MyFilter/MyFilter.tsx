@@ -13,6 +13,7 @@ interface MyFilterProps {
   children?: React.ReactNode | string;
   leftIcon?: IconName;
   rightIcon?: IconName;
+  isFull?: boolean;
 }
 
 const EnumIconSize: Record<FilterSize, number> = {
@@ -57,6 +58,7 @@ const MyFilter: FC<MyFilterProps> = ({
   size,
   active,
   disabled,
+  isFull,
   onClick,
 }) => {
   const state = active ? "active" : "inactive";
@@ -107,7 +109,12 @@ const MyFilter: FC<MyFilterProps> = ({
   ]);
 
   return (
-    <button data-testid="my-filter" onClick={onClick} disabled={disabled}>
+    <button
+      data-testid="my-filter"
+      onClick={onClick}
+      disabled={disabled}
+      className={`${isFull ? "w-full" : "w-fit"}`}
+    >
       {content}
     </button>
   );
