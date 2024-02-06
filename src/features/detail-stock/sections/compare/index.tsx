@@ -1,15 +1,16 @@
-import { MySearchInput } from "@components/molecules";
+import { MySearchInput, MyTabs } from "@components/molecules";
 import EmitenTags from "@features/detail-stock/components/emiten-tags";
 import React, { useCallback, useMemo } from "react";
-import { chartColor } from "@utils/color";
+import { chartColor, getTwColor } from "@utils/color";
 import useCompare from "@features/detail-stock/hooks/useCompare";
-import { MyText } from "@components/atoms";
+import { MyButton, MyIcon, MyText } from "@components/atoms";
 import ComparePriceChart from "@features/detail-stock/components/compare-price-chart";
 import { useRouter } from "next/router";
 import useCompareStockSearch from "@features/detail-stock/hooks/useCompareStockSearch";
 import { ListGroup } from "flowbite-react";
 import { StockType } from "@infra/services/stock/type";
 import Image from "next/image";
+import CompareTable from "@features/detail-stock/components/compare-table";
 
 const CompareSection = () => {
   const { query } = useRouter();
@@ -137,6 +138,39 @@ const CompareSection = () => {
           data={priceCompare}
           timeFrame={timeFilter}
           onPressFilter={onChangeTimeFilter}
+        />
+      </div>
+      <div className="border border-neutral-600 rounded-[12px] mt-6">
+        <div className="border-b border-neutral-600 flex items-center gap-2 p-4">
+          <MyText textClass="mr-auto" variant="heading-md">
+            Summary Table
+          </MyText>
+          <MyButton size="small" variant="teriary">
+            <MyIcon
+              name="plus"
+              width={12}
+              height={12}
+              fill={getTwColor("primary-300")}
+            />
+            Add View
+          </MyButton>
+          <MyButton size="small" variant="secondary">
+            Export
+            <MyIcon
+              name="chevron-down"
+              width={12}
+              height={12}
+              fill={getTwColor("primary-300")}
+            />
+          </MyButton>
+        </div>
+        <MyTabs
+          className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
+          data={[
+            { title: "Market View", children: <CompareTable /> },
+            { title: "Risk", children: <CompareTable /> },
+            { title: "Efficiency", children: <CompareTable /> },
+          ]}
         />
       </div>
     </div>

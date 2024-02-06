@@ -31,9 +31,10 @@ const CompareTable = () => {
   );
 
   const themes = useTheme({
-    BaseCell: `background-color:transparent;padding:6px 16px;`,
+    BaseCell: `background-color:transparent;padding:6px 16px;border-bottom: 1px solid ${getTwColor(
+      "neutral-700"
+    )};`,
     HeaderCell: `padding-top:12px;padding-bottom:12px`,
-    Cell: `border-bottom: 1px solid ${getTwColor("neutral-700")};`,
     Table: `
     --data-table-library_grid-template-columns: ${column
       .map(({ width, minWidth }) =>
@@ -58,6 +59,7 @@ const CompareTable = () => {
                       </MyText>
                       {!!search && (
                         <MyTextInput
+                          className="mt-3"
                           placeholder={search.placeholder}
                           icon={search.startIcon}
                           onChange={(e) =>
