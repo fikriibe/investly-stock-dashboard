@@ -10,8 +10,9 @@ import {
   formatSymbolPercentage,
 } from "@utils/string";
 import { shortMonth } from "@utils/dateFormat";
-import OverviewSection from "./sections/overview";
+const OverviewSection = dynamic(() => import("./sections/overview"));
 const FinancialSection = dynamic(() => import("./sections/financial"));
+const CompareSection = dynamic(() => import("./sections/compare"));
 
 const DetailStock = () => {
   const { query } = useRouter();
@@ -107,7 +108,7 @@ const DetailStock = () => {
         data={[
           { title: "Overview", children: <OverviewSection /> },
           { title: "Financials", children: <FinancialSection stock={stock} /> },
-          { title: "Compare", children: null },
+          { title: "Compare", children: <CompareSection /> },
         ]}
       />
     </div>

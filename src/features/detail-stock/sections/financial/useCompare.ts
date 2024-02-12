@@ -1,11 +1,8 @@
 import { Reducer, useReducer } from "react";
-import {
-  FinancialAssetTableRow,
-  TableName,
-  chartFinancialFilterColor,
-} from "./config";
+import { FinancialAssetTableRow, TableName } from "./config";
 import groupBy from "lodash/groupBy";
 import { toast } from "react-toastify";
+import { chartColor } from "@utils/color";
 
 interface Store<T = { id: string; tableName: TableName; color: string }> {
   data: T[];
@@ -39,12 +36,12 @@ export default function useStockFinanceCompare(
   >(function reducer(state, payload) {
     function getColor(params: Store["data"]): string {
       const paramsColors = params.map((item) => item.color);
-      for (let i = 0; i < chartFinancialFilterColor.length; i++) {
-        if (!paramsColors.includes(chartFinancialFilterColor[i])) {
-          return chartFinancialFilterColor[i];
+      for (let i = 0; i < chartColor.length; i++) {
+        if (!paramsColors.includes(chartColor[i])) {
+          return chartColor[i];
         }
       }
-      return chartFinancialFilterColor[chartFinancialFilterColor.length];
+      return chartColor[chartColor.length];
     }
 
     function generateState(params: Store["data"]): Store {

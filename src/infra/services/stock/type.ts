@@ -547,7 +547,7 @@ export namespace StockType {
     export type Request = {
       q?: string;
       sort?: "asc" | "desc";
-      type: "INDEX" | "STOCK";
+      type: "INDEX" | "STOCK" | "STOCK,INDEX";
       sector?: string;
     } & InvestlyRequestPagination;
     export type Response = InvestlyApiResponse<IndexItem[]> & {
@@ -561,5 +561,17 @@ export namespace StockType {
       competitors: string[];
     };
     export type Response = InvestlyApiResponse;
+  }
+
+  export namespace Comparison {
+    export type Request = {
+      code: string;
+    };
+    export type Response = InvestlyApiResponse<StockList.IndexItem[]>;
+
+    export type RequestSave = {
+      code: string;
+      comparisons: string[];
+    };
   }
 }
