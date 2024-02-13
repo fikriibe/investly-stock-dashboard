@@ -30,9 +30,11 @@ export type Dummy = {
   currentRatio: number;
   zScore: number;
   grossProfit: number;
-  margin: number;
+  operMargin: number;
   taxMargin: number;
   roCommonEquity: number;
+  roAsset: number;
+  roInvestedCap: number;
 };
 
 type Table<T> = {
@@ -46,6 +48,10 @@ function randomPercentage() {
 
 function randomAmount() {
   return Math.random() * 10000;
+}
+
+function randomX() {
+  return Math.random() * 5;
 }
 
 function filterByNum<T extends Object>(key: keyof T) {
@@ -81,6 +87,7 @@ const tableMarketView: Table<Dummy> = {
         placeholder: "> #",
         onFilter: filterByNum("price"),
       },
+      minWidth: "224px",
     },
     {
       label: "Fair Value",
@@ -99,6 +106,7 @@ const tableMarketView: Table<Dummy> = {
         placeholder: "> #",
         onFilter: filterByNum("fair"),
       },
+      minWidth: "224px",
     },
     {
       label: "Fair Value Label",
@@ -118,6 +126,7 @@ const tableMarketView: Table<Dummy> = {
         placeholder: "abc",
         onFilter: () => true,
       },
+      minWidth: "224px",
     },
     {
       label: "Fair Value (Analysis Target)",
@@ -136,12 +145,163 @@ const tableMarketView: Table<Dummy> = {
         placeholder: "> #",
         onFilter: filterByNum("fairPercentage"),
       },
+      minWidth: "224px",
+    },
+  ],
+};
+
+const tableRisk: Table<Dummy> = {
+  title: "Risk",
+  column: [
+    {
+      label: "Beta (5 Year)",
+      renderCell: ({ beta5Year }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(beta5Year)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("beta5Year"),
+      },
+    },
+    {
+      label: "Cash /  Total Cap",
+      renderCell: ({ cashPerTotalCap }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">
+            {formatNumber(cashPerTotalCap)}%
+          </MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("cashPerTotalCap"),
+      },
+    },
+    {
+      label: "Total Debt / Total Cap",
+      renderCell: ({ debtPerCap }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(debtPerCap)}%</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("debtPerCap"),
+      },
+    },
+    {
+      label: "Current Ratio",
+      renderCell: ({ currentRatio }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(currentRatio)}x</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("currentRatio"),
+      },
+    },
+    {
+      label: "Altman Z-Score",
+      renderCell: ({ zScore }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(zScore)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("zScore"),
+      },
+    },
+  ],
+};
+
+const tableEfficiency: Table<Dummy> = {
+  title: "Efficiency",
+  column: [
+    {
+      label: "Gross Profit",
+      renderCell: ({ grossProfit }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(grossProfit)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("grossProfit"),
+      },
+    },
+    {
+      label: "Oper. Inc. Margin",
+      renderCell: ({ operMargin }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(operMargin)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("operMargin"),
+      },
+    },
+    {
+      label: "Pre-tax Inc. Margin",
+      renderCell: ({ taxMargin }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(taxMargin)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("taxMargin"),
+      },
+    },
+    {
+      label: "RO Common Equity",
+      renderCell: ({ roCommonEquity }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(roCommonEquity)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("roCommonEquity"),
+      },
+    },
+    {
+      label: "RO Assets",
+      renderCell: ({ roAsset }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(roAsset)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("roAsset"),
+      },
+    },
+    {
+      label: "RO Invested Cap.",
+      renderCell: ({ roInvestedCap }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(roInvestedCap)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("roInvestedCap"),
+      },
     },
   ],
 };
 
 function useTableCompare(compares: StockType.StockList.IndexItem[]) {
-  const [tables, setTables] = useState([tableMarketView]);
+  const [tables, setTables] = useState([
+    tableMarketView,
+    tableRisk,
+    tableEfficiency,
+  ]);
   const [activeTabIndex, setActiveTabIndex] = useState<number>(0);
   const [showMetricModal, setShowMetricModal] = useState<boolean>(false);
 
@@ -157,15 +317,17 @@ function useTableCompare(compares: StockType.StockList.IndexItem[]) {
       fair: randomAmount(),
       pricePercentage: randomPercentage(),
       fairPercentage: randomPercentage(),
-      beta5Year: 0,
-      cashPerTotalCap: 0,
-      currentRatio: 0,
-      debtPerCap: 0,
-      grossProfit: 0,
-      margin: 0,
-      roCommonEquity: 0,
-      taxMargin: 0,
-      zScore: 0,
+      beta5Year: randomX(),
+      cashPerTotalCap: randomX(),
+      currentRatio: randomX(),
+      debtPerCap: randomX(),
+      zScore: randomX(),
+      grossProfit: randomX(),
+      operMargin: randomX(),
+      roCommonEquity: randomX(),
+      taxMargin: randomX(),
+      roAsset: randomX(),
+      roInvestedCap: randomX(),
     }));
 
   return {
