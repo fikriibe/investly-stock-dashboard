@@ -13,6 +13,7 @@ import Image from "next/image";
 import CompareTable from "@features/detail-stock/components/compare-table";
 import { formatNumber, formatSymbolPercentage } from "@utils/string";
 import { Column } from "@features/detail-stock/components/compare-table";
+import { MetricsModal } from "@features/detail-stock/components";
 
 //#region dummy
 export type Dummy = {
@@ -141,6 +142,10 @@ const tableMarketView: Table<Dummy> = {
 
 function useTableCompare(compares: StockType.StockList.IndexItem[]) {
   const [tables, setTables] = useState([tableMarketView]);
+  const [activeTabIndex, setActiveTabIndex] = useState<number>(0);
+  const [showMetricModal, setShowMetricModal] = useState<boolean>(false);
+
+  const selectedView = tables[activeTabIndex];
 
   const data = compares
     .filter((item) => item.logo_url !== "-")
@@ -163,7 +168,14 @@ function useTableCompare(compares: StockType.StockList.IndexItem[]) {
       zScore: 0,
     }));
 
-  return { tables, data };
+  return {
+    tables,
+    data,
+    showMetricModal,
+    setShowMetricModal,
+    setActiveTabIndex,
+    selectedView,
+  };
 }
 //#endregion
 
@@ -193,7 +205,14 @@ const CompareSection = () => {
     onFocusSearch,
     setShowSearch,
   } = useCompareStockSearch(emiten.map(({ code }) => code));
-  const { tables, data } = useTableCompare(emiten);
+  const {
+    tables,
+    data,
+    setShowMetricModal,
+    showMetricModal,
+    setActiveTabIndex,
+    selectedView,
+  } = useTableCompare(emiten);
 
   const onClickEmiten = useCallback(
     (emiten: StockType.StockList.IndexItem) => {
@@ -326,10 +345,22 @@ const CompareSection = () => {
           className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
           data={tables.map(({ column, title }) => ({
             title,
-            children: <CompareTable column={column} data={data} />,
+            children: (
+              <CompareTable
+                column={column}
+                data={data}
+                onAddMetrics={() => setShowMetricModal(true)}
+              />
+            ),
           }))}
+          onActiveTabChange={setActiveTabIndex}
         />
       </div>
+      <MetricsModal
+        show={showMetricModal}
+        views={selectedView}
+        handleClose={() => setShowMetricModal(false)}
+      />
     </div>
   );
 };
