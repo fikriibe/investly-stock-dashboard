@@ -18,8 +18,8 @@ export type Column<T> = {
   label: string;
   renderHeader?: FC<{ label: string }>;
   renderCell?: FC<T>;
-  minWidth?: number;
-  width?: number;
+  minWidth?: string;
+  width?: string;
   search?: {
     onFilter: (q: string, data: T) => boolean;
     placeholder: string;
@@ -45,6 +45,7 @@ function CompareTable<T extends { id: string; name: string; code: string }>({
           <MyText variant="paragraph-sm">{name}</MyText>
         </div>
       ),
+      minWidth: "272px",
       search: {
         placeholder: "Search value",
         onFilter: (q: string, { code, name }: T) => {
@@ -69,7 +70,7 @@ function CompareTable<T extends { id: string; name: string; code: string }>({
           />
         </MyButton>
       ),
-      width: 60,
+      width: "48px",
     },
   ]).current;
   const columnShowed = useMemo(
@@ -95,21 +96,28 @@ function CompareTable<T extends { id: string; name: string; code: string }>({
   );
 
   const themes = useTheme({
-    BaseCell: `background-color:transparent;padding:6px 16px;border-bottom: 1px solid ${getTwColor(
-      "neutral-700"
-    )};`,
+    BaseCell: `
+      background-color: #24242E;
+      padding:6px 16px;
+      border-bottom: 1px solid ${getTwColor("neutral-700")}; 
+      &:nth-of-type(1) {left: 0px; position: sticky; z-index:10}
+      &:nth-of-type(2) {left: 272px; position: sticky; z-index:10; padding: 6px 12px}`,
     HeaderCell: `padding-top:12px;padding-bottom:12px`,
     Table: `
     --data-table-library_grid-template-columns: ${columnShowed
-      .map(({ width, minWidth }) =>
-        width ? `${width}px` : `minmax(${minWidth || "244px"}, 1fr)`
+      .map(
+        ({ width, minWidth }) => width || `minmax(${minWidth || "176px"}, 1fr)`
       )
       .join(" ")} !important;
     `,
   });
 
   return (
-    <Table data={{ nodes: dataFiltered }} theme={themes}>
+    <Table
+      data={{ nodes: dataFiltered }}
+      theme={themes}
+      layout={{ custom: true }}
+    >
       {(tableList: T[]) => (
         <>
           <Header>
