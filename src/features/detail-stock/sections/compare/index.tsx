@@ -1,7 +1,7 @@
 import { MySearchInput, MyTabs } from "@components/molecules";
 import EmitenTags from "@features/detail-stock/components/emiten-tags";
-import React, { useCallback, useMemo } from "react";
-import { chartColor, getTwColor } from "@utils/color";
+import React, { FC, useCallback, useMemo, useState } from "react";
+import { chartColor, getColorForValue, getTwColor } from "@utils/color";
 import useCompare from "@features/detail-stock/hooks/useCompare";
 import { MyButton, MyIcon, MyText } from "@components/atoms";
 import ComparePriceChart from "@features/detail-stock/components/compare-price-chart";
@@ -11,6 +11,161 @@ import { ListGroup } from "flowbite-react";
 import { StockType } from "@infra/services/stock/type";
 import Image from "next/image";
 import CompareTable from "@features/detail-stock/components/compare-table";
+import { formatNumber, formatSymbolPercentage } from "@utils/string";
+import { Column } from "@features/detail-stock/components/compare-table";
+
+//#region dummy
+export type Dummy = {
+  id: string;
+  code: string;
+  name: string;
+  price: number;
+  pricePercentage: number;
+  fair: number;
+  fairPercentage: number;
+  beta5Year: number;
+  cashPerTotalCap: number;
+  debtPerCap: number;
+  currentRatio: number;
+  zScore: number;
+  grossProfit: number;
+  margin: number;
+  taxMargin: number;
+  roCommonEquity: number;
+};
+
+type Table<T> = {
+  title: string;
+  column: Column<T>[];
+};
+
+function randomPercentage() {
+  return Math.random() * 200 - 100;
+}
+
+function randomAmount() {
+  return Math.random() * 10000;
+}
+
+function filterByNum<T extends Object>(key: keyof T) {
+  return (q: string, data: T) => {
+    const filter = q.match(/(<|>)\s*(\d+)/);
+    if (!filter) {
+      return true;
+    }
+    if (filter[1] === ">") {
+      return +data[key] > +filter[2];
+    }
+    return +data[key] < +filter[2];
+  };
+}
+
+const tableMarketView: Table<Dummy> = {
+  title: "Market View",
+  column: [
+    {
+      label: "Price",
+      renderCell: ({ price, pricePercentage }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">Rp {formatNumber(price)}</MyText>
+          <MyText
+            variant="paragraph-sm"
+            color={getColorForValue(pricePercentage)}
+          >
+            {formatSymbolPercentage(pricePercentage)}
+          </MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("price"),
+      },
+    },
+    {
+      label: "Fair Value",
+      renderCell: ({ fair, fairPercentage }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">Rp {formatNumber(fair)}</MyText>
+          <MyText
+            variant="paragraph-sm"
+            color={getColorForValue(fairPercentage)}
+          >
+            {formatSymbolPercentage(fairPercentage)}
+          </MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("fair"),
+      },
+    },
+    {
+      label: "Fair Value Label",
+      renderCell: ({ fairPercentage }) => (
+        <div className="relative">
+          <MyText variant="paragraph-sm">Fair</MyText>
+          <div
+            className="text-white text-[10px]"
+            style={{ marginLeft: `${(fairPercentage + 100) / 2}%` }}
+          >
+            ▼
+          </div>
+          <div className="bg-gradient-to-r from-[#F8A9C3] via-[#FFE398] to-[#8DE4C7] h-2 w-full rounded-md" />
+        </div>
+      ),
+      search: {
+        placeholder: "abc",
+        onFilter: () => true,
+      },
+    },
+    {
+      label: "Fair Value (Analysis Target)",
+      renderCell: ({ fair, fairPercentage }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">Rp {formatNumber(fair)}</MyText>
+          <MyText
+            variant="paragraph-sm"
+            color={getColorForValue(fairPercentage)}
+          >
+            {formatSymbolPercentage(fairPercentage)}
+          </MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("fairPercentage"),
+      },
+    },
+  ],
+};
+
+function useTableCompare(compares: StockType.StockList.IndexItem[]) {
+  const [tables, setTables] = useState([tableMarketView]);
+
+  const data = compares
+    .filter((item) => item.logo_url !== "-")
+    .map<Dummy>(({ code, name, id }) => ({
+      id,
+      code,
+      name,
+      price: randomAmount(),
+      fair: randomAmount(),
+      pricePercentage: randomPercentage(),
+      fairPercentage: randomPercentage(),
+      beta5Year: 0,
+      cashPerTotalCap: 0,
+      currentRatio: 0,
+      debtPerCap: 0,
+      grossProfit: 0,
+      margin: 0,
+      roCommonEquity: 0,
+      taxMargin: 0,
+      zScore: 0,
+    }));
+
+  return { tables, data };
+}
+//#endregion
 
 const CompareSection = () => {
   const { query } = useRouter();
@@ -38,6 +193,7 @@ const CompareSection = () => {
     onFocusSearch,
     setShowSearch,
   } = useCompareStockSearch(emiten.map(({ code }) => code));
+  const { tables, data } = useTableCompare(emiten);
 
   const onClickEmiten = useCallback(
     (emiten: StockType.StockList.IndexItem) => {
@@ -83,7 +239,9 @@ const CompareSection = () => {
       return (
         <ListGroup.Item key={props?.id} onClick={() => onClickEmiten(props)}>
           <div className="rounded-full w-6 h-6 overflow-hidden">
-            <Image src={props?.logo_url} alt="" width={24} height={24} />
+            {props.logo_url !== "-" && (
+              <Image src={props.logo_url} alt="" width={24} height={24} />
+            )}
           </div>
           <MyText
             variant="paragraph-md"
@@ -166,11 +324,10 @@ const CompareSection = () => {
         </div>
         <MyTabs
           className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
-          data={[
-            { title: "Market View", children: <CompareTable /> },
-            { title: "Risk", children: <CompareTable /> },
-            { title: "Efficiency", children: <CompareTable /> },
-          ]}
+          data={tables.map(({ column, title }) => ({
+            title,
+            children: <CompareTable column={column} data={data} />,
+          }))}
         />
       </div>
     </div>
