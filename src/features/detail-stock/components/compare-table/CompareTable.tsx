@@ -30,11 +30,13 @@ export type Column<T> = {
 interface Props<T> {
   column: Column<T>[];
   data: T[];
+  onAddMetrics?: () => void;
 }
 
 function CompareTable<T extends { id: string; name: string; code: string }>({
   column,
   data,
+  onAddMetrics,
 }: Props<T>) {
   const baseColumn = useRef<Column<T>[]>([
     {
@@ -61,7 +63,13 @@ function CompareTable<T extends { id: string; name: string; code: string }>({
     {
       label: "add",
       renderHeader: () => (
-        <MyButton isIcon variant="primary" color="primary" size="x-small">
+        <MyButton
+          isIcon
+          variant="primary"
+          color="primary"
+          size="x-small"
+          onClick={onAddMetrics}
+        >
           <MyIcon
             name="plus"
             fill={getTwColor("neutral-700")}
