@@ -17,6 +17,7 @@ import { MetricsModal } from "@features/detail-stock/components";
 import CompareAddViewModal, {
   CompareAddViewModalHandler,
 } from "@features/detail-stock/components/compare-add-view-modal";
+import { MetricModalHandler } from "@features/detail-stock/components/metrics-modal/MetricsModal";
 
 //#region dummy
 export type Dummy = {
@@ -300,19 +301,37 @@ const tableEfficiency: Table<Dummy> = {
 };
 
 function useTableCompare(compares: StockType.StockList.IndexItem[]) {
+  const metricModalRef = useRef<MetricModalHandler>(null);
   const [tables, setTables] = useState([
     tableMarketView,
     tableRisk,
     tableEfficiency,
   ]);
   const [activeTabIndex, setActiveTabIndex] = useState<number>(0);
-  const [showMetricModal, setShowMetricModal] = useState<boolean>(false);
 
-  const selectedView = tables[activeTabIndex];
+  const selectedView = useMemo(() => {
+    return tables[activeTabIndex];
+  }, [activeTabIndex, tables]);
 
   const onAddView = useCallback(
-    (title: string) => setTables((prev) => [...prev, { title, column: [] }]),
-    []
+    (title: string) => {
+      setTables((prev) => [...prev, { title, column: [] }]);
+      setActiveTabIndex(tables.length);
+      metricModalRef.current?.show();
+    },
+    [tables.length]
+  );
+
+  //TODO: MAY REMOVE THIS LATER
+  const onSaveMetrics = useCallback(
+    (view: Table<Dummy>) => {
+      setTables((prev) => {
+        const newTables = [...prev];
+        newTables[activeTabIndex] = { title: view.title, column: view.column };
+        return newTables;
+      });
+    },
+    [activeTabIndex]
   );
 
   const data = compares
@@ -341,10 +360,10 @@ function useTableCompare(compares: StockType.StockList.IndexItem[]) {
   return {
     tables,
     data,
-    showMetricModal,
-    setShowMetricModal,
     setActiveTabIndex,
     selectedView,
+    metricModalRef,
+    onSaveMetrics,
     onAddView,
   };
 }
@@ -354,6 +373,7 @@ const CompareSection = () => {
   const { query } = useRouter();
   const code = query.code as string;
   const addViewRef = useRef<CompareAddViewModalHandler>(null);
+
   const {
     emiten,
     priceCompare,
@@ -380,11 +400,11 @@ const CompareSection = () => {
   const {
     tables,
     data,
-    setShowMetricModal,
-    showMetricModal,
     setActiveTabIndex,
     selectedView,
+    metricModalRef,
     onAddView,
+    onSaveMetrics,
   } = useTableCompare(emiten);
 
   const onClickEmiten = useCallback(
@@ -526,7 +546,7 @@ const CompareSection = () => {
               <CompareTable
                 column={column}
                 data={data}
-                onAddMetrics={() => setShowMetricModal(true)}
+                onAddMetrics={() => metricModalRef?.current?.show()}
               />
             ),
           }))}
@@ -534,9 +554,9 @@ const CompareSection = () => {
         />
       </div>
       <MetricsModal
-        show={showMetricModal}
+        ref={metricModalRef}
         views={selectedView}
-        handleClose={() => setShowMetricModal(false)}
+        onSaveLocalMetrics={onSaveMetrics}
       />
       <CompareAddViewModal ref={addViewRef} onAddView={onAddView} />
     </div>
