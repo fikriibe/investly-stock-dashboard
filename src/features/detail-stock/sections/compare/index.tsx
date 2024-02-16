@@ -1,6 +1,6 @@
 import { MySearchInput, MyTabs } from "@components/molecules";
 import EmitenTags from "@features/detail-stock/components/emiten-tags";
-import React, { FC, useCallback, useMemo, useState } from "react";
+import React, { FC, useCallback, useMemo, useRef, useState } from "react";
 import { chartColor, getColorForValue, getTwColor } from "@utils/color";
 import useCompare from "@features/detail-stock/hooks/useCompare";
 import { MyButton, MyIcon, MyText } from "@components/atoms";
@@ -14,6 +14,9 @@ import CompareTable from "@features/detail-stock/components/compare-table";
 import { formatNumber, formatSymbolPercentage } from "@utils/string";
 import { Column } from "@features/detail-stock/components/compare-table";
 import { MetricsModal } from "@features/detail-stock/components";
+import CompareAddViewModal, {
+  CompareAddViewModalHandler,
+} from "@features/detail-stock/components/compare-add-view-modal";
 
 //#region dummy
 export type Dummy = {
@@ -307,6 +310,11 @@ function useTableCompare(compares: StockType.StockList.IndexItem[]) {
 
   const selectedView = tables[activeTabIndex];
 
+  const onAddView = useCallback(
+    (title: string) => setTables((prev) => [...prev, { title, column: [] }]),
+    []
+  );
+
   const data = compares
     .filter((item) => item.logo_url !== "-")
     .map<Dummy>(({ code, name, id }) => ({
@@ -337,6 +345,7 @@ function useTableCompare(compares: StockType.StockList.IndexItem[]) {
     setShowMetricModal,
     setActiveTabIndex,
     selectedView,
+    onAddView,
   };
 }
 //#endregion
@@ -344,6 +353,7 @@ function useTableCompare(compares: StockType.StockList.IndexItem[]) {
 const CompareSection = () => {
   const { query } = useRouter();
   const code = query.code as string;
+  const addViewRef = useRef<CompareAddViewModalHandler>(null);
   const {
     emiten,
     priceCompare,
@@ -374,6 +384,7 @@ const CompareSection = () => {
     showMetricModal,
     setActiveTabIndex,
     selectedView,
+    onAddView,
   } = useTableCompare(emiten);
 
   const onClickEmiten = useCallback(
@@ -484,7 +495,11 @@ const CompareSection = () => {
           <MyText textClass="mr-auto" variant="heading-md">
             Summary Table
           </MyText>
-          <MyButton size="small" variant="teriary">
+          <MyButton
+            size="small"
+            variant="teriary"
+            onClick={() => addViewRef.current?.show()}
+          >
             <MyIcon
               name="plus"
               width={12}
@@ -523,6 +538,7 @@ const CompareSection = () => {
         views={selectedView}
         handleClose={() => setShowMetricModal(false)}
       />
+      <CompareAddViewModal ref={addViewRef} onAddView={onAddView} />
     </div>
   );
 };
