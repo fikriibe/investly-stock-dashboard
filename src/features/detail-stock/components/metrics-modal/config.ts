@@ -170,9 +170,11 @@ export function useCustomMetrics(views: Table<any>) {
   }, []);
 
   const resetState = useCallback(() => {
-    setSelected(views.column);
-    initial.current = views.column;
-  }, [views.column]);
+    if (views?.column) {
+      setSelected(views?.column);
+      initial.current = views?.column;
+    }
+  }, [views?.column]);
 
   //TODO: LATER CHANGE INTO GET DATA FROM BE
   const listMetrics = DummyMetrics;
