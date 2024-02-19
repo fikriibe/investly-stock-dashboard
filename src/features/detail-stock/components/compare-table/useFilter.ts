@@ -1,6 +1,6 @@
 import { debounce } from "lodash";
 import { useMemo, useState } from "react";
-import { Column } from "./config";
+import { Column } from "./";
 
 export default function useFilterCompareTable<T>(
   columns: Column<T>[],

@@ -1,4 +1,4 @@
-import { MyText, MyTextInput } from "@components/atoms";
+import { MyButton, MyIcon, MyText, MyTextInput } from "@components/atoms";
 import {
   Body,
   Cell,
@@ -10,47 +10,127 @@ import {
 } from "@table-library/react-table-library/table";
 import { useTheme } from "@table-library/react-table-library/theme";
 import { getTwColor } from "@utils/color";
-import { useCallback } from "react";
-import { Dummy, column, data } from "./config";
+import { FC, useCallback, useMemo, useRef } from "react";
 import useFilterCompareTable from "./useFilter";
+import { IconName } from "@components/atoms/MyIcon/MyIcon";
 
-const CompareTable = () => {
-  const { dataFiltered, onChangeFilter } = useFilterCompareTable(column, data);
+export type Column<T> = {
+  label: string;
+  renderHeader?: FC<{ label: string }>;
+  renderCell?: FC<T>;
+  minWidth?: string;
+  width?: string;
+  search?: {
+    onFilter: (q: string, data: T) => boolean;
+    placeholder: string;
+    startIcon?: IconName;
+  };
+};
+
+interface Props<T> {
+  column: Column<T>[];
+  data: T[];
+  onAddMetrics?: () => void;
+}
+
+function CompareTable<T extends { id: string; name: string; code: string }>({
+  column,
+  data,
+  onAddMetrics,
+}: Props<T>) {
+  const baseColumn = useRef<Column<T>[]>([
+    {
+      label: "Name",
+      renderCell: ({ code, name }: T) => (
+        <div>
+          <MyText variant="heading-sm">{code}</MyText>
+          <MyText variant="paragraph-sm">{name}</MyText>
+        </div>
+      ),
+      minWidth: "272px",
+      search: {
+        placeholder: "Search value",
+        onFilter: (q: string, { code, name }: T) => {
+          q = q.toLocaleLowerCase();
+          return (
+            code.toLocaleLowerCase().includes(q) ||
+            name.toLocaleLowerCase().includes(q)
+          );
+        },
+        startIcon: "search",
+      },
+    },
+    {
+      label: "add",
+      renderHeader: () => (
+        <MyButton
+          isIcon
+          variant="primary"
+          color="primary"
+          size="x-small"
+          onClick={onAddMetrics}
+        >
+          <MyIcon
+            name="plus"
+            fill={getTwColor("neutral-700")}
+            width={12}
+            height={12}
+          />
+        </MyButton>
+      ),
+      width: "48px",
+    },
+  ]).current;
+  const columnShowed = useMemo(
+    () => [...baseColumn, ...column],
+    [baseColumn, column]
+  );
+  const { dataFiltered, onChangeFilter } = useFilterCompareTable(
+    columnShowed,
+    data
+  );
 
   const renderRow = useCallback(
-    (item: Dummy, index: number) => (
+    (item: T, index: number) => (
       <Row key={index} item={item}>
-        {column.map(({ renderCell, label }) => (
+        {columnShowed.map(({ renderCell, label }) => (
           <Cell key={`row-${index}-${label}`}>
             {renderCell?.(item) ?? null}
           </Cell>
         ))}
       </Row>
     ),
-    []
+    [columnShowed]
   );
 
   const themes = useTheme({
-    BaseCell: `background-color:transparent;padding:6px 16px;border-bottom: 1px solid ${getTwColor(
-      "neutral-700"
-    )};`,
+    BaseCell: `
+      background-color: #24242E;
+      padding:6px 16px;
+      border-bottom: 1px solid ${getTwColor("neutral-700")}; 
+      &:nth-of-type(1) {left: 0px; position: sticky; z-index:10}
+      &:nth-of-type(2) {left: 272px; position: sticky; z-index:10; padding: 6px 12px}`,
     HeaderCell: `padding-top:12px;padding-bottom:12px`,
     Table: `
-    --data-table-library_grid-template-columns: ${column
-      .map(({ width, minWidth }) =>
-        width ? `${width}px` : `minmax(${minWidth || "244px"}, 1fr)`
+    --data-table-library_grid-template-columns: ${columnShowed
+      .map(
+        ({ width, minWidth }) => width || `minmax(${minWidth || "176px"}, 1fr)`
       )
       .join(" ")} !important;
     `,
   });
 
   return (
-    <Table data={{ nodes: dataFiltered }} theme={themes}>
-      {(tableList: Dummy[]) => (
+    <Table
+      data={{ nodes: dataFiltered }}
+      theme={themes}
+      layout={{ custom: true }}
+    >
+      {(tableList: T[]) => (
         <>
           <Header>
             <HeaderRow>
-              {column.map(({ label, renderHeader, search }, index) => (
+              {columnShowed.map(({ label, renderHeader, search }, index) => (
                 <HeaderCell key={`header-${label}`}>
                   {renderHeader?.({ label }) ?? (
                     <div>
@@ -78,6 +158,6 @@ const CompareTable = () => {
       )}
     </Table>
   );
-};
+}
 
 export default CompareTable;

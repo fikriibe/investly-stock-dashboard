@@ -1,7 +1,7 @@
 import { MySearchInput, MyTabs } from "@components/molecules";
 import EmitenTags from "@features/detail-stock/components/emiten-tags";
-import React, { useCallback, useMemo } from "react";
-import { chartColor, getTwColor } from "@utils/color";
+import React, { FC, useCallback, useMemo, useRef, useState } from "react";
+import { chartColor, getColorForValue, getTwColor } from "@utils/color";
 import useCompare from "@features/detail-stock/hooks/useCompare";
 import { MyButton, MyIcon, MyText } from "@components/atoms";
 import ComparePriceChart from "@features/detail-stock/components/compare-price-chart";
@@ -11,10 +11,369 @@ import { ListGroup } from "flowbite-react";
 import { StockType } from "@infra/services/stock/type";
 import Image from "next/image";
 import CompareTable from "@features/detail-stock/components/compare-table";
+import { formatNumber, formatSymbolPercentage } from "@utils/string";
+import { Column } from "@features/detail-stock/components/compare-table";
+import { MetricsModal } from "@features/detail-stock/components";
+import CompareAddViewModal, {
+  CompareAddViewModalHandler,
+} from "@features/detail-stock/components/compare-add-view-modal";
+import { MetricModalHandler } from "@features/detail-stock/components/metrics-modal/MetricsModal";
+
+//#region dummy
+export type Dummy = {
+  id: string;
+  code: string;
+  name: string;
+  price: number;
+  pricePercentage: number;
+  fair: number;
+  fairPercentage: number;
+  beta5Year: number;
+  cashPerTotalCap: number;
+  debtPerCap: number;
+  currentRatio: number;
+  zScore: number;
+  grossProfit: number;
+  operMargin: number;
+  taxMargin: number;
+  roCommonEquity: number;
+  roAsset: number;
+  roInvestedCap: number;
+};
+
+type Table<T> = {
+  title: string;
+  column: Column<T>[];
+};
+
+function randomPercentage() {
+  return Math.random() * 200 - 100;
+}
+
+function randomAmount() {
+  return Math.random() * 10000;
+}
+
+function randomX() {
+  return Math.random() * 5;
+}
+
+function filterByNum<T extends Object>(key: keyof T) {
+  return (q: string, data: T) => {
+    const filter = q.match(/(<|>)\s*(\d+)/);
+    if (!filter) {
+      return true;
+    }
+    if (filter[1] === ">") {
+      return +data[key] > +filter[2];
+    }
+    return +data[key] < +filter[2];
+  };
+}
+
+const tableMarketView: Table<Dummy> = {
+  title: "Market View",
+  column: [
+    {
+      label: "Price",
+      renderCell: ({ price, pricePercentage }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">Rp {formatNumber(price)}</MyText>
+          <MyText
+            variant="paragraph-sm"
+            color={getColorForValue(pricePercentage)}
+          >
+            {formatSymbolPercentage(pricePercentage)}
+          </MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("price"),
+      },
+      minWidth: "224px",
+    },
+    {
+      label: "Fair Value",
+      renderCell: ({ fair, fairPercentage }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">Rp {formatNumber(fair)}</MyText>
+          <MyText
+            variant="paragraph-sm"
+            color={getColorForValue(fairPercentage)}
+          >
+            {formatSymbolPercentage(fairPercentage)}
+          </MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("fair"),
+      },
+      minWidth: "224px",
+    },
+    {
+      label: "Fair Value Label",
+      renderCell: ({ fairPercentage }) => (
+        <div className="relative">
+          <MyText variant="paragraph-sm">Fair</MyText>
+          <div
+            className="text-white text-[10px]"
+            style={{ marginLeft: `${(fairPercentage + 100) / 2}%` }}
+          >
+            ▼
+          </div>
+          <div className="bg-gradient-to-r from-[#F8A9C3] via-[#FFE398] to-[#8DE4C7] h-2 w-full rounded-md" />
+        </div>
+      ),
+      search: {
+        placeholder: "abc",
+        onFilter: () => true,
+      },
+      minWidth: "224px",
+    },
+    {
+      label: "Fair Value (Analysis Target)",
+      renderCell: ({ fair, fairPercentage }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">Rp {formatNumber(fair)}</MyText>
+          <MyText
+            variant="paragraph-sm"
+            color={getColorForValue(fairPercentage)}
+          >
+            {formatSymbolPercentage(fairPercentage)}
+          </MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("fairPercentage"),
+      },
+      minWidth: "224px",
+    },
+  ],
+};
+
+const tableRisk: Table<Dummy> = {
+  title: "Risk",
+  column: [
+    {
+      label: "Beta (5 Year)",
+      renderCell: ({ beta5Year }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(beta5Year)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("beta5Year"),
+      },
+    },
+    {
+      label: "Cash /  Total Cap",
+      renderCell: ({ cashPerTotalCap }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">
+            {formatNumber(cashPerTotalCap)}%
+          </MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("cashPerTotalCap"),
+      },
+    },
+    {
+      label: "Total Debt / Total Cap",
+      renderCell: ({ debtPerCap }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(debtPerCap)}%</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("debtPerCap"),
+      },
+    },
+    {
+      label: "Current Ratio",
+      renderCell: ({ currentRatio }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(currentRatio)}x</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("currentRatio"),
+      },
+    },
+    {
+      label: "Altman Z-Score",
+      renderCell: ({ zScore }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(zScore)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("zScore"),
+      },
+    },
+  ],
+};
+
+const tableEfficiency: Table<Dummy> = {
+  title: "Efficiency",
+  column: [
+    {
+      label: "Gross Profit",
+      renderCell: ({ grossProfit }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(grossProfit)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("grossProfit"),
+      },
+    },
+    {
+      label: "Oper. Inc. Margin",
+      renderCell: ({ operMargin }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(operMargin)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("operMargin"),
+      },
+    },
+    {
+      label: "Pre-tax Inc. Margin",
+      renderCell: ({ taxMargin }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(taxMargin)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("taxMargin"),
+      },
+    },
+    {
+      label: "RO Common Equity",
+      renderCell: ({ roCommonEquity }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(roCommonEquity)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("roCommonEquity"),
+      },
+    },
+    {
+      label: "RO Assets",
+      renderCell: ({ roAsset }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(roAsset)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("roAsset"),
+      },
+    },
+    {
+      label: "RO Invested Cap.",
+      renderCell: ({ roInvestedCap }) => (
+        <div className="flex items-center justify-between">
+          <MyText variant="paragraph-md">{formatNumber(roInvestedCap)}</MyText>
+        </div>
+      ),
+      search: {
+        placeholder: "> #",
+        onFilter: filterByNum("roInvestedCap"),
+      },
+    },
+  ],
+};
+
+function useTableCompare(compares: StockType.StockList.IndexItem[]) {
+  const metricModalRef = useRef<MetricModalHandler>(null);
+  const [tables, setTables] = useState([
+    tableMarketView,
+    tableRisk,
+    tableEfficiency,
+  ]);
+  const [activeTabIndex, setActiveTabIndex] = useState<number>(0);
+
+  const selectedView = useMemo(() => {
+    return tables[activeTabIndex];
+  }, [activeTabIndex, tables]);
+
+  const onAddView = useCallback(
+    (title: string) => {
+      setTables((prev) => [...prev, { title, column: [] }]);
+      setActiveTabIndex(tables.length);
+      metricModalRef.current?.show();
+    },
+    [tables.length]
+  );
+
+  //TODO: MAY REMOVE THIS LATER
+  const onSaveMetrics = useCallback(
+    (view: Table<Dummy>) => {
+      setTables((prev) => {
+        const newTables = [...prev];
+        newTables[activeTabIndex] = { title: view.title, column: view.column };
+        return newTables;
+      });
+    },
+    [activeTabIndex]
+  );
+
+  const data = compares
+    .filter((item) => item.logo_url !== "-")
+    .map<Dummy>(({ code, name, id }) => ({
+      id,
+      code,
+      name,
+      price: randomAmount(),
+      fair: randomAmount(),
+      pricePercentage: randomPercentage(),
+      fairPercentage: randomPercentage(),
+      beta5Year: randomX(),
+      cashPerTotalCap: randomX(),
+      currentRatio: randomX(),
+      debtPerCap: randomX(),
+      zScore: randomX(),
+      grossProfit: randomX(),
+      operMargin: randomX(),
+      roCommonEquity: randomX(),
+      taxMargin: randomX(),
+      roAsset: randomX(),
+      roInvestedCap: randomX(),
+    }));
+
+  return {
+    tables,
+    data,
+    setActiveTabIndex,
+    selectedView,
+    metricModalRef,
+    onSaveMetrics,
+    onAddView,
+  };
+}
+//#endregion
 
 const CompareSection = () => {
   const { query } = useRouter();
   const code = query.code as string;
+  const addViewRef = useRef<CompareAddViewModalHandler>(null);
+
   const {
     emiten,
     priceCompare,
@@ -38,6 +397,15 @@ const CompareSection = () => {
     onFocusSearch,
     setShowSearch,
   } = useCompareStockSearch(emiten.map(({ code }) => code));
+  const {
+    tables,
+    data,
+    setActiveTabIndex,
+    selectedView,
+    metricModalRef,
+    onAddView,
+    onSaveMetrics,
+  } = useTableCompare(emiten);
 
   const onClickEmiten = useCallback(
     (emiten: StockType.StockList.IndexItem) => {
@@ -83,7 +451,9 @@ const CompareSection = () => {
       return (
         <ListGroup.Item key={props?.id} onClick={() => onClickEmiten(props)}>
           <div className="rounded-full w-6 h-6 overflow-hidden">
-            <Image src={props?.logo_url} alt="" width={24} height={24} />
+            {props.logo_url !== "-" && (
+              <Image src={props.logo_url} alt="" width={24} height={24} />
+            )}
           </div>
           <MyText
             variant="paragraph-md"
@@ -145,7 +515,11 @@ const CompareSection = () => {
           <MyText textClass="mr-auto" variant="heading-md">
             Summary Table
           </MyText>
-          <MyButton size="small" variant="teriary">
+          <MyButton
+            size="small"
+            variant="teriary"
+            onClick={() => addViewRef.current?.show()}
+          >
             <MyIcon
               name="plus"
               width={12}
@@ -166,13 +540,25 @@ const CompareSection = () => {
         </div>
         <MyTabs
           className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
-          data={[
-            { title: "Market View", children: <CompareTable /> },
-            { title: "Risk", children: <CompareTable /> },
-            { title: "Efficiency", children: <CompareTable /> },
-          ]}
+          data={tables.map(({ column, title }) => ({
+            title,
+            children: (
+              <CompareTable
+                column={column}
+                data={data}
+                onAddMetrics={() => metricModalRef?.current?.show()}
+              />
+            ),
+          }))}
+          onActiveTabChange={setActiveTabIndex}
         />
       </div>
+      <MetricsModal
+        ref={metricModalRef}
+        views={selectedView}
+        onSaveLocalMetrics={onSaveMetrics}
+      />
+      <CompareAddViewModal ref={addViewRef} onAddView={onAddView} />
     </div>
   );
 };
