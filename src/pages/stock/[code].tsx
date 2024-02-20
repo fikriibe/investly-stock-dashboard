@@ -1,10 +1,20 @@
 import { MyLayoutUser } from "@components/template";
 import DetailStock from "@features/detail-stock";
-import { useRouter } from "next/router";
+import { GetServerSidePropsContext } from "next";
+import { FC } from "react";
 
-const Page = () => {
-  const { query } = useRouter();
-  const code = String(query?.code)?.toUpperCase() || "stock";
+type Props = {
+  code: string;
+};
+
+export function getServerSideProps(context: GetServerSidePropsContext): {
+  props: Props;
+} {
+  const code = String(context.query.code)?.toUpperCase() ?? "STOCK";
+  return { props: { code } };
+}
+
+const Page: FC<Props> = ({ code }) => {
   return (
     <MyLayoutUser title={code} desc={`detail ${code}`}>
       <DetailStock />
