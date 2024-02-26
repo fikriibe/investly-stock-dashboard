@@ -121,7 +121,7 @@ const DetailStock = () => {
             <Popover
               ref={refAi}
               content={
-                <div className="bg-neutral-700 p-3 rounded-md w-[384px] mt-2">
+                <div className="bg-neutral-700 p-3 rounded-md w-[384px] max-w-[98vw] mt-2">
                   <MyText>
                     Analisis saham BBNI mengungkap beberapa poin kunci:
                   </MyText>
