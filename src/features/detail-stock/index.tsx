@@ -12,7 +12,7 @@ import {
 import { shortMonth } from "@utils/dateFormat";
 import { getTwColor } from "@utils/color";
 import Popover, { PopoverHandler } from "@components/molecules/popover";
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
 const OverviewSection = dynamic(() => import("./sections/overview"));
@@ -21,6 +21,7 @@ const CompareSection = dynamic(() => import("./sections/compare"));
 
 const DetailStock = () => {
   const { query } = useRouter();
+  const [getSummary, setGetSummary] = useState(false);
   const code = query?.code as string;
   const refAi = useRef<PopoverHandler>(null);
   const { data: response } = stockService.price.query(
@@ -38,12 +39,16 @@ const DetailStock = () => {
   const { stock, update_at, price, market_cap, sector, change_percentage } =
     response?.data ?? {};
 
+  const { data, isLoading } = stockService.financialSummary.query(
+    { code },
+    { enabled: !!code && getSummary }
+  );
   const copyAISumarize = useCallback(() => {
     navigator.clipboard
-      .writeText("Analisis saham BBNI mengungkap beberapa poin kunci:")
+      .writeText(data?.data.summary ?? "")
       .then(() => toast.success("Copied to clipboard"))
       .catch(() => toast.error("Copy failed. Please try again."));
-  }, []);
+  }, [data?.data.summary]);
 
   return (
     <div className="max-w-1232 mx-auto px-4">
@@ -122,39 +127,16 @@ const DetailStock = () => {
               ref={refAi}
               content={
                 <div className="bg-neutral-700 p-3 rounded-md w-[384px] max-w-[98vw] mt-2">
-                  <MyText>
-                    Analisis saham BBNI mengungkap beberapa poin kunci:
-                  </MyText>
-                  <MyText>
-                    Pertumbuhan: Pendapatan dan pendapatan bersih BBNI mengalami
-                    peningkatan signifikan dalam beberapa tahun terakhir.
-                  </MyText>
-                  <MyText>
-                    How well the company Profitabilitas: Margi Laba Kotor (GPM)
-                    di atas 30%, Rasio Laba Operasional (OPM) di atas 10%, dan
-                    Return on Assets (ROA) melebihi 6% menunjukkan efisiensi
-                    operasional dan manajemen yang baik.
-                  </MyText>
-                  <MyText>
-                    How well the company Likuiditas: Rasio Lancar, Rasio Cepat,
-                    dan Rasio Kas di atas ambang batas yang memadai menunjukkan
-                    likuiditas yang kuat.
-                  </MyText>
-                  <MyText>
-                    How well the company Kelayakan Keuangan: Rasio Hutang
-                    terhadap Aset dan Rasio Hutang terhadap Ekuitas BBNI yang
-                    rendah menandakan ketergantungan yang lebih sedikit pada
-                    hutang dan keberlanjutan keuangan yang baik.
-                  </MyText>
-                  <MyText>
-                    How well the company Valuasi: Rasio P/E, P/BV, dan EV/EBITDA
-                    yang rendah menunjukkan potensi penilaian rendah dan saham
-                    yang menarik.
-                  </MyText>
-                  <MyText>
-                    Saham BBNI menunjukkan pertumbuhan, profitabilitas,
-                    likuiditas, kelayakan keuangan, dan valuasi yang menarik.
-                  </MyText>
+                  {data && <MyText>{data.data.summary}</MyText>}
+                  {isLoading && (
+                    <div className="animate-pulse">
+                      <div className="h-4 w-[70%] mb-4 bg-neutral-500 rounded-sm" />
+                      <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
+                      <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
+                      <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
+                      <div className="h-4 w-[80%] mb-2 bg-neutral-500 rounded-sm" />
+                    </div>
+                  )}
 
                   <div className="flex justify-end">
                     <MyButton
@@ -177,7 +159,10 @@ const DetailStock = () => {
               <MyButton
                 variant="teriary"
                 size="small"
-                onClick={() => refAi.current?.toggle()}
+                onClick={() => {
+                  refAi.current?.toggle();
+                  setGetSummary(true);
+                }}
               >
                 <MyIcon
                   name="light-bulb"
