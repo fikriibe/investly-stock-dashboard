@@ -71,6 +71,13 @@ function filterByNum<T extends Object>(key: keyof T) {
   };
 }
 
+function generateMeterFair(value: number) {
+  if ((value + 100) / 2 > 50) {
+    return "fair";
+  }
+  return "unfair";
+}
+
 const tableMarketView: Table<Dummy> = {
   title: "Market View",
   column: [
@@ -116,7 +123,9 @@ const tableMarketView: Table<Dummy> = {
       label: "Fair Value Label",
       renderCell: ({ fairPercentage }) => (
         <div className="relative">
-          <MyText variant="paragraph-sm">Fair</MyText>
+          <MyText variant="paragraph-sm" textClass="capitalize">
+            {generateMeterFair(fairPercentage)}
+          </MyText>
           <div
             className="text-white text-[10px]"
             style={{ marginLeft: `${(fairPercentage + 100) / 2}%` }}
@@ -128,7 +137,8 @@ const tableMarketView: Table<Dummy> = {
       ),
       search: {
         placeholder: "abc",
-        onFilter: () => true,
+        onFilter: (q, { fairPercentage }) =>
+          generateMeterFair(fairPercentage).includes(q.toLocaleLowerCase()),
       },
       minWidth: "224px",
     },

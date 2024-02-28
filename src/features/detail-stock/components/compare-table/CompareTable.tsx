@@ -63,20 +63,22 @@ function CompareTable<T extends { id: string; name: string; code: string }>({
     {
       label: "add",
       renderHeader: () => (
-        <MyButton
-          isIcon
-          variant="primary"
-          color="primary"
-          size="x-small"
-          onClick={onAddMetrics}
-        >
-          <MyIcon
-            name="plus"
-            fill={getTwColor("neutral-700")}
-            width={12}
-            height={12}
-          />
-        </MyButton>
+        <div className="h-full flex pb-4 items-end">
+          <MyButton
+            isIcon
+            variant="primary"
+            color="primary"
+            size="x-small"
+            onClick={onAddMetrics}
+          >
+            <MyIcon
+              name="plus"
+              fill={getTwColor("neutral-700")}
+              width={12}
+              height={12}
+            />
+          </MyButton>
+        </div>
       ),
       width: "48px",
     },
@@ -131,7 +133,10 @@ function CompareTable<T extends { id: string; name: string; code: string }>({
           <Header>
             <HeaderRow>
               {columnShowed.map(({ label, renderHeader, search }, index) => (
-                <HeaderCell key={`header-${label}`}>
+                <HeaderCell
+                  key={`header-${label}`}
+                  className="[&>div]:h-full [&>div]:place-items-center [&>div]:grid "
+                >
                   {renderHeader?.({ label }) ?? (
                     <div>
                       <MyText variant="paragraph-sm" color="text-neutral-500">
