@@ -14,6 +14,7 @@ import { getTwColor } from "@utils/color";
 import Popover, { PopoverHandler } from "@components/molecules/popover";
 import { useCallback, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import TextTyping from "./components/text-typing";
 
 const OverviewSection = dynamic(() => import("./sections/overview"));
 const FinancialSection = dynamic(() => import("./sections/financial"));
@@ -126,8 +127,8 @@ const DetailStock = () => {
             <Popover
               ref={refAi}
               content={
-                <div className="bg-neutral-700 p-3 rounded-md w-[384px] max-w-[98vw] mt-2">
-                  {data && <MyText>{data.data.summary}</MyText>}
+                <div className="bg-neutral-700 p-3 rounded-md w-[384px] max-w-[98vw] max-h-[600px] overflow-auto mt-2">
+                  {data && <TextTyping text={data.data.summary} />}
                   {isLoading && (
                     <div className="animate-pulse">
                       <div className="h-4 w-[70%] mb-4 bg-neutral-500 rounded-sm" />
