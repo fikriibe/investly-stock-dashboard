@@ -18,6 +18,7 @@ import CompareAddViewModal, {
   CompareAddViewModalHandler,
 } from "@features/detail-stock/components/compare-add-view-modal";
 import { MetricModalHandler } from "@features/detail-stock/components/metrics-modal/MetricsModal";
+import { toast } from "react-toastify";
 
 //#region dummy
 export type Dummy = {
@@ -420,6 +421,10 @@ const CompareSection = () => {
   const onClickEmiten = useCallback(
     (emiten: StockType.StockList.IndexItem) => {
       setEmiten((prev) => {
+        if (prev.length >= 10) {
+          toast.error("Asset Max. 10");
+          return prev;
+        }
         if (prev.find((item) => item.code == emiten.code)) {
           return prev;
         }
