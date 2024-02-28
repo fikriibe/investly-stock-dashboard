@@ -19,7 +19,7 @@ const TextTyping: FC<Props> = ({ text }) => {
         }
         return prevText + text[currentIndex++];
       });
-    }, 30);
+    }, 10);
 
     return () => clearInterval(intervalId);
   }, [text]);
