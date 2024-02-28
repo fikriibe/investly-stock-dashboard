@@ -123,4 +123,12 @@ export class StockService extends HttpBaseClient {
     }: StockType.Comparison.RequestSave): Promise<StockType.Comparison.Response> =>
       this.put(`/${code}/comparison-preference`, { comparisons })
   );
+
+  financialSummary = this.withQuery(
+    "stock/financial-summary",
+    ({
+      code,
+    }: StockType.FinancialSummary.Request): Promise<StockType.FinancialSummary.Response> =>
+      this.get(`/${code}/financial/summary`)
+  );
 }

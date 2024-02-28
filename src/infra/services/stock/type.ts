@@ -574,4 +574,13 @@ export namespace StockType {
       comparisons: string[];
     };
   }
+
+  export namespace FinancialSummary {
+    export type Request = {
+      code: string;
+    };
+    export type Response = InvestlyApiResponse<
+      Record<"code" | "summary", string>
+    >;
+  }
 }
