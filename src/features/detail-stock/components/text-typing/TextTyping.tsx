@@ -24,7 +24,14 @@ const TextTyping: FC<Props> = ({ text }) => {
     return () => clearInterval(intervalId);
   }, [text]);
 
-  return <MyText>{displayText}</MyText>;
+  return (
+    <pre
+      className="font-inter text-white font-normal leading-5 text-sm"
+      style={{ textWrap: "pretty" }}
+    >
+      {displayText}
+    </pre>
+  );
 };
 
 export default TextTyping;
