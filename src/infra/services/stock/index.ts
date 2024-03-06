@@ -25,6 +25,15 @@ export class StockService extends HttpBaseClient {
       this.get(`/${code}/financial`, { params })
   );
 
+  financialV2 = this.withQuery(
+    "stock/financialV2",
+    ({
+      code,
+      ...params
+    }: StockType.FinancialV2.Request): Promise<StockType.FinancialV2.Response> =>
+      this.get(`/${code}/financial`, { params })
+  );
+
   topGainerLoser = this.withQuery(
     "stock/top-gainers-losers",
     (
