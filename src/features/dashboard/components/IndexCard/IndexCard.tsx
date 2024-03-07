@@ -22,7 +22,9 @@ const IndexCard: FC<IndexCardProp> = ({
   onDelete,
 }) => {
   const timeSeries = useMemo(() => {
-    return chart?.map((item) => [item.date, item.price]);
+    return chart
+      ?.map((item) => [item.date, item.price])
+      .filter((item) => item[1]);
   }, [chart]);
 
   const options = useMemo(() => {
