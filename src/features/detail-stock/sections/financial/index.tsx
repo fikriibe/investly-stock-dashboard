@@ -1,15 +1,19 @@
+import { MyFilter } from "@components/atoms";
 import { MyTabs } from "@components/molecules";
 import { MyTableColumn } from "@components/molecules/table";
+import { ExportButton } from "@features/detail-stock/components/export-button";
+import FinancialCaptureResult from "@features/detail-stock/components/financial-capture-result";
 import FinancialCompareChart from "@features/detail-stock/components/financial-compare-chart";
 import FinancialSearchRow from "@features/detail-stock/components/financial-search-row";
 import FinancialTable from "@features/detail-stock/components/financial-table";
 import useFinanceFilter from "@features/detail-stock/hooks/useFinanceFilter";
 import { stockService } from "@infra/services";
+import { StockType } from "@infra/services/stock/type";
 import { Typograhpy } from "@utils/contants";
 import { getMoment, shortMonth } from "@utils/dateFormat";
-import { formatNumberShort, monetaryUnitFormat } from "@utils/string";
+import { monetaryUnitFormat } from "@utils/string";
 import { useRouter } from "next/router";
-import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import {
   EnumTab,
   FinancialAssetTableRow,
@@ -21,10 +25,6 @@ import {
 import useStockFinanceCompare, {
   UseStockFinanceComparePayload,
 } from "./useCompare";
-import FinancialCaptureResult from "@features/detail-stock/components/financial-capture-result";
-import { ExportButton } from "@features/detail-stock/components/export-button";
-import { MyFilter } from "@components/atoms";
-import { StockType } from "@infra/services/stock/type";
 
 const FinancialSection = ({
   stock,
@@ -35,7 +35,7 @@ const FinancialSection = ({
   const [showCapture, setShowCapture] = useState(false);
   const [activeTab, setActiveTab] = useState<TableName>("income");
   const { state: filter, withTab } = useFinanceFilter();
-  const { data: response } = stockService.financialAsset.query(
+  const { data: response } = stockService.financialV2.query(
     {
       code: String(query.code).toUpperCase(),
       period: filter.period,
@@ -72,7 +72,7 @@ const FinancialSection = ({
           <span
             className={`${Typograhpy[item.variant || "paragraph-md"]} ${
               item.isCanSelect ? "can-select" : ""
-            } dark:text-white`}
+            } ${item.textIndent ? "ml-5" : ""} dark:text-white`}
           >
             {typeof cellValue === "number"
               ? item.formatter?.(cellValue) ?? formatter(cellValue)
