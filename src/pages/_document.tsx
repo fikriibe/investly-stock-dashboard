@@ -17,8 +17,7 @@ export default class CustomDocument extends Document {
     return (
       <Html className="dark">
         <Head>
-          {/* TODO: CHANGE TO REAL ICON */}
-          <link href="/next.svg" rel="icon" sizes="32x32" />
+          <link href="/logo-square.svg" rel="icon" sizes="32x32" />
         </Head>
         <body dir={dir} className="dark:bg-surface">
           <Main />
