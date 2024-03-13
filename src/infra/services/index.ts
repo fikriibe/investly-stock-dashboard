@@ -21,7 +21,6 @@ const watchListService = new WatchlistService({
 
 const stockService = new StockService({
   authService,
-  baseUrl: "/v1/stock",
 });
 
 export {
