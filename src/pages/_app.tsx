@@ -1,10 +1,9 @@
-import { MyLayoutUser } from "@components/template";
 import { useAuthStore } from "@infra/libs/storage/localTemp/store/AuthStore";
 import { QueryProvider } from "@infra/queries";
 import { authService } from "@infra/services";
 import { AppProps } from "next/app";
 import { useRouter } from "next/router";
-import { FC, Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { FC, Suspense, useEffect, useLayoutEffect } from "react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PUBLIC_ROUTES, ROUTES } from "src/routes";
@@ -42,24 +41,14 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
 
   return (
     <>
-      {isLogin && pathname !== ROUTES.VERIFY_EMAIL ? (
-        <MyLayoutUser {...pageProps}>
-          <Component {...pageProps} />
-        </MyLayoutUser>
-      ) : (
-        <>
-          <Component {...pageProps} />
-        </>
-      )}
+      <Component {...pageProps} />
       <ToastContainer autoClose={2000} />
     </>
   );
 };
 
 const App: FC<AppProps> = function (props): JSX.Element {
-  const [showChild, setShowChild] = useState(false);
   useEffect(() => {
-    setShowChild(true);
     //TODO: ACTIVATE WHEN THERES WHITE THEME
     // if (
     //   storage.get("THEME") === "dark" ||
@@ -72,10 +61,6 @@ const App: FC<AppProps> = function (props): JSX.Element {
     // }
     document.documentElement.classList.add("dark");
   }, []);
-
-  if (typeof window === "undefined" || !showChild) {
-    return <></>;
-  }
 
   return (
     <Suspense

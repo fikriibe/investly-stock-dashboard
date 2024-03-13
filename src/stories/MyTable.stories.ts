@@ -1,4 +1,4 @@
-import { MyTable } from "@components/molecules";
+import MyTable from "@components/molecules/table";
 import { Meta, StoryObj } from "@storybook/react";
 import { action } from "@storybook/addon-actions";
 import "../styles/globals.css";

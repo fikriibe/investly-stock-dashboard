@@ -1,5 +1,5 @@
-import { MyBreadCrumbs } from "@components/molecules"
-import type { Meta, StoryObj } from "@storybook/react"
+import { MyBreadCrumbs } from "@components/molecules";
+import type { Meta, StoryObj } from "@storybook/react";
 
 const meta = {
   title: "Components/Molecules/MyBreadCrumbs",
@@ -9,13 +9,18 @@ const meta = {
   },
   tags: ["autodocs"],
   argTypes: {},
-} satisfies Meta<typeof MyBreadCrumbs>
+} satisfies Meta<typeof MyBreadCrumbs>;
 
-export default meta
-type Story = StoryObj<typeof meta>
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    paths: "/news",
+    breadcrumbs: [
+      {
+        title: "News",
+        path: "#",
+      },
+    ],
   },
-}
+};

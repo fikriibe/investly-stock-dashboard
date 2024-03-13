@@ -25,4 +25,12 @@ export namespace UserAccountServiceType {
   export namespace ResendVerification {
     export type Response = InvestlyApiResponse;
   }
+
+  export namespace Profile {
+    export type Response = InvestlyApiResponse<{
+      id: string;
+      name: string;
+      email: string;
+    }>;
+  }
 }

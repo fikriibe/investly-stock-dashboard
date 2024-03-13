@@ -1,27 +1,74 @@
-import { useMemo, useState, useCallback } from "react";
-export default function usePopupIndex() {
+import { stockService } from "@infra/services";
+import { useMemo, useState, useCallback, useEffect } from "react";
+import { toast } from "react-toastify";
+import useWatchlist from "./useWatchlist";
+import { useQueryClient } from "@tanstack/react-query";
+import { API_URL } from "@infra/config";
+import { WatchlistServiceType } from "@infra/services/watchlist/type";
+export default function usePopupIndex({
+  closePopup,
+}: {
+  closePopup?: () => void;
+}) {
   const [selectedIndex, setSelectedIndex] = useState<string[]>([]);
-  const saveAddedIndex = useCallback(() => {
-    //TODO: CALL API SAVE INDEX
-    console.log(selectedIndex);
-  }, [selectedIndex]);
+  const [keyword, setKeyword] = useState<string>();
+  const queryClient = useQueryClient();
+  const currentList =
+    queryClient.getQueryData<WatchlistServiceType.WatchList.Response>([
+      `Q_${API_URL}_watch-list`,
+      {},
+    ]);
+
+  const onSuccess = () => {
+    setKeyword("");
+    setSelectedIndex([]);
+  };
+
+  const { addOrRemoveIndex, loadingSaveWatchlist } = useWatchlist(
+    onSuccess,
+    closePopup
+  );
+
+  const saveAddedIndex = () => {
+    addOrRemoveIndex(selectedIndex[0], "add");
+  };
+
+  const {
+    refetch: searchIndex,
+    data: searchIndexResult,
+    isFetching,
+  } = stockService.stockList.query(
+    { q: keyword, type: "INDEX" },
+    { enabled: false }
+  );
 
   const getStateSelected = useCallback(
-    (id: string) => {
-      return selectedIndex.includes(id);
+    (code: string) => {
+      return selectedIndex.includes(code);
     },
     [selectedIndex]
   );
 
   const actionItemIndex = useCallback(
-    (id: string) => {
-      if (getStateSelected(id)) {
-        setSelectedIndex((prev) => prev.filter((item) => item !== id));
+    (code: string) => {
+      if (getStateSelected(code)) {
+        setSelectedIndex((prev) => prev.filter((item) => item !== code));
         return;
       }
-      setSelectedIndex((prev) => [...prev, id]);
+      if (currentList?.data.find((item) => item?.code === code)) {
+        toast.info("Already added to watchlist");
+        return;
+      }
+      setSelectedIndex((prev) => {
+        //TODO: IF LATER CAN ADD MULTIPLE INDEX, REMOVE THIS CONDITION
+        if (prev.length === 1) {
+          toast.info("Can only choose one index at a time");
+          return prev;
+        }
+        return [...prev, code];
+      });
     },
-    [getStateSelected]
+    [currentList?.data, getStateSelected]
   );
 
   const isButtonSaveValid = useMemo(
@@ -29,10 +76,22 @@ export default function usePopupIndex() {
     [selectedIndex.length]
   );
 
+  useEffect(() => {
+    if (keyword) {
+      searchIndex();
+    }
+  }, [keyword, searchIndex]);
+
   return {
     isButtonSaveValid,
+    loadingSaveWatchlist,
+    isFetching,
     actionItemIndex,
+    searchIndexResult,
     saveAddedIndex,
     getStateSelected,
+    searchIndex,
+    setKeyword,
+    keyword,
   };
 }

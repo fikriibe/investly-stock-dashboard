@@ -6,6 +6,7 @@ import { debounce } from "lodash";
 import { Spinner } from "flowbite-react";
 import IndexAddItem from "./components/IndexAddItem";
 import { usePopupIndex } from "@features/dashboard/hooks";
+import { useClickOutside } from "src/hooks/useClickOutside";
 
 interface FormData {
   searchIndex: string;
@@ -13,27 +14,22 @@ interface FormData {
 
 interface PopupIndexProps {
   className?: string;
-  // TODO: CHANGE INDEXES TYPE
-  searchedIndexes?: any[];
-  isLoading?: boolean;
   onCancel?: () => void;
-  onDebounce?: (index: string) => void;
 }
 
-const PopupIndex: FC<PopupIndexProps> = ({
-  className,
-  isLoading,
-  searchedIndexes,
-  onCancel,
-  onDebounce,
-}) => {
+const PopupIndex: FC<PopupIndexProps> = ({ className, onCancel }) => {
   const {
     actionItemIndex,
     saveAddedIndex,
     getStateSelected,
     isButtonSaveValid,
-  } = usePopupIndex();
-
+    setKeyword,
+    searchIndexResult,
+    isFetching,
+    keyword,
+  } = usePopupIndex({
+    closePopup: onCancel,
+  });
   const {
     register,
     watch,
@@ -43,15 +39,21 @@ const PopupIndex: FC<PopupIndexProps> = ({
     defaultValues: { searchIndex: "" },
   });
 
+  const { componentRef } = useClickOutside(onCancel);
+
   const searchContent = useMemo(() => {
-    if (isLoading) {
-      return <Spinner data-testid="spinner-button" color="success" size="md" />;
+    if (isFetching) {
+      return (
+        <div className="w-full items-center flex justify-center py-3">
+          <Spinner data-testid="spinner-button" color="purple" size="md" />;
+        </div>
+      );
     }
-    if (!!searchedIndexes?.length) {
+    if (!!searchIndexResult?.data.length) {
       return (
         <div className="flex flex-col gap-3 w-full border-b border-neutral-600 py-4">
-          {searchedIndexes?.map(({ name, code, id }, idx) => {
-            const isSelected = getStateSelected(id);
+          {searchIndexResult?.data.map(({ name, code, id }, idx) => {
+            const isSelected = getStateSelected(code);
             return (
               <IndexAddItem
                 key={idx}
@@ -66,23 +68,47 @@ const PopupIndex: FC<PopupIndexProps> = ({
         </div>
       );
     }
+    if (!searchIndexResult?.data.length && keyword && !isFetching) {
+      return (
+        <MyText
+          variant="special-md"
+          containerStyle="py-4 border-b border-neutral-600"
+        >
+          ⚠️ Index not found. Please check the name and try again.
+        </MyText>
+      );
+    }
     return <></>;
-  }, [isLoading, searchedIndexes, getStateSelected, actionItemIndex]);
+  }, [
+    isFetching,
+    searchIndexResult?.data,
+    keyword,
+    getStateSelected,
+    actionItemIndex,
+  ]);
+
+  const onReset = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    reset();
+  };
 
   useEffect(() => {
     const debouncedCb = debounce((formValue) => {
       if (formValue["searchIndex"]) {
-        onDebounce?.(formValue["searchIndex"]);
+        setKeyword(formValue["searchIndex"]);
+      } else {
+        setKeyword("");
       }
     }, 1000);
 
     const subscription = watch(debouncedCb);
 
     return () => subscription.unsubscribe();
-  }, [onDebounce, watch]);
+  }, [setKeyword, watch]);
 
   return (
     <div
+      ref={componentRef}
       className={`p-4 max-w-[372px] w-full h-fit rounded-xl bg-neutral-700 shadow-2xl drop-shadow-2xl ${className}`}
     >
       <MyText variant="heading-md" containerStyle="mb-3">
@@ -90,7 +116,7 @@ const PopupIndex: FC<PopupIndexProps> = ({
       </MyText>
       <MySearchInput
         placeholder="Search here"
-        onReset={() => reset()}
+        handleReset={onReset}
         {...register("searchIndex")}
         showReset={isDirty}
       />

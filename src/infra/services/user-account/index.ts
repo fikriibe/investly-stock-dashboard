@@ -29,4 +29,9 @@ export class UserAccountService extends HttpBaseClient {
     (): Promise<UserAccountServiceType.ResendVerification.Response> =>
       this.post("v1/email/resend")
   );
+  profile = this.withQuery(
+    "profile",
+    (): Promise<UserAccountServiceType.Profile.Response> =>
+      this.get("v1/profile")
+  );
 }

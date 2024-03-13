@@ -1,4 +1,5 @@
 import { MyButton, MyText } from "@components/atoms";
+import { HttpResponseError } from "@infra/libs/http-base-service";
 import { authService, userAccountService } from "@infra/services";
 import { useRouter } from "next/router";
 import { memo, useEffect } from "react";
@@ -6,8 +7,22 @@ import { toast } from "react-toastify";
 import { ROUTES } from "src/routes";
 
 const NeedVerification = () => {
+  const { data } = userAccountService.profile.query(
+    {},
+    {
+      staleTime: 30 * 60 * 1000,
+    }
+  );
   const { query, replace } = useRouter();
-  const { mutate, isLoading } = userAccountService.verification.mutation();
+  const { mutate, isLoading } = userAccountService.verification.mutation({
+    onError: (error) => {
+      const { response } = error as HttpResponseError<string>;
+      if (response?.data.messages === "email sudah diverifikasi") {
+        return;
+      }
+      toast.error(response?.data.messages ?? "");
+    },
+  });
   const resend = userAccountService.resend.mutation({
     onSuccess: ({ messages }) =>
       toast.success(messages || "Success resend email"),
@@ -39,7 +54,7 @@ const NeedVerification = () => {
         <MyText variant="paragraph-sm" color="text-neutral-100">
           You’re almost there! We sent an email to <br />
           {/* TODO: dynamic email */}
-          <strong>syauqi@abc.com</strong>
+          <strong>{data?.data.email ?? "your email"}</strong>
         </MyText>
         <MyText variant="paragraph-sm" color="text-neutral-100">
           Just click on the link in that email to complete your sign up. If you

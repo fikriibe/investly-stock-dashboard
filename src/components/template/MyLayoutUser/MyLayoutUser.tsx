@@ -1,19 +1,27 @@
-import { MyFooter, MyHeader } from "@components/organisms"
-import React, { FC } from "react"
+import { MyFooter, MyHeader } from "@components/organisms";
+import { userAccountService } from "@infra/services";
+import { FC } from "react";
+import { MyLayout, MyLayoutProps } from "../MyLayout";
 
-interface Props {
-  rootName?: string
-  children: React.ReactNode
+interface Props extends MyLayoutProps {
+  rootName?: string;
 }
 
-const MyLayout: FC<Props> = ({ children }) => {
+const MyLayoutUser: FC<Props> = ({ children, rootName, ...myLayoutProps }) => {
+  userAccountService.profile.query(
+    {},
+    {
+      staleTime: 30 * 60 * 1000,
+    }
+  );
+
   return (
-    <div>
+    <MyLayout {...myLayoutProps}>
       <MyHeader />
       <main className={`mx-auto`}>{children}</main>
       <MyFooter />
-    </div>
-  )
-}
+    </MyLayout>
+  );
+};
 
-export default MyLayout
+export default MyLayoutUser;

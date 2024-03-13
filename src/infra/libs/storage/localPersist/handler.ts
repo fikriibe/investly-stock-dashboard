@@ -17,13 +17,13 @@ export const storage = {
     if (!data) {
       return null;
     }
-    return AES.decrypt(data, `${key}-${ENCRIPT_STORE_KEY}`).toString(enc8);
+    return AES.decrypt(data, `${key}-${ENCRIPT_STORE_KEY}`)?.toString(enc8);
   },
   set: (key: keyof typeof LOCAL_PERSIST_KEY, value: string): void => {
     if (INTERNAL_STORAGE) {
       INTERNAL_STORAGE.setItem(
         LOCAL_PERSIST_KEY[key],
-        AES.encrypt(value, `${key}-${ENCRIPT_STORE_KEY}`).toString()
+        AES.encrypt(value, `${key}-${ENCRIPT_STORE_KEY}`)?.toString()
       );
     }
   },
@@ -47,7 +47,7 @@ export const setSessionData = (
 ) => {
   sessionStorage.setItem(
     LOCAL_PERSIST_KEY[key],
-    AES.encrypt(value, `${key}-${ENCRIPT_STORE_KEY}`).toString()
+    AES.encrypt(value, `${key}-${ENCRIPT_STORE_KEY}`)?.toString()
   );
 };
 
@@ -56,7 +56,7 @@ export const getSessionData = (key: keyof typeof LOCAL_PERSIST_KEY) => {
   if (!data) {
     return "";
   }
-  return AES.decrypt(data, `${key}-${ENCRIPT_STORE_KEY}`).toString(enc8);
+  return AES.decrypt(data, `${key}-${ENCRIPT_STORE_KEY}`)?.toString(enc8);
 };
 
 export const deleteSessionData = (key: keyof typeof LOCAL_PERSIST_KEY) =>

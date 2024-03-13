@@ -2,50 +2,46 @@ import React, { FC, useMemo, useCallback } from "react";
 import { MyIcon, MyText } from "@components/atoms";
 import { MyChart } from "@components/molecules/chart";
 import { config } from "./config";
-import { SeriesOptionsType } from "highcharts";
-import { TimeSeriesDataPoint } from "@type/general";
+import { WatchlistServiceType } from "@infra/services/watchlist/type";
+import { formatNumber, formatSymbolPercentage } from "@utils/string";
+import { getColorForValue } from "@utils/color";
 
-interface IndexCardProp {
+interface IndexCardProp extends WatchlistServiceType.IndexItem {
   containerStyle?: string;
-  timeSeries?: TimeSeriesDataPoint[];
-  name?: string;
-  price?: string;
-  priceMovement?: string;
-  id?: string;
-  onDelete?: (id: string) => void;
+  onDelete?: (id: string, type?: "add" | "remove") => void;
   // TODO: ADJUST TYPE WHEN API READY
 }
 
 const IndexCard: FC<IndexCardProp> = ({
   containerStyle,
-  timeSeries,
-  name = "USD to EUR",
-  price = 0,
-  priceMovement = 0,
-  id,
+  change = 0,
+  change_percentage = 0,
+  code,
+  chart,
+  price,
   onDelete,
 }) => {
+  const timeSeries = useMemo(() => {
+    return chart
+      ?.map((item) => [item.date, item.price])
+      .filter((item) => item[1]);
+  }, [chart]);
+
   const options = useMemo(() => {
+    const chartColor = change >= 0 ? "success-300" : "error-300";
+    const gradation = change >= 0 ? "success-700" : "error-700";
     return {
-      ...config,
-      series: [
-        {
-          type: "area",
-          name: "USD to EUR",
-          data: timeSeries,
-          color: "#8DE4C7",
-        },
-      ] as SeriesOptionsType[],
+      ...config(timeSeries, gradation, chartColor),
     };
-  }, [timeSeries]);
+  }, [change, timeSeries]);
 
   const handleDelete = useCallback(() => {
-    onDelete?.(id ?? "");
-  }, [id, onDelete]);
+    onDelete?.(code ?? "", "remove");
+  }, [code, onDelete]);
 
   return (
     <div
-      className={`w-[226px] justify-between transition-transform hover:-translate-y-1.5 hover:shadow-2xl hover:drop-shadow-2xl duration-300 ease-in-out relative flex flex-row border dark:border-neutral-600 bg-neutral-700 rounded-lg p-3 ${containerStyle}`}
+      className={`w-[226px] h-[88px] justify-between transition-transform hover:-translate-y-1.5 hover:shadow-2xl hover:drop-shadow-2xl duration-300 ease-in-out relative flex flex-row border dark:border-neutral-600 bg-neutral-700 rounded-lg p-3 ${containerStyle}`}
     >
       <button
         onClick={handleDelete}
@@ -54,17 +50,21 @@ const IndexCard: FC<IndexCardProp> = ({
         <MyIcon name="times" size={12} fill="neutral-400" />
       </button>
       <div>
-        <MyText variant="paragraph-md">{name}</MyText>
-        <MyText variant="heading-md">{price}</MyText>
-        <MyText variant="paragraph-md" color="text-success-300">
-          {priceMovement}
+        <MyText variant="paragraph-md">{code}</MyText>
+        <MyText variant="heading-md">{formatNumber(price)}</MyText>
+        <MyText variant="paragraph-md" color={getColorForValue(change)}>
+          {`${formatNumber(change)} (${formatSymbolPercentage(
+            change_percentage
+          )})`}
         </MyText>
       </div>
-      <MyChart
-        id="chart-index-card"
-        className="h-16 w-24 flex"
-        options={options}
-      />
+      <div className="absolute right-3">
+        <MyChart
+          id="chart-index-card"
+          className="h-16 w-20 flex"
+          options={options}
+        />
+      </div>
     </div>
   );
 };

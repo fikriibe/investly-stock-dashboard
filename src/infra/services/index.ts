@@ -1,9 +1,32 @@
 import { AuthService } from "@infra/libs/auth-services";
 import { storage } from "@infra/libs/storage/localPersist/handler";
 import { UserAccountService } from "./user-account";
+import { NewsService } from "./news";
+import { WatchlistService } from "./watchlist";
+import { StockService } from "./stock";
 
-export const authService = new AuthService(storage);
+const authService = new AuthService(storage);
 
-export const userAccountService = new UserAccountService({
+const userAccountService = new UserAccountService({
   authService,
 });
+
+const newsService = new NewsService({
+  authService,
+});
+
+const watchListService = new WatchlistService({
+  authService,
+});
+
+const stockService = new StockService({
+  authService,
+});
+
+export {
+  authService,
+  userAccountService,
+  newsService,
+  watchListService,
+  stockService,
+};

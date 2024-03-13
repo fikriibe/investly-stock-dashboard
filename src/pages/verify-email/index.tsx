@@ -1,16 +1,12 @@
-import { MyFooter } from "@components/organisms";
-import { MyLayout } from "@components/template";
+import { MyLayoutUser } from "@components/template";
 import VerifyEmail from "@features/verify-email";
 import React from "react";
 
 const Page = () => {
   return (
-    <MyLayout desc="Need Verification" title="Verification">
-      <div className="min-h-[100dvh] flex flex-col [&>:first-child]:flex-1">
-        <VerifyEmail />
-        <MyFooter />
-      </div>
-    </MyLayout>
+    <MyLayoutUser desc="Need Verification" title="Verification">
+      <VerifyEmail />
+    </MyLayoutUser>
   );
 };
 

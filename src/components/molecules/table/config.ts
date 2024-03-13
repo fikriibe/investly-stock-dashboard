@@ -1,12 +1,14 @@
 import { FC } from "react";
 
+export type MyTableAlignCell = "left" | "right" | "center";
+
 export interface MyTableColumn<T = any> {
   label: string;
   renderCell: FC<T>;
   width?: string;
   onSort?: (data: T[]) => T[] | unknown;
   pinLeft?: boolean;
-  align?: "left" | "right" | "center";
+  align?: MyTableAlignCell;
 }
 
 export function myTableCreateTemplate(columns: MyTableColumn[]) {
