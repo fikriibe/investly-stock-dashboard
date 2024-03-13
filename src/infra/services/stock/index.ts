@@ -7,13 +7,13 @@ export class StockService extends HttpBaseClient {
     (
       params: StockType.MarketOverview.Request
     ): Promise<StockType.MarketOverview.Response> =>
-      this.get("/market-overview", { params })
+      this.get("/v1/stock/market-overview", { params })
   );
 
   price = this.withQuery(
     "stock/price",
     ({ code }: StockType.Price.Request): Promise<StockType.Price.Response> =>
-      this.get(`/${code?.toUpperCase()}/price`)
+      this.get(`/v1/stock/${code?.toUpperCase()}/price`)
   );
 
   financialAsset = this.withQuery(
@@ -22,14 +22,24 @@ export class StockService extends HttpBaseClient {
       code,
       ...params
     }: StockType.FinancialAsset.Request): Promise<StockType.FinancialAsset.Response> =>
-      this.get(`/${code}/financial`, { params })
+      this.get(`/v1/stock/${code}/financial`, { params })
+  );
+
+  financialV2 = this.withQuery(
+    "stock/financialV2",
+    ({
+      code,
+      ...params
+    }: StockType.FinancialV2.Request): Promise<StockType.FinancialV2.Response> =>
+      this.get(`/v2/stock/${code}/financial`, { params })
   );
 
   topGainerLoser = this.withQuery(
     "stock/top-gainers-losers",
     (
       params: StockType.TopGainerLoser.Request
-    ): Promise<StockType.TopGainerLoser.Response> => this.get(`/${params}`)
+    ): Promise<StockType.TopGainerLoser.Response> =>
+      this.get(`/v1/stock/${params}`)
   );
 
   revenueDiagram = this.withQuery(
@@ -38,7 +48,7 @@ export class StockService extends HttpBaseClient {
       code,
       ...params
     }: StockType.RevenueDiagram.Request): Promise<StockType.RevenueDiagram.Response> =>
-      this.get(`/${code?.toUpperCase()}/revenue-diagram`, { params })
+      this.get(`/v1/stock/${code?.toUpperCase()}/revenue-diagram`, { params })
   );
 
   companyLeader = this.withQuery(
@@ -46,14 +56,14 @@ export class StockService extends HttpBaseClient {
     ({
       code,
     }: StockType.CompanyLeader.Request): Promise<StockType.CompanyLeader.Response> =>
-      this.get(`/${code}/company-leader`)
+      this.get(`/v1/stock/${code}/company-leader`)
   );
   profile = this.withQuery(
     "stock/profile",
     ({
       code,
     }: StockType.Profile.Request): Promise<StockType.Profile.Response> =>
-      this.get(`/${code}/profile`)
+      this.get(`/v1/stock/${code}/profile`)
   );
 
   chartSummary = this.withQuery(
@@ -61,7 +71,7 @@ export class StockService extends HttpBaseClient {
     ({
       code,
     }: StockType.ChartSummary.Request): Promise<StockType.ChartSummary.Response> =>
-      this.get(`/${code}/financial-summary`)
+      this.get(`/v1/stock/${code}/financial-summary`)
   );
 
   priceChart = this.withQuery(
@@ -70,7 +80,7 @@ export class StockService extends HttpBaseClient {
       code,
       ...params
     }: StockType.ChartPrice.Request): Promise<StockType.ChartPrice.Response> =>
-      this.get(`/${code}/chart`, { params })
+      this.get(`/v1/stock/${code}/chart`, { params })
   );
 
   stockList = this.withQuery(
@@ -78,7 +88,7 @@ export class StockService extends HttpBaseClient {
     (
       params: StockType.StockList.Request
     ): Promise<StockType.StockList.Response> => {
-      return this.get("", { params });
+      return this.get("/v1/stock", { params });
     }
   );
 
@@ -88,7 +98,7 @@ export class StockService extends HttpBaseClient {
       code,
       competitors,
     }: StockType.UpdateCompetitors.Request): Promise<StockType.UpdateCompetitors.Response> =>
-      this.put(`/${code}/competitor-preference`, { competitors })
+      this.put(`/v1/stock/${code}/competitor-preference`, { competitors })
   );
 
   consensusDetail = this.withQuery(
@@ -96,7 +106,7 @@ export class StockService extends HttpBaseClient {
     ({
       code,
     }: StockType.ConsensusDetail.Request): Promise<StockType.ConsensusDetail.Response> =>
-      this.get(`/${code}/consensus`)
+      this.get(`/v1/stock/${code}/consensus`)
   );
 
   consensusOverview = this.withQuery(
@@ -104,7 +114,7 @@ export class StockService extends HttpBaseClient {
     (
       params: StockType.ConsensusOverview.Request
     ): Promise<StockType.ConsensusOverview.Response> =>
-      this.get("/consensus-overview", { params })
+      this.get("/v1/stock/consensus-overview", { params })
   );
 
   comparison = this.withQuery(
@@ -112,7 +122,7 @@ export class StockService extends HttpBaseClient {
     ({
       code,
     }: StockType.Comparison.Request): Promise<StockType.Comparison.Response> =>
-      this.get(`/${code}/comparison-preference`)
+      this.get(`/v1/stock/${code}/comparison-preference`)
   );
 
   saveComparison = this.withQuery(
@@ -121,7 +131,7 @@ export class StockService extends HttpBaseClient {
       code,
       comparisons,
     }: StockType.Comparison.RequestSave): Promise<StockType.Comparison.Response> =>
-      this.put(`/${code}/comparison-preference`, { comparisons })
+      this.put(`/v1/stock/${code}/comparison-preference`, { comparisons })
   );
 
   financialSummary = this.withQuery(
@@ -129,6 +139,6 @@ export class StockService extends HttpBaseClient {
     ({
       code,
     }: StockType.FinancialSummary.Request): Promise<StockType.FinancialSummary.Response> =>
-      this.get(`/${code}/financial/summary`)
+      this.get(`/v1/stock/${code}/financial/summary`)
   );
 }

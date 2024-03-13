@@ -1,4 +1,3 @@
-import { MyText } from "@components/atoms";
 import React, { FC, useEffect, useState } from "react";
 
 type Props = {
