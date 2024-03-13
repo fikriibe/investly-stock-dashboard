@@ -429,6 +429,9 @@ export namespace StockType {
       unrealized_gain_or_loss: number;
       unusual_income_or_expense: number;
       variable_cost: number;
+
+      depreciation_and_amortization: number;
+      depreciation_and_amortization_growth: number;
     };
 
     export type BalanceSheet = {
@@ -538,6 +541,10 @@ export namespace StockType {
       reduction_of_long_term_debt: number;
       sale_of_fixed_assets_and_businesses: number;
       total_cash_dividends_paid: number;
+
+      change_in_working_capital: number;
+      change_in_working_capital_growth: number;
+      sales_maturities_of_investment: number;
     };
 
     export type Item = {

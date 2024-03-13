@@ -708,7 +708,7 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   },
   {
     period: "Funds from operations",
-    selector: (item) => item.cash_flow?.cash_from_operating_activities,
+    // selector: (item) => item.cash_flow?.cash_from_operating_activities,
     variant: "heading-sm",
   },
   // --->
@@ -720,7 +720,7 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   //  =====
   {
     period: "Depreciation & Amortization (cash flow)",
-    // selector: (item) => item.cash_flow.dep, not found
+    selector: (item) => item.income_statement?.depreciation_and_amortization,
     variant: "heading-sm",
   },
   // ---->
@@ -747,7 +747,7 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   // ====
   {
     period: "Change in working capital",
-    // selector: (item) => item.cash_flow.chain, NOT FOUND
+    selector: (item) => item.cash_flow?.change_in_working_capital,
     variant: "heading-sm",
   },
   {
@@ -781,7 +781,7 @@ const rowCashFlow: FinancialAssetTableRowTemplate[] = [
   {
     period: "Sale/maturity of investments",
     textIndent: true,
-    // selector: (item) => item.cash_flow.sale, NOT FOUND
+    selector: (item) => item.cash_flow?.sales_maturities_of_investment,
   },
   {
     period: "Purchase of investments",
