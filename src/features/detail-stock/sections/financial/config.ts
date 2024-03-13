@@ -275,7 +275,7 @@ const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   // NULL VALUE
   {
     period: "Depreciation",
-    selector: () => "-",
+    selector: (item) => item.income_statement?.depreciation ?? "-",
     variant: "heading-sm",
   },
 ];

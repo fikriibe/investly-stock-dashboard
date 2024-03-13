@@ -432,6 +432,7 @@ export namespace StockType {
 
       depreciation_and_amortization: number;
       depreciation_and_amortization_growth: number;
+      depreciation: number;
     };
 
     export type BalanceSheet = {
