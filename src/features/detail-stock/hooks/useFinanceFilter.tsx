@@ -2,7 +2,7 @@ import React, { useCallback, useReducer } from "react";
 import { StockType } from "@infra/services/stock/type";
 import FinancialSelect from "../components/select";
 
-type Periode = StockType.FinancialAsset.Request["period"];
+type Periode = StockType.FinancialV2.Request["period"];
 type Currency = "IDR" | "USD";
 type MonetaryUnit = "million" | "billion" | "thousands" | "ones";
 type Selections<T> = {
@@ -12,7 +12,7 @@ type Selections<T> = {
 
 type FilterState = {
   period: Periode;
-  timeframe: StockType.FinancialAsset.TimeFrame;
+  timeframe: StockType.FinancialV2.TimeFrame;
   monetaryUnit: MonetaryUnit;
   currency: Currency;
 };
@@ -38,29 +38,28 @@ export const periodeOptions: Selections<Periode>[] = [
   },
 ];
 
-export const timeFrameOptions: Selections<StockType.FinancialAsset.TimeFrame>[] =
-  [
-    {
-      value: "1Y",
-      label: "1 Years",
-    },
-    {
-      value: "3Y",
-      label: "3 Years",
-    },
-    {
-      value: "5Y",
-      label: "5 Years",
-    },
-    {
-      value: "10Y",
-      label: "10 Years",
-    },
-    {
-      value: "ALL",
-      label: "All",
-    },
-  ];
+export const timeFrameOptions: Selections<StockType.FinancialV2.TimeFrame>[] = [
+  {
+    value: "1Y",
+    label: "1 Years",
+  },
+  {
+    value: "3Y",
+    label: "3 Years",
+  },
+  {
+    value: "5Y",
+    label: "5 Years",
+  },
+  {
+    value: "10Y",
+    label: "10 Years",
+  },
+  {
+    value: "ALL",
+    label: "All",
+  },
+];
 
 export const currencyOptions: Selections<Currency>[] = [
   { value: "IDR", label: "IDR" },
@@ -86,7 +85,7 @@ function reducer(state: FilterState, action: Action): FilterState {
     case "CHANGE_TIMEFRAME":
       return {
         ...state,
-        timeframe: action.payload as StockType.FinancialAsset.TimeFrame,
+        timeframe: action.payload as StockType.FinancialV2.TimeFrame,
       };
     case "CHANGE_MONETARY_UNIT":
       return {
@@ -122,7 +121,7 @@ export default function useFinanceFilter() {
   }, []);
 
   const onChangeTimeframe = useCallback(
-    (timeframe: StockType.FinancialAsset.TimeFrame) => {
+    (timeframe: StockType.FinancialV2.TimeFrame) => {
       dispatch({ type: "CHANGE_TIMEFRAME", payload: timeframe });
     },
     []

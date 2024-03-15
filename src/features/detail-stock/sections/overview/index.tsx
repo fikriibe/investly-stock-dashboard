@@ -74,8 +74,8 @@ const OverviewSection = () => {
     isLoading: historyFinancialLoading,
     refetch: refetchFinancialHistory,
     dataUpdatedAt: historyFinancialUpdatedAt,
-  } = stockService.financialAsset.query(
-    { code, period: "annual", timeframe: "10Y" },
+  } = stockService.financialV2.query(
+    { code, period: "annual", timeframe: "10Y", currency: "IDR" },
     { enabled: !!query.code }
   );
 

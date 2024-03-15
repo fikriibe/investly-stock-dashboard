@@ -180,14 +180,14 @@ const FinancialSection = ({
             title: "Balance Sheet",
             children: withTab(renderTable("balance")),
           },
-          {
-            title: "Cash Flow Statement",
-            children: withTab(renderTable("cashflow")),
-          },
-          {
-            title: "Financial Ratios",
-            children: withTab(renderTable("ratio")),
-          },
+          // {
+          //   title: "Cash Flow Statement",
+          //   children: withTab(renderTable("cashflow")),
+          // },
+          // {
+          //   title: "Financial Ratios",
+          //   children: withTab(renderTable("ratio")),
+          // },
         ]}
       />
     </div>
