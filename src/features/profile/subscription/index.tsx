@@ -5,7 +5,7 @@ import { formatNumber } from "@utils/string";
 import { useMemo } from "react";
 
 const Subscription = () => {
-  const { data } = userAccountService.profile.query({}, { enabled: false });
+  const { data } = userAccountService.profile.query({});
   const sub = data?.data.subscription;
 
   const displayPrice = useMemo(() => {
