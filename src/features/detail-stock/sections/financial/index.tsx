@@ -25,6 +25,7 @@ import {
 import useStockFinanceCompare, {
   UseStockFinanceComparePayload,
 } from "./useCompare";
+import { withPremiumContent } from "@components/template/premium-content";
 
 const FinancialSection = ({
   stock,
@@ -194,4 +195,4 @@ const FinancialSection = ({
   );
 };
 
-export default memo(FinancialSection);
+export default memo(withPremiumContent(FinancialSection));

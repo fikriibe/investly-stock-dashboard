@@ -1,10 +1,11 @@
 import { MyButton, MyIcon, MyText } from "@components/atoms";
 import { MyChart } from "@components/molecules";
+import { withPremiumContent } from "@components/template/premium-content";
 import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
 import { StockType } from "@infra/services/stock/type";
 import { getTwColor } from "@utils/color";
-import { formatNumber, formatNumberShort } from "@utils/string";
+import { formatNumberShort } from "@utils/string";
 import Highcharts from "highcharts";
 import Sankey from "highcharts/modules/sankey";
 import { useRouter } from "next/router";
@@ -226,4 +227,4 @@ function getNodes(
 }
 //#endregion
 
-export default RevenueChart;
+export default withPremiumContent(RevenueChart);

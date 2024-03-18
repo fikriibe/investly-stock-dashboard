@@ -4,6 +4,7 @@ import MyTable from "@components/molecules/table";
 import { analysisColumn } from "./config";
 import { MyEmptyList } from "@components/molecules";
 import { StockType } from "@infra/services/stock/type";
+import { withPremiumContent } from "@components/template/premium-content";
 
 type AnalysisRatingProps = {
   consensus?: StockType.ConsensusDetail.Response["data"];
@@ -137,4 +138,4 @@ const AnalysisCountBar: FC<AnalysisCountBarProps> = ({
 
 //#endregion
 
-export default AnalysisRatings;
+export default withPremiumContent(AnalysisRatings);
