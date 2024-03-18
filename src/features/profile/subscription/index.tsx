@@ -82,7 +82,9 @@ const Subscription = () => {
                   Whoops, you don’t have any subsription yet!.
                   <br /> Thanks for your patience!
                 </MyText>
-                <MyButton size="small">See Our Plan</MyButton>
+                <MyButton size="small" href="/plan">
+                  See Our Plan
+                </MyButton>
               </div>
             ),
           },
