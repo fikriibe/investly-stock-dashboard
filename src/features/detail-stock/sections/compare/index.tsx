@@ -1,6 +1,6 @@
 import { MySearchInput, MyTabs } from "@components/molecules";
 import EmitenTags from "@features/detail-stock/components/emiten-tags";
-import React, { FC, useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { chartColor, getColorForValue, getTwColor } from "@utils/color";
 import useCompare from "@features/detail-stock/hooks/useCompare";
 import { MyButton, MyIcon, MyText } from "@components/atoms";
