@@ -7,10 +7,12 @@ import { ListGroup } from "flowbite-react";
 import { debounce } from "lodash";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import React, { useCallback, useMemo, useState } from "react";
 import { useClickOutside } from "src/hooks/useClickOutside";
 
 const MyHeader = () => {
+  const { push } = useRouter();
   const [showDropdown, setShowDropdown] = useState(false);
   const { logout } = localTemp.useAuthStore();
   const [focus, setFocus] = useState(false);
@@ -26,6 +28,8 @@ const MyHeader = () => {
   });
 
   const getData = useMemo(() => debounce(mutate, 300), [mutate]);
+
+  const gotoSubs = () => push("/profile/subscription");
 
   const onSearch = useCallback(
     (value: string) => {
@@ -136,6 +140,9 @@ const MyHeader = () => {
               "h-fit absolute w-40 flex flex-col bg-neutral-700 shadow-2xl rounded-lg right-0 top-6"
             }
           >
+            <button onClick={gotoSubs}>
+              <MyText containerStyle="px-4 py-4 text-left">My Account</MyText>
+            </button>
             <button onClick={logout}>
               <MyText containerStyle="px-4 py-4 text-left">Logout</MyText>
             </button>

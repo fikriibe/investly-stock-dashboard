@@ -27,10 +27,26 @@ export namespace UserAccountServiceType {
   }
 
   export namespace Profile {
+    export type Subscription = {
+      is_active: boolean;
+      period: "YEARLY" | "MONTHLY";
+      start_date: string;
+      end_date: string;
+      plan: {
+        code: string;
+        name: string;
+        description: string;
+        benefit: null;
+        monthly_price: number;
+        yearly_price: number;
+      };
+    };
+
     export type Response = InvestlyApiResponse<{
       id: string;
       name: string;
       email: string;
+      subscription: Subscription | null;
     }>;
   }
 }
