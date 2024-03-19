@@ -6,6 +6,7 @@ import { MyFilter } from "./MyFilter";
 import { MyBadge } from "./MyBadge";
 import { MyDivider } from "./MyDivider";
 import { MyCheckbox } from "./MyCheckbox";
+import { MyGoogleButton } from "./MyGoogleButton";
 import { MyToggle } from "./MyToggle";
 export * from "./MyTextInput";
 export * from "./MyButton";
@@ -18,5 +19,6 @@ export {
   MyBadge,
   MyDivider,
   MyCheckbox,
+  MyGoogleButton,
   MyToggle,
 };
