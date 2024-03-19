@@ -22,57 +22,61 @@ type AnalysisCountBarProps = {
   isLoading?: boolean;
 };
 
-const AnalysisRatings: FC<AnalysisRatingProps> = ({
-  consensus,
-  isLoading,
-  isError,
-  onRefresh,
-}) => {
-  const resolveData = useMemo(() => {
-    if (isLoading) {
-      return new Array(3).fill("")?.map((_item, id) => ({ id } as any));
-    }
-    if (!!consensus?.consensus.length) {
-      return consensus?.consensus.map(
-        ({ code, initial_price, created_at, ...item }) => ({ ...item })
-      );
-    }
-    return [];
-  }, [consensus?.consensus, isLoading]);
+const AnalysisRatings = withPremiumContent<AnalysisRatingProps>(
+  ({ consensus, isLoading, isError, onRefresh, isPremium, LockComponent }) => {
+    const resolveData = useMemo(() => {
+      if (isLoading) {
+        return new Array(3).fill("")?.map((_item, id) => ({ id } as any));
+      }
+      if (!!consensus?.consensus.length) {
+        return consensus?.consensus.map(
+          ({ code, initial_price, created_at, ...item }) => ({ ...item })
+        );
+      }
+      return [];
+    }, [consensus?.consensus, isLoading]);
 
-  return (
-    <div className="border border-neutral-600 rounded-[12px] w-1/2 overflow-hidden">
-      {isError || !resolveData?.length ? (
-        <div className="flex items-center justify-center h-[400px]">
-          <MyEmptyList onRefresh={onRefresh} />
-        </div>
-      ) : (
-        <>
-          <div className="p-4 border-b border-neutral-700">
-            <MyText variant="heading-md" containerStyle="mb-4">
-              Analyst ratings
-            </MyText>
-            <AnalysisCountBar
-              totalData={consensus?.consensus.length ?? 0}
-              buyAmount={consensus?.action?.buy.total}
-              sellAmount={consensus?.action?.sell?.total}
-              buyPercentage={consensus?.action?.buy?.percentage}
-              sellPercentage={consensus?.action?.sell?.percentage}
-              isLoading={isLoading}
-            />
+    return (
+      <div className="border border-neutral-600 rounded-[12px] w-1/2 overflow-hidden">
+        {isError || !resolveData?.length ? (
+          <div className="flex items-center justify-center h-[400px]">
+            <MyEmptyList onRefresh={onRefresh} />
           </div>
-          <div className="h-[300px] overflow-y-auto">
-            <MyTable
-              data={resolveData}
-              columns={analysisColumn}
-              isLoading={isLoading}
-            />
-          </div>
-        </>
-      )}
-    </div>
-  );
-};
+        ) : (
+          <>
+            <div className="p-4 border-b border-neutral-700">
+              <MyText variant="heading-md" containerStyle="mb-4">
+                Analyst ratings
+              </MyText>
+              {isPremium && (
+                <AnalysisCountBar
+                  totalData={consensus?.consensus.length ?? 0}
+                  buyAmount={consensus?.action?.buy.total}
+                  sellAmount={consensus?.action?.sell?.total}
+                  buyPercentage={consensus?.action?.buy?.percentage}
+                  sellPercentage={consensus?.action?.sell?.percentage}
+                  isLoading={isLoading}
+                />
+              )}
+            </div>
+            <div className="h-[300px] overflow-y-auto">
+              {isPremium ? (
+                <MyTable
+                  data={resolveData}
+                  columns={analysisColumn}
+                  isLoading={isLoading}
+                />
+              ) : (
+                <LockComponent />
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    );
+  },
+  true
+);
 
 //#region CHILD COMPONENT
 const AnalysisCountBar: FC<AnalysisCountBarProps> = ({
@@ -138,4 +142,4 @@ const AnalysisCountBar: FC<AnalysisCountBarProps> = ({
 
 //#endregion
 
-export default withPremiumContent(AnalysisRatings);
+export default AnalysisRatings;
