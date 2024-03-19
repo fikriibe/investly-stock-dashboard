@@ -3,23 +3,17 @@ import React from "react";
 import usePlanController from "./hooks/usePlanController";
 
 const Plan = () => {
-  const {
-    isYearly,
-    FAQContent,
-    renderPlan,
-    renderFAQ,
-    onToggle,
-    dummyRespPlan,
-  } = usePlanController();
+  const { isYearly, FaqContent, renderPlan, renderFAQ, onToggle } =
+    usePlanController();
   return (
     <div className="w-full flex justify-center flex-col items-center">
-      <span id="plan-section">
+      <section id="plan-section">
         <div id="header-plan" className="w-full flex flex-col items-center">
           <MyText variant="heading-xxl" color="text-neutral-100">
-            Transparent Simple Pricing
+            Unlock Full Market Potential
           </MyText>
           <MyText variant="paragraph-md" color="text-neutral-100">
-            Try for free for 10 days. Set up payment for later. Cancel Anytime
+            Optimize Your Investments with Precision Tools at Unmatched Value
           </MyText>
           <div id="toggle-plan" className="flex gap-3 mt-6 mb-10 relative">
             <MyText
@@ -40,20 +34,20 @@ const Plan = () => {
               color="text-success-500"
               containerStyle={`absolute -right-24 ${!isYearly && "hidden"}`}
             >
-              Up to 30% off
+              Up to 16% off
             </MyText>
           </div>
           <div
             id="plan-card"
             className="w-[90%] grid grid-cols-3 justify-center items-center  gap-x-6"
           >
-            {dummyRespPlan.map(renderPlan)}
+            {renderPlan}
           </div>
         </div>
-      </span>
-      <div
+      </section>
+      <section
         id="faq-section"
-        className="w-[50%] grid grid-cols-2 gap-x-6 justify-center items-center py-20"
+        className="w-[50%] grid grid-cols-2 gap-x-6 justify-center items-center py-32"
       >
         <div className="p-16">
           <MyText
@@ -68,8 +62,8 @@ const Plan = () => {
             other question, don’t hesitate to contact us
           </MyText>
         </div>
-        <div className="flex flex-col gap-y-2">{FAQContent.map(renderFAQ)}</div>
-      </div>
+        <div className="flex flex-col gap-y-2">{FaqContent.map(renderFAQ)}</div>
+      </section>
     </div>
   );
 };

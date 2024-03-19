@@ -49,4 +49,16 @@ export namespace UserAccountServiceType {
       subscription: Subscription | null;
     }>;
   }
+
+  export namespace Plan {
+    export type Item = {
+      code: "EXECUTIVE" | "BASIC" | "FREE" | "PLUS" | "ENTERPRISE";
+      name: string;
+      description: string;
+      benefit: string[] | null;
+      monthly_price: number;
+      yearly_price: number;
+    };
+    export type Response = InvestlyApiResponse<Plan.Item[]>;
+  }
 }

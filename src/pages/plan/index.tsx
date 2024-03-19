@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const Page = () => (
   <MyLayout title="Plan" desc="Plan & Pricing">
-    <div className="flex px-6 py-4 dark:bg-surface justify-between sticky top-0 items-center z-40 max-h-16">
+    <div className="flex px-16 py-4 dark:bg-surface justify-between sticky top-0 items-center z-40 max-h-16">
       <Link href={"/"}>
         <Image
           alt="investly-logo"

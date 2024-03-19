@@ -1,96 +1,76 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import PlanCard from "../components/PlanCard";
 import AccordionItem from "../components/AccordionItem";
 import { MyText } from "@components/atoms";
-
-//TODO: REPLACE WITH CORRECT TYPE WHEN INTEGRATION
-export type SubscriptionPlan = {
-  code: "EXECUTIVE" | "BASIC";
-  name: string;
-  description: string;
-  benefit: string[];
-  monthly_price: number;
-  yearly_price: number;
-};
+import { userAccountService } from "@infra/services";
+import { UserAccountServiceType } from "@infra/services/user-account/type";
 
 export type FAQItem = {
   title: string;
   content: string;
 };
 
+const plans: UserAccountServiceType.Plan.Item[] = [
+  {
+    name: "Free",
+    benefit: [
+      "Top News",
+      "Market Overview",
+      "Top Gainers & Losers",
+      "Stockpage",
+    ],
+    code: "FREE",
+    description: "Empower Your Investment Journey – No Cost Attached",
+    monthly_price: 0,
+    yearly_price: 0,
+  },
+  {
+    name: "Enterprise",
+    benefit: ["All Plus Feature", "Portofolio Management"],
+    code: "ENTERPRISE",
+    description: "Tailor Your Invesment Tools",
+    monthly_price: 0,
+    yearly_price: 0,
+  },
+];
+
 export default function usePlanController() {
   const [isYearly, setIsYearly] = useState<boolean>(true);
   const [activeFAQ, setActiveFAQ] = useState<number>(0);
 
+  const { data, isLoading } = userAccountService.plan.query({});
+
+  const listPlan = useMemo(() => {
+    if (!!data?.data) {
+      return plans.toSpliced(1, 0, data.data[0]);
+    }
+    return plans;
+  }, [data]);
+
   const onClickFAQCard = (index: number) => {
     setActiveFAQ(index);
   };
-  //TODO: REPLACE WITH ACTUALDATA
-  const dummyRespPlan: SubscriptionPlan[] = [
-    {
-      code: "EXECUTIVE",
-      benefit: [
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-      ],
-      description: "Perfect for professional investment analysist or business",
-      name: "Executive",
-      monthly_price: 350000,
-      yearly_price: 250000,
-    },
-    {
-      code: "EXECUTIVE",
-      benefit: [
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-      ],
-      description: "Perfect for professional investment analysist or business",
-      name: "Executive",
-      monthly_price: 350000,
-      yearly_price: 250000,
-    },
-    {
-      code: "EXECUTIVE",
-      benefit: [
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-        "Get access to all features",
-      ],
-      description: "Perfect for professional investment analysist or business",
-      name: "Executive",
-      monthly_price: 350000,
-      yearly_price: 250000,
-    },
-  ];
 
-  const FAQContent: FAQItem[] = [
+  const FaqContent: FAQItem[] = [
     {
-      title: "Lorem ipsum dolor sit amet",
+      title: "Metode Pembayaran Apa Saja yang Tersedia?",
       content:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sollicitudin porta nisl. Aliquam laoreet in dolor ut lacinia. Fusce purus elit, cursus ac diam sit amet, porta venenatis",
+        "Saat ini, untuk berlangganan Investly, kami menerima pembayaran melalui transfer bank. Kami sedang bekerja untuk menambahkan metode pembayaran lain agar lebih memudahkan Anda!",
     },
     {
-      title: "Lorem ipsum dolor sit amet",
+      title: "Bisakah Saya Berpindah dari Langganan Bulanan ke Tahunan?",
       content:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sollicitudin porta nisl. Aliquam laoreet in dolor ut lacinia. Fusce purus elit, cursus ac diam sit amet, porta venenatis",
+        "Tentu saja! Anda memiliki fleksibilitas untuk beralih ke rencana tahunan kapan pun Anda siap. Ini adalah cara cerdas untuk menikmati hemat lebih dengan komitmen yang lebih panjang.",
     },
     {
-      title: "Lorem ipsum dolor sit amet",
+      title: "Apa yang Terjadi Ketika Masa Free Trial Saya Berakhir?",
       content:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sollicitudin porta nisl. Aliquam laoreet in dolor ut lacinia. Fusce purus elit, cursus ac diam sit amet, porta venenatis",
+        "Setelah masa free trial Anda berakhir, akun Anda akan kembali ke rencana dasar gratis kami. Anda tetap dapat mengakses alat analisis pasar kami, namun dengan fitur yang lebih terbatas. Tentu saja, Anda selalu bisa upgrade kapan saja!",
     },
     {
-      title: "Lorem ipsum dolor sit amet",
+      title: "Apakah Ada Biaya Tambahan Selain Harga Berlangganan?",
       content:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sollicitudin porta nisl. Aliquam laoreet in dolor ut lacinia. Fusce purus elit, cursus ac diam sit amet, porta venenatis",
+        "Tidak, tidak ada biaya tersembunyi di Investly. Harga yang Anda lihat adalah harga yang Anda bayar. Kami menghargai transparansi dan kepercayaan Anda!",
     },
   ];
 
@@ -98,14 +78,28 @@ export default function usePlanController() {
     setIsYearly((prev) => !prev);
   };
 
-  const renderPlan = ({ ...props }: SubscriptionPlan, index: number) => (
-    <PlanCard
-      key={props.code}
-      isYearly={isYearly}
-      isRecommended={index === 1}
-      {...props}
-    />
+  const mapPlan = useCallback(
+    ({ ...props }: UserAccountServiceType.Plan.Item, index: number) => (
+      <PlanCard
+        key={`${props.code}-${index}`}
+        isYearly={isYearly}
+        isRecommended={index === 1}
+        {...props}
+      />
+    ),
+    [isYearly]
   );
+
+  const renderPlan = useMemo(() => {
+    if (!isLoading && !!listPlan.length) {
+      return listPlan.map(mapPlan);
+    }
+    return Array.from({ length: 3 }, (_, index) => (
+      <section key={index} className="flex gap-6">
+        <div className="w-[305px] h-[400px] rounded-[12px] bg-neutral-500 animate-pulse" />
+      </section>
+    ));
+  }, [isLoading, listPlan, mapPlan]);
 
   const renderFAQ = useCallback(
     ({ title, content }: FAQItem, index: number) => (
@@ -125,10 +119,10 @@ export default function usePlanController() {
   return {
     isYearly,
     onToggle,
-    dummyRespPlan,
-    FAQContent,
+    FaqContent,
     onClickFAQCard,
     renderPlan,
     renderFAQ,
+    isLoading,
   };
 }
