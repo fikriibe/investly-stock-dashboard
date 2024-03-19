@@ -14,7 +14,7 @@ export const BUTTON_SIZES: Record<ButtonSize, string> = {
 };
 
 const disabledClass = {
-  contained: "disabled:bg-neutral-400 dark:disabled:bg-neutral-500",
+  contained: "dark:disabled:opacity-60",
   text: "disabled:text-neutral-400",
 };
 
