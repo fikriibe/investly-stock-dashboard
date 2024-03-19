@@ -4,6 +4,7 @@ import { MyBreadCrumbs } from "./breadcrumbs";
 import { MyPagination } from "./pagination";
 import { MySearchInput } from "./search";
 import { MyEmptyList } from "./empty-list";
+import { MyEmptyStateLock } from "./empty-locked";
 export * from "./input-password";
 
 export {
@@ -13,4 +14,5 @@ export {
   MyPagination,
   MySearchInput,
   MyEmptyList,
+  MyEmptyStateLock,
 };

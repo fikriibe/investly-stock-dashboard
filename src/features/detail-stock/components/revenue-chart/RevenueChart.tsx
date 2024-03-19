@@ -1,10 +1,10 @@
 import { MyButton, MyIcon, MyText } from "@components/atoms";
-import { MyChart } from "@components/molecules";
+import { MyChart, MyEmptyStateLock } from "@components/molecules";
 import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
 import { StockType } from "@infra/services/stock/type";
 import { getTwColor } from "@utils/color";
-import { formatNumber, formatNumberShort } from "@utils/string";
+import { formatNumberShort } from "@utils/string";
 import Highcharts from "highcharts";
 import Sankey from "highcharts/modules/sankey";
 import { useRouter } from "next/router";
@@ -121,6 +121,10 @@ const RevenueChart = () => {
       return (
         <div className="animate-pulse h-[218px] my-2 w-[90%] mx-auto  bg-neutral-500 rounded-lg" />
       );
+    }
+    //TODO: LATER REPLACE IF CONDITION WITH REAL CONDITION isSubscribed
+    if (false) {
+      return <MyEmptyStateLock className="h-[218px]" />;
     }
     if (!data) {
       return (
