@@ -1,10 +1,17 @@
-import { MyButton, MyText, MyTextInput } from "@components/atoms";
+import {
+  MyButton,
+  MyDivider,
+  MyGoogleButton,
+  MyText,
+  MyTextInput,
+} from "@components/atoms";
 import { MyTextInputPassword } from "@components/molecules/input-password";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuthStore } from "@infra/libs/storage/localTemp/store";
 import { userAccountService } from "@infra/services";
 import { Checkbox } from "flowbite-react";
 import Image from "next/image";
+import Link from "next/link";
 import { memo, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -112,6 +119,26 @@ const Register = () => {
           Register
         </MyButton>
       </form>
+      <section id="google-login">
+        <MyDivider
+          variant="center-text"
+          textCenter="or"
+          direction="horizontal"
+          className="my-8"
+        />
+        <MyGoogleButton />
+      </section>
+      <section id="link-to-register" className="mt-8">
+        <MyText variant="paragraph-sm" textClass="text-center">
+          {`Already have an account? `}
+          <Link
+            href="/login"
+            className="text-primary-300 font-inter font-semibold"
+          >
+            Login here
+          </Link>
+        </MyText>
+      </section>
     </div>
   );
 };

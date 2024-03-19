@@ -62,7 +62,8 @@ export type IconName =
   | "download"
   | "undo"
   | "plus"
-  | "light-bulb";
+  | "light-bulb"
+  | "google";
 
 interface MyIconProp extends SVGProps<SVGElement> {
   name: IconName;
@@ -129,6 +130,7 @@ const EnumIcon: Record<IconName, React.FC> = {
   undo: require("./Icons/IcUndo").default,
   plus: require("./Icons/IcPlus").default,
   "light-bulb": require("./Icons/IcLightBulb").default,
+  google: require("./Icons/IcGoogle").default,
 };
 
 const MyIcon: FC<MyIconProp> = ({
