@@ -100,7 +100,7 @@ const getSpiderwebChartOptions = ({
             }</p>
             <p style="color: #BABABD; margin-top: 8px">Score: <span style="color: #A9A9F8">${String(
               this.y
-            ).replace(/(\.\d)\d/, "$1")}/5</span></p>
+            ).replace(/(\.\d)\d*/, "$1")}/5</span></p>
           </div>
         `;
       },
