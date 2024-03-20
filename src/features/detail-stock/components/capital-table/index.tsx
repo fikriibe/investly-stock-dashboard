@@ -6,7 +6,7 @@ import { Table } from "flowbite-react";
 import { Fragment, memo } from "react";
 
 interface Props {
-  data: StockType.FinancialAsset.Item[];
+  data: StockType.FinancialV2.Item[];
 }
 
 const row: { title?: string; variant?: TextVariant; data?: string }[] = [

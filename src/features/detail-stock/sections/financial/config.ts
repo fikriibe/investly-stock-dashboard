@@ -42,7 +42,7 @@ interface FinancialAssetRowSuggestion {
 //#endregion
 
 //#region template table
-const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
+export const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   {
     period: "Revenue",
     selector: (item) => item.income_statement?.sales_and_revenue,
@@ -280,7 +280,7 @@ const rowIncomeStatement: FinancialAssetTableRowTemplate[] = [
   },
 ];
 
-const rowBalance: FinancialAssetTableRowTemplate[] = [
+export const rowBalance: FinancialAssetTableRowTemplate[] = [
   {
     period: "Cash and short term investment",
     selector: (item) => item.balance_sheet?.cash_and_short_term_investment,

@@ -1,26 +1,17 @@
 import { MyText } from "@components/atoms";
-import MyTable, { MyTableColumn } from "@components/molecules/table";
-import React, { FC, useMemo } from "react";
-import {
-  dummyBalanceCell,
-  dummyCashFlowCell,
-  dummyIncomeCell,
-  dummyYears,
-  periodeColumnGenerator,
-  renderDummyCell,
-} from "./config";
-import { StockType } from "@infra/services/stock/type";
-import { convertEpoch } from "@utils/dateFormat";
 import { MyEmptyList } from "@components/molecules";
+import MyTable, { MyTableColumn } from "@components/molecules/table";
+import { StockType } from "@infra/services/stock/type";
+import { TableNode } from "@table-library/react-table-library/types/table";
+import { Typograhpy } from "@utils/contants";
+import { convertEpoch } from "@utils/dateFormat";
+import { FC, useMemo } from "react";
+import { FinancialAssetTableRow, dummyYear, getAllRow } from "./config";
+import { monetaryUnitFormat } from "@utils/string";
 
-type ItemTable = {
-  id: string;
-  [key: number]: number;
-};
-
-type ChildProps = {
-  data: ItemTable[];
-  column: MyTableColumn<ItemTable>[];
+type ChildProps<T extends TableNode> = {
+  data: T[];
+  column: MyTableColumn<T>[];
   title: string;
   updateAt: string;
   isLoading?: boolean;
@@ -28,7 +19,7 @@ type ChildProps = {
 };
 
 type Props = {
-  data?: StockType.FinancialAsset.Item[];
+  data?: StockType.FinancialV2.Item[];
   updateAt?: number;
   isLoading?: boolean;
   onRefresh?: () => void;
@@ -40,109 +31,80 @@ const HistoryFinance: FC<Props> = ({
   isLoading,
   onRefresh,
 }) => {
-  const resolveData = useMemo(() => {
-    if (!data) {
-      return [];
+  const row = useMemo(() => getAllRow(data || []), [data]);
+
+  const column = useMemo(() => {
+    function createCell<T extends FinancialAssetTableRow>(
+      selector: (item: T) => string | number | undefined
+    ) {
+      return function renderCell(item: T) {
+        const cellValue = selector(item);
+        return (
+          <span className={`${Typograhpy["paragraph-md"]}  dark:text-white`}>
+            {typeof cellValue === "number"
+              ? item.formatter?.(cellValue) ?? defaultFormatter(cellValue)
+              : cellValue}
+          </span>
+        );
+      };
     }
-    return data.reverse();
+    const _arr = data?.reverse() ?? dummyYear;
+    return [
+      {
+        label: "Period",
+        renderCell: createCell((item) => item.period),
+        pinLeft: true,
+        width: "200px",
+      },
+      ...(_arr.map<MyTableColumn>(({ date, year }) => ({
+        label: year + "",
+        renderCell: createCell((item) => item.data?.[date]),
+      })) ?? []),
+    ];
   }, [data]);
-
-  const incomeStatement = useMemo(() => {
-    if (isLoading) {
-      return renderDummyCell(dummyIncomeCell);
-    }
-    const metrics = Object.keys(resolveData[0]?.income_statement ?? []);
-    const statement = metrics.map((metric) => {
-      return resolveData.reduce((result, item) => {
-        result.id = metric;
-        //@ts-ignore
-        result[item.year] = item.income_statement[metric] || 0;
-        return result;
-      }, {} as ItemTable);
-    });
-    return statement;
-  }, [isLoading, resolveData]);
-
-  const balanceSheet = useMemo(() => {
-    if (isLoading) {
-      return renderDummyCell(dummyBalanceCell);
-    }
-    const metrics = Object.keys(resolveData[0]?.balance_sheet ?? []);
-    const statement = metrics.map((metric) => {
-      return resolveData.reduce((result, item) => {
-        result.id = metric;
-        //@ts-ignore
-        result[item.year] = item.balance_sheet[metric] || 0;
-        return result;
-      }, {} as ItemTable);
-    });
-    return statement;
-  }, [isLoading, resolveData]);
-
-  const cashFlow = useMemo(() => {
-    if (isLoading) {
-      return renderDummyCell(dummyCashFlowCell);
-    }
-    const metrics = Object.keys(resolveData[0]?.cash_flow ?? []);
-    const statement = metrics.map((metric) => {
-      return resolveData.reduce((result, item) => {
-        result.id = metric;
-        //@ts-ignore
-        result[item.year] = item.cash_flow[metric] || 0;
-        return result;
-      }, {} as ItemTable);
-    });
-    return statement;
-  }, [isLoading, resolveData]);
-
-  const arrayColumn = useMemo(() => {
-    return periodeColumnGenerator(
-      !!resolveData.length ? resolveData.map((item) => item.year) : dummyYears
-    );
-  }, [resolveData]);
 
   return (
     <div className="border border-neutral-600 rounded-[12px] overflow-hidden p-4 mb-6">
       <MyText variant="heading-md">History Finance</MyText>
       <div className="mt-4 flex flex-col gap-4">
         <BoxTable
-          data={incomeStatement}
-          column={arrayColumn}
+          data={row.income}
+          column={column}
           title="Income Statement"
           updateAt={convertEpoch(updateAt)}
           isLoading={isLoading}
           onRefresh={onRefresh}
         />
         <BoxTable
-          data={balanceSheet}
-          column={arrayColumn}
+          data={row.balance}
+          column={column}
           title="Balance Sheet"
           updateAt={convertEpoch(updateAt)}
           isLoading={isLoading}
           onRefresh={onRefresh}
         />
-        <BoxTable
+        {/* <BoxTable
           data={cashFlow}
           column={arrayColumn}
           title="Cash Flow"
           updateAt={convertEpoch(updateAt)}
           isLoading={isLoading}
           onRefresh={onRefresh}
-        />
+        /> */}
       </div>
     </div>
   );
 };
 
 //#region CHILD
-const BoxTable: FC<ChildProps> = ({
+function BoxTable<T extends TableNode>({
   data,
   column,
   title,
   updateAt,
   isLoading,
   onRefresh,
-}) => {
+}: ChildProps<T>) {
   const content = useMemo(() => {
     if (!!data.length || isLoading) {
       return (
@@ -157,6 +119,7 @@ const BoxTable: FC<ChildProps> = ({
       </div>
     );
   }, [column, data, isLoading, onRefresh]);
+
   return (
     <div className="flex flex-col w-full max-h-[400px] border border-neutral-600 rounded-[12px] overflow-hidden">
       <div className="p-4 border-b border-neutral-600">
@@ -172,7 +135,11 @@ const BoxTable: FC<ChildProps> = ({
       {content}
     </div>
   );
-};
+}
+
+function defaultFormatter(val: number): string {
+  return monetaryUnitFormat(val, "million", "Rp", true);
+}
 
 //#endregion
 
