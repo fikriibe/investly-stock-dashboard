@@ -36,6 +36,13 @@ const AnalysisRatings = withPremiumContent<AnalysisRatingProps>(
       return [];
     }, [consensus?.consensus, isLoading]);
 
+    const dynamicWidth = useMemo(() => {
+      if (resolveData.length <= 6) {
+        return "";
+      }
+      return "h-[300px]";
+    }, [resolveData.length]);
+
     return (
       <div className="border border-neutral-600 rounded-[12px] w-1/2 overflow-hidden">
         {isError || !resolveData?.length ? (
@@ -59,7 +66,7 @@ const AnalysisRatings = withPremiumContent<AnalysisRatingProps>(
                 />
               )}
             </div>
-            <div className="h-[300px] overflow-y-auto">
+            <div className={`overflow-y-scroll ${dynamicWidth}`}>
               {isPremium ? (
                 <MyTable
                   data={resolveData}
@@ -103,31 +110,27 @@ const AnalysisCountBar: FC<AnalysisCountBarProps> = ({
     </div>
   ) : (
     <div className="w-full flex flex-col">
-      <div className="border border-neutral-600 rounded-full w-full h-12 flex overflow-hidden">
-        <div
-          className={`flex bg-success-500 h-full items-center justify-start pl-4`}
-          style={{ width: widthBuy }}
-        >
-          <MyText
-            variant="heading-md"
-            color="text-neutral-700"
-            containerStyle="absolute"
-          >
+      <div className="border border-neutral-600 rounded-full w-full h-12 flex overflow-hidden relative">
+        <div className="absolute flex justify-between px-4 w-full h-full items-center rounded-full">
+          <MyText variant="heading-md" color="text-neutral-700">
             {`${buyPercentage}% Buy`}
           </MyText>
-        </div>
-        <div
-          className={`flex  bg-error-500 h-full items-center justify-end pr-4`}
-          style={{ width: widthSell }}
-        >
-          <MyText
-            variant="heading-md"
-            color="text-neutral-700"
-            containerStyle="absolute"
-          >
+          <MyText variant="heading-md" color="text-neutral-700">
             {`${sellPercentage}% Sell`}
           </MyText>
         </div>
+        <div
+          className={`flex bg-success-500 h-full items-center justify-start pl-4 ${
+            buyPercentage === 0 ? "hidden" : ""
+          }`}
+          style={{ width: widthBuy }}
+        />
+        <div
+          className={`flex bg-error-500 h-full items-center justify-end pr-4 ${
+            sellPercentage === 0 ? "hidden" : ""
+          }`}
+          style={{ width: widthSell }}
+        />
       </div>
       <div className="flex justify-between px-4 mt-2">
         <MyText variant="paragraph-sm">{buyAmount}</MyText>

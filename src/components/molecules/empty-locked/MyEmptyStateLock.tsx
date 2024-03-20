@@ -1,4 +1,5 @@
 import { MyButton, MyIcon, MyText } from "@components/atoms";
+import Link from "next/link";
 import React, { FC } from "react";
 
 type Props = {
@@ -34,10 +35,11 @@ const MyEmptyStateLock: FC<Props> = ({ className }) => {
         >
           Your free trial has ended
         </MyText>
-        {/* TODO: NEED TO ADD ONCLICK FUNCTION WHEN PAGE PLAN ARE READY */}
-        <MyButton size="small" variant="primary" onClick={() => {}}>
-          Unlock Now
-        </MyButton>
+        <Link href="/plan">
+          <MyButton size="small" variant="primary">
+            Unlock Now
+          </MyButton>
+        </Link>
       </div>
     </div>
   );
