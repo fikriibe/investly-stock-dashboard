@@ -44,7 +44,7 @@ const AnalysisRatings = withPremiumContent<AnalysisRatingProps>(
     }, [resolveData.length]);
 
     return (
-      <div className="border border-neutral-600 rounded-[12px] w-1/2 overflow-hidden">
+      <div className="border border-neutral-600 rounded-[12px] max-h-[408px] w-1/2 overflow-hidden">
         {isError || !resolveData?.length ? (
           <div className="flex items-center justify-center h-[400px]">
             <MyEmptyList onRefresh={onRefresh} />
