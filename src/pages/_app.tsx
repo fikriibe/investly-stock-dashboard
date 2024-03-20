@@ -4,6 +4,8 @@ import { authService } from "@infra/services";
 import { AppProps } from "next/app";
 import { useRouter } from "next/router";
 import { FC, Suspense, useEffect, useLayoutEffect } from "react";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { GOOGLE_CLIENT_ID } from "@infra/config";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PUBLIC_ROUTES, ROUTES } from "src/routes";
@@ -70,9 +72,11 @@ const App: FC<AppProps> = function (props): JSX.Element {
         </div>
       }
     >
-      <QueryProvider>
-        <AppAuth {...props} />
-      </QueryProvider>
+      <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID ?? ""}>
+        <QueryProvider>
+          <AppAuth {...props} />
+        </QueryProvider>
+      </GoogleOAuthProvider>
     </Suspense>
   );
 };

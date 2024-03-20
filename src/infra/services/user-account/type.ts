@@ -61,4 +61,11 @@ export namespace UserAccountServiceType {
     };
     export type Response = InvestlyApiResponse<Plan.Item[]>;
   }
+
+  export namespace GoogleAuth {
+    export type Request = {
+      token: string;
+    };
+    export type Response = InvestlyApiResponse<UserCredential>;
+  }
 }

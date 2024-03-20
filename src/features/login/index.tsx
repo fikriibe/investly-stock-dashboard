@@ -1,10 +1,4 @@
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
-import { userAccountService } from "@infra/services";
-import { useCallback } from "react";
-import { localTemp } from "@infra/libs/storage";
 import {
   MyButton,
   MyDivider,
@@ -14,41 +8,21 @@ import {
 } from "@components/atoms";
 import Link from "next/link";
 import { MyTextInputPassword } from "@components/molecules";
-
-const loginSchema = z.object({
-  email: z.string().min(1).email(),
-  password: z.string().min(1),
-});
-
-type LoginSchema = z.infer<typeof loginSchema>;
-
-const defaultValues: LoginSchema = {
-  email: "",
-  password: "",
-};
+import useLoginController from "./hooks/useLoginController";
 
 const Login = () => {
-  const { login } = localTemp.useAuthStore();
-  const { mutate, isLoading } = userAccountService.login.mutation();
   const {
     register,
+    errors,
+    googleLogin,
     handleSubmit,
-    formState: { isValid, errors },
-  } = useForm({
-    defaultValues,
-    resolver: zodResolver(loginSchema),
-  });
-
-  const onSubmit = useCallback(
-    (val: LoginSchema) =>
-      mutate(val, {
-        onSuccess: ({ data }) => login(data),
-      }),
-    [login, mutate]
-  );
+    isLoading,
+    isValid,
+    onSubmit,
+  } = useLoginController();
 
   return (
-    <div className="flex flex-col items-center justify-center">
+    <div className="flex flex-col items-center justify-center my-16">
       <section
         id="form-login-section"
         className="w-full flex flex-col max-w-[320px] gap-8"
@@ -64,7 +38,10 @@ const Login = () => {
         <MyText variant="heading-xl" textClass="text-center">
           Login to your account
         </MyText>
-        <form className="flex flex-col gap-8" onSubmit={handleSubmit(onSubmit)}>
+        <form
+          className="flex flex-col gap-y-4 "
+          onSubmit={handleSubmit(onSubmit)}
+        >
           <MyTextInput
             id="email"
             label="Email"
@@ -79,6 +56,7 @@ const Login = () => {
             placeholder="Input you password"
             {...register("password")}
             errorText={errors.password?.message}
+            className="mb-4"
           />
           <MyButton
             isLoading={isLoading}
@@ -97,7 +75,7 @@ const Login = () => {
             direction="horizontal"
             className="mb-8"
           />
-          <MyGoogleButton isLogin />
+          <MyGoogleButton isLogin onClick={() => googleLogin()} />
         </section>
         <section id="link-to-register">
           <MyText variant="paragraph-sm" textClass="text-center">
