@@ -1,5 +1,6 @@
 import { MyButton, MyIcon, MyText } from "@components/atoms";
-import { MyChart, MyEmptyStateLock } from "@components/molecules";
+import { withPremiumContent } from "@components/template/premium-content";
+import { MyChart } from "@components/molecules";
 import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
 import { StockType } from "@infra/services/stock/type";
@@ -27,7 +28,7 @@ const quarterList: { value: Period; label: string }[] = [
 
 const thisYear = new Date().getFullYear();
 
-const RevenueChart = () => {
+const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
   const yearList = useRef(
     Array(10)
       .fill("")
@@ -122,9 +123,8 @@ const RevenueChart = () => {
         <div className="animate-pulse h-[218px] my-2 w-[90%] mx-auto  bg-neutral-500 rounded-lg" />
       );
     }
-    //TODO: LATER REPLACE IF CONDITION WITH REAL CONDITION isSubscribed
-    if (false) {
-      return <MyEmptyStateLock className="h-[218px]" />;
+    if (!isPremium) {
+      return <LockComponent className="h-[218px]" />;
     }
     if (!data) {
       return (
@@ -156,21 +156,25 @@ const RevenueChart = () => {
         <MyText variant="heading-md" textClass="mr-auto">
           Revenue
         </MyText>
-        <FinancialSelect
-          options={yearList.current}
-          value={year}
-          onChange={setYear}
-        />
-        <FinancialSelect
-          options={quarterList}
-          value={period}
-          onChange={setPeriod}
-        />
+        {isPremium && (
+          <>
+            <FinancialSelect
+              options={yearList.current}
+              value={year}
+              onChange={setYear}
+            />
+            <FinancialSelect
+              options={quarterList}
+              value={period}
+              onChange={setPeriod}
+            />
+          </>
+        )}
       </div>
       {content()}
     </div>
   );
-};
+}, true);
 
 //#region handler
 function convertData(data: Data): DataChart[] {

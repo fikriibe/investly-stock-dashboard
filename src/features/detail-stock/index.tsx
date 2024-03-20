@@ -1,20 +1,19 @@
-import { MyBreadCrumbs, MyTabs } from "@components/molecules";
-import { stockService } from "@infra/services";
-import dynamic from "next/dynamic";
-import { useRouter } from "next/router";
-import Image from "next/image";
 import { MyButton, MyIcon, MyText } from "@components/atoms";
+import { MyBreadCrumbs, MyTabs } from "@components/molecules";
+import Popover, { PopoverHandler } from "@components/molecules/popover";
+import { stockService } from "@infra/services";
+import { getTwColor } from "@utils/color";
+import { shortMonth } from "@utils/dateFormat";
 import {
   formatNumber,
   formatNumberShort,
   formatSymbolPercentage,
 } from "@utils/string";
-import { shortMonth } from "@utils/dateFormat";
-import { getTwColor } from "@utils/color";
-import Popover, { PopoverHandler } from "@components/molecules/popover";
-import { useCallback, useRef, useState } from "react";
-import { toast } from "react-toastify";
-import TextTyping from "./components/text-typing";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import { useRouter } from "next/router";
+import { useRef, useState } from "react";
+import { AiSumarizeContent } from "./components/ai-sumarize";
 
 const OverviewSection = dynamic(() => import("./sections/overview"));
 const FinancialSection = dynamic(() => import("./sections/financial"));
@@ -39,17 +38,6 @@ const DetailStock = () => {
 
   const { stock, update_at, price, market_cap, sector, change_percentage } =
     response?.data ?? {};
-
-  const { data, isLoading } = stockService.financialSummary.query(
-    { code },
-    { enabled: !!code && getSummary }
-  );
-  const copyAISumarize = useCallback(() => {
-    navigator.clipboard
-      .writeText(data?.data.summary ?? "")
-      .then(() => toast.success("Copied to clipboard"))
-      .catch(() => toast.error("Copy failed. Please try again."));
-  }, [data?.data.summary]);
 
   return (
     <div className="max-w-1232 mx-auto px-4">
@@ -128,32 +116,7 @@ const DetailStock = () => {
               ref={refAi}
               content={
                 <div className="bg-neutral-700 p-3 rounded-md w-[384px] max-w-[98vw] max-h-[600px] overflow-auto mt-2">
-                  {data && <TextTyping text={data.data.summary} />}
-                  {isLoading && (
-                    <div className="animate-pulse">
-                      <div className="h-4 w-[70%] mb-4 bg-neutral-500 rounded-sm" />
-                      <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
-                      <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
-                      <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
-                      <div className="h-4 w-[80%] mb-2 bg-neutral-500 rounded-sm" />
-                    </div>
-                  )}
-
-                  <div className="flex justify-end">
-                    <MyButton
-                      variant="link"
-                      size="small"
-                      onClick={copyAISumarize}
-                    >
-                      <MyIcon
-                        name="copy"
-                        width={12}
-                        height={12}
-                        fill={getTwColor("primary-300")}
-                      />
-                      Copy to Clipboard
-                    </MyButton>
-                  </div>
+                  <AiSumarizeContent code={code} show={getSummary} />
                 </div>
               }
             >

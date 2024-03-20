@@ -1,0 +1,1 @@
+export { withPremiumContent } from "./withPremiumContent";
