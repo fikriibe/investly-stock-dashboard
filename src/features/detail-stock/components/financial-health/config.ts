@@ -98,9 +98,9 @@ const getSpiderwebChartOptions = ({
                 (this.x as CategoriesFinancialHealth) ?? "Financial"
               ]
             }</p>
-            <p style="color: #BABABD; margin-top: 8px">Scor: <span style="color: #A9A9F8">${
+            <p style="color: #BABABD; margin-top: 8px">Score: <span style="color: #A9A9F8">${String(
               this.y
-            }</span></p>
+            ).replace(/(\.\d)\d/, "$1")}/5</span></p>
           </div>
         `;
       },
