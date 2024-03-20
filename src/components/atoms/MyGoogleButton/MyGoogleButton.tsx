@@ -1,14 +1,14 @@
 import React, { FC } from "react";
 import { MyButton, MyIcon } from "..";
 
-interface Props extends React.HTMLProps<HTMLButtonElement> {
+interface Props {
   isLogin?: boolean;
+  onClick?: () => void;
 }
 
-const MyGoogleButton: FC<Props> = ({ isLogin }) => {
-  //TODO: INSTALl OAUTH REACT GOOGLE PACKAGE AND IMPLEMENT ON THIS COMPONENT
+const MyGoogleButton: FC<Props> = ({ isLogin, onClick }) => {
   return (
-    <MyButton isFull variant="secondary">
+    <MyButton isFull variant="secondary" onClick={onClick}>
       <div className="flex items-center gap-2">
         <MyIcon name="google" size={16} />
         <span>{`${isLogin ? "Login" : "Register"} with Google`}</span>
