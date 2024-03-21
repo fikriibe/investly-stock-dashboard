@@ -35,11 +35,9 @@ const MyEmptyStateLock: FC<Props> = ({ className }) => {
         >
           Your free trial has ended
         </MyText>
-        <Link href="/plan">
-          <MyButton size="small" variant="primary">
-            Unlock Now
-          </MyButton>
-        </Link>
+        <MyButton href="/plan" size="small" variant="primary">
+          Unlock Now
+        </MyButton>
       </div>
     </div>
   );

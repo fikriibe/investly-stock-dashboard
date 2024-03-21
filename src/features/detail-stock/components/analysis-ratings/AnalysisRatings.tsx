@@ -36,12 +36,7 @@ const AnalysisRatings = withPremiumContent<AnalysisRatingProps>(
       return [];
     }, [consensus?.consensus, isLoading]);
 
-    const dynamicWidth = useMemo(() => {
-      if (resolveData.length <= 6) {
-        return "";
-      }
-      return "h-[300px]";
-    }, [resolveData.length]);
+    const dynamicWidth = resolveData.length >= 6 ? "h-[300px]" : "";
 
     return (
       <div className="border border-neutral-600 rounded-[12px] max-h-[408px] w-1/2 overflow-hidden">
