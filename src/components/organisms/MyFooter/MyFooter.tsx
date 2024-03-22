@@ -69,7 +69,7 @@ const MyFooter = () => {
         </div>
       </div>
       <MyText containerStyle="w-full flex justify-center items-center border-t border-neutral-700 py-8">
-        @ 2023 PT Investasi Cerdas Bersama. All rights reserved
+        @ 2024 PT Investasi Cerdas Bersama. All rights reserved
       </MyText>
     </div>
   );
