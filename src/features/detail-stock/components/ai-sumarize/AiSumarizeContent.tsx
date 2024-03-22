@@ -1,4 +1,5 @@
 import { MyButton, MyIcon } from "@components/atoms";
+import { MyEmptyList } from "@components/molecules";
 import { withPremiumContent } from "@components/template/premium-content";
 import { stockService } from "@infra/services";
 import { getTwColor } from "@utils/color";
@@ -11,10 +12,8 @@ type Props = {
 };
 
 const AiSumarizeContent = ({ code, show }: Props) => {
-  const { data, isLoading } = stockService.financialSummary.query(
-    { code },
-    { enabled: !!code && show }
-  );
+  const { data, isLoading, isError, error, refetch } =
+    stockService.financialSummary.query({ code }, { enabled: !!code && show });
 
   const copyAISumarize = useCallback(() => {
     navigator.clipboard
@@ -23,19 +22,32 @@ const AiSumarizeContent = ({ code, show }: Props) => {
       .catch(() => toast.error("Copy failed. Please try again."));
   }, [data?.data.summary]);
 
+  if (isLoading) {
+    return (
+      <div className="animate-pulse">
+        <div className="h-4 w-[70%] mb-4 bg-neutral-500 rounded-sm" />
+        <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
+        <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
+        <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
+        <div className="h-4 w-[80%] mb-2 bg-neutral-500 rounded-sm" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="py-10">
+        <MyEmptyList
+          description={error.response?.data.messages + ""}
+          onRefresh={refetch}
+        />
+      </div>
+    );
+  }
+
   return (
     <>
       {data && <ChildTextTyping text={data.data.summary} />}
-      {isLoading && (
-        <div className="animate-pulse">
-          <div className="h-4 w-[70%] mb-4 bg-neutral-500 rounded-sm" />
-          <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
-          <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
-          <div className="h-4 w-full mb-2 bg-neutral-500 rounded-sm" />
-          <div className="h-4 w-[80%] mb-2 bg-neutral-500 rounded-sm" />
-        </div>
-      )}
-
       <div className="flex justify-end">
         <MyButton variant="link" size="small" onClick={copyAISumarize}>
           <MyIcon
