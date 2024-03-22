@@ -17,9 +17,11 @@ const MyLayoutUser: FC<Props> = ({ children, rootName, ...myLayoutProps }) => {
 
   return (
     <MyLayout {...myLayoutProps}>
-      <MyHeader />
-      <main className={`mx-auto`}>{children}</main>
-      <MyFooter />
+      <main className="flex flex-col min-h-[100vh]">
+        <MyHeader />
+        <div className="flex-1">{children}</div>
+        <MyFooter />
+      </main>
     </MyLayout>
   );
 };

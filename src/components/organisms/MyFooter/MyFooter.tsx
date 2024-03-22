@@ -1,6 +1,7 @@
-import { MyIcon, MyText } from "@components/atoms"
-import Image from "next/image"
-import React from "react"
+import { MyIcon, MyText } from "@components/atoms";
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
 
 //LATER: ADD SECTION KOMINFO
 const MyFooter = () => {
@@ -27,7 +28,7 @@ const MyFooter = () => {
               Jakarta, Indonesia
             </MyText>
           </div>
-          <div id="section_footer_2">
+          {/* <div id="section_footer_2">
             <MyText variant="heading-sm" containerStyle="mb-2">
               Get investly app
             </MyText>
@@ -47,26 +48,31 @@ const MyFooter = () => {
                 className="self-center"
               />
             </div>
-          </div>
+          </div> */}
           <div id="section_footer_3">
             <MyText variant="heading-sm">Follow Us</MyText>
             <div className="flex-row flex gap-1 mt-2">
-              {/* TODO: LATER ADD INVESTLY INSTAGRAM AND LINKEDIN*/}
-              <button>
+              <Link
+                href={"https://www.instagram.com/investly.id"}
+                target="_blank"
+              >
                 <MyIcon name="instagram" />
-              </button>
-              <button>
+              </Link>
+              <Link
+                href={"https://www.linkedin.com/company/investlyid/"}
+                target="_blank"
+              >
                 <MyIcon name="linkedin" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
       </div>
       <MyText containerStyle="w-full flex justify-center items-center border-t border-neutral-700 py-8">
-        @ 2023 PT Investasi Cerdas Bersama. All rights reserved
+        @ 2024 PT Investasi Cerdas Bersama. All rights reserved
       </MyText>
     </div>
-  )
-}
+  );
+};
 
-export default MyFooter
+export default MyFooter;
