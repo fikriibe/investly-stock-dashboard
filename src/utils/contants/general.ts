@@ -1,6 +1,6 @@
 import { StockType } from "@infra/services/stock/type";
 
-export const CUSTOMER_SUPPORT_WHATSAPP = "6282113502439";
+export const CUSTOMER_SUPPORT_WHATSAPP = "6285894078861";
 
 export const ARRAY_FILTER: StockType.ChartPrice.Request["timeframe"][] = [
   "1D",
