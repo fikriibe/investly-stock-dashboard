@@ -1,86 +1,94 @@
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Card, Label, TextInput } from "flowbite-react";
 import Image from "next/image";
-import { userAccountService } from "@infra/services";
-import { useCallback } from "react";
-import { localTemp } from "@infra/libs/storage";
-import { MyButton } from "@components/atoms";
-
-const loginSchema = z.object({
-  email: z.string().min(1).email(),
-  password: z.string().min(1),
-});
-
-type LoginSchema = z.infer<typeof loginSchema>;
-
-const defaultValues: LoginSchema = {
-  email: "",
-  password: "",
-};
+import {
+  MyButton,
+  MyDivider,
+  MyGoogleButton,
+  MyText,
+  MyTextInput,
+} from "@components/atoms";
+import Link from "next/link";
+import { MyTextInputPassword } from "@components/molecules";
+import useLoginController from "./hooks/useLoginController";
 
 const Login = () => {
-  const { login } = localTemp.useAuthStore();
-  const { mutate, isLoading } = userAccountService.login.mutation();
-  const { register, handleSubmit } = useForm({
-    defaultValues,
-    resolver: zodResolver(loginSchema),
-  });
-
-  const onSubmit = useCallback(
-    (val: LoginSchema) =>
-      mutate(val, {
-        onSuccess: ({ data }) => login(data),
-      }),
-    [login, mutate]
-  );
+  const {
+    register,
+    errors,
+    googleLogin,
+    handleSubmit,
+    isLoading,
+    isValid,
+    onSubmit,
+  } = useLoginController();
 
   return (
-    <div className="flex h-screen items-center justify-center">
-      <Card className="m-auto w-full max-w-md">
+    <div className="flex flex-col items-center justify-center my-16">
+      <section
+        id="form-login-section"
+        className="w-full flex flex-col max-w-[320px] gap-8"
+      >
         <Image
-          alt="Investly logo"
-          height={"28"}
-          width={"106"}
-          src="/logo-white.webp"
           className="self-center"
-          priority
+          src="/logo-white.webp"
+          alt=""
+          width={120}
+          height={25}
+          quality={50}
         />
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-          <div>
-            <div className="mb-2 block">
-              <Label htmlFor="email" value="Email" />
-            </div>
-            <TextInput
-              id="email"
-              placeholder="Email"
-              required
-              {...register("email")}
-            />
-          </div>
-          <div className="mb-4">
-            <div className="mb-2 block">
-              <Label htmlFor="password" value="Password" />
-            </div>
-            <TextInput
-              id="password"
-              type="password"
-              required
-              placeholder="Password"
-              {...register("password")}
-            />
-          </div>
+        <MyText variant="heading-xl" textClass="text-center">
+          Login to your account
+        </MyText>
+        <form
+          className="flex flex-col gap-y-4 "
+          onSubmit={handleSubmit(onSubmit)}
+        >
+          <MyTextInput
+            id="email"
+            label="Email"
+            placeholder="Input your email"
+            {...register("email")}
+            errorText={errors.email?.message}
+          />
+
+          <MyTextInputPassword
+            id="password"
+            label="Password"
+            placeholder="Input you password"
+            {...register("password")}
+            errorText={errors.password?.message}
+            className="mb-4"
+          />
           <MyButton
             isLoading={isLoading}
             isFull
+            disabled={!isValid}
             variant="primary"
             type="submit"
           >
-            Submit
+            Login
           </MyButton>
         </form>
-      </Card>
+        <section id="google-login">
+          <MyDivider
+            variant="center-text"
+            textCenter="or"
+            direction="horizontal"
+            className="mb-8"
+          />
+          <MyGoogleButton isLogin onClick={() => googleLogin()} />
+        </section>
+        <section id="link-to-register">
+          <MyText variant="paragraph-sm" textClass="text-center">
+            {`Don't have an account? `}
+            <Link
+              href="/register"
+              className="text-primary-300 font-inter font-semibold"
+            >
+              Register here
+            </Link>
+          </MyText>
+        </section>
+      </section>
     </div>
   );
 };

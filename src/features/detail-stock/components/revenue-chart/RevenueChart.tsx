@@ -1,10 +1,11 @@
 import { MyButton, MyIcon, MyText } from "@components/atoms";
+import { withPremiumContent } from "@components/template/premium-content";
 import { MyChart } from "@components/molecules";
 import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
 import { StockType } from "@infra/services/stock/type";
 import { getTwColor } from "@utils/color";
-import { formatNumber, formatNumberShort } from "@utils/string";
+import { formatNumberShort } from "@utils/string";
 import Highcharts from "highcharts";
 import Sankey from "highcharts/modules/sankey";
 import { useRouter } from "next/router";
@@ -27,7 +28,7 @@ const quarterList: { value: Period; label: string }[] = [
 
 const thisYear = new Date().getFullYear();
 
-const RevenueChart = () => {
+const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
   const yearList = useRef(
     Array(10)
       .fill("")
@@ -122,6 +123,9 @@ const RevenueChart = () => {
         <div className="animate-pulse h-[218px] my-2 w-[90%] mx-auto  bg-neutral-500 rounded-lg" />
       );
     }
+    if (!isPremium) {
+      return <LockComponent className="h-[218px]" />;
+    }
     if (!data) {
       return (
         <div className="flex flex-col items-center gap-3 justify-center h-[218px] my-2">
@@ -152,21 +156,25 @@ const RevenueChart = () => {
         <MyText variant="heading-md" textClass="mr-auto">
           Revenue
         </MyText>
-        <FinancialSelect
-          options={yearList.current}
-          value={year}
-          onChange={setYear}
-        />
-        <FinancialSelect
-          options={quarterList}
-          value={period}
-          onChange={setPeriod}
-        />
+        {isPremium && (
+          <>
+            <FinancialSelect
+              options={yearList.current}
+              value={year}
+              onChange={setYear}
+            />
+            <FinancialSelect
+              options={quarterList}
+              value={period}
+              onChange={setPeriod}
+            />
+          </>
+        )}
       </div>
       {content()}
     </div>
   );
-};
+}, true);
 
 //#region handler
 function convertData(data: Data): DataChart[] {

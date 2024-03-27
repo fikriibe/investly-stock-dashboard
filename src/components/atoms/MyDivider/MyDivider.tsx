@@ -1,14 +1,14 @@
-import React, { FC } from "react"
-import { MyText } from ".."
+import React, { FC } from "react";
+import { MyText } from "..";
 
-type DividerDirection = "horizontal" | "vertical"
-type DividerVariant = "line" | "dashed" | "line-4px" | "block" | "center-text"
+type DividerDirection = "horizontal" | "vertical";
+type DividerVariant = "line" | "dashed" | "line-4px" | "block" | "center-text";
 
 interface MyDividerProps {
-  direction?: DividerDirection
-  variant?: DividerVariant
-  textCenter?: string
-  className?: string
+  direction?: DividerDirection;
+  variant?: DividerVariant;
+  textCenter?: string;
+  className?: string;
 }
 
 const EnumStyle: Record<DividerDirection, Record<DividerVariant, string>> = {
@@ -26,7 +26,7 @@ const EnumStyle: Record<DividerDirection, Record<DividerVariant, string>> = {
     block: "border-b-8 border-neutral-600 w-[4px] h-full",
     "center-text": "",
   },
-}
+};
 
 const MyDivider: FC<MyDividerProps> = ({
   className,
@@ -34,24 +34,25 @@ const MyDivider: FC<MyDividerProps> = ({
   variant = "line",
   textCenter,
 }) => {
-  const style = EnumStyle[direction][variant]
+  const style = EnumStyle[direction][variant];
   if (variant === "center-text") {
     return (
       <div
         data-testid="my-divider"
-        className={`w-full flex justify-center items-center ${className}`}
+        className={`w-full flex justify-center items-center  relative ${className}`}
       >
         <div className="w-full h-[1px] bg-neutral-600" />
         <MyText
           variant="paragraph-sm"
-          containerStyle="absolute bg-surface px-6"
+          containerStyle="absolute bg-surface px-6 -top-2"
+          color="text-neutral-500"
         >
           {textCenter}
         </MyText>
       </div>
-    )
+    );
   }
-  return <div data-testid="my-divider" className={`${style} ${className}`} />
-}
+  return <div data-testid="my-divider" className={`${style} ${className}`} />;
+};
 
-export default MyDivider
+export default MyDivider;

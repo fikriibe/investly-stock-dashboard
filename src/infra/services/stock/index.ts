@@ -130,6 +130,6 @@ export class StockService extends HttpBaseClient {
     ({
       code,
     }: StockType.FinancialSummary.Request): Promise<StockType.FinancialSummary.Response> =>
-      this.get(`/v1/stock/${code}/financial/summary`)
+      this.get(`/v1/stock/${code}/financial/summary`, { timeout: 40000 })
   );
 }

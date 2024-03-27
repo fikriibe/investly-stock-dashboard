@@ -34,4 +34,16 @@ export class UserAccountService extends HttpBaseClient {
     (): Promise<UserAccountServiceType.Profile.Response> =>
       this.get("v1/profile")
   );
+  plan = this.withQuery(
+    "plan",
+    (): Promise<UserAccountServiceType.Plan.Response> =>
+      this.get("v1/subscription-plan")
+  );
+  googleAuth = this.withQuery(
+    "google-auth",
+    (
+      params: UserAccountServiceType.GoogleAuth.Request
+    ): Promise<UserAccountServiceType.GoogleAuth.Response> =>
+      this.post("v1/login/google", params)
+  );
 }
