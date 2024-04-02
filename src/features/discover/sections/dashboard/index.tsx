@@ -1,4 +1,4 @@
-import DashboardAUM from "@features/discover/components/aum";
+import DashboardAUM from "@features/discover/components/dashboard-aum";
 
 const DiscoverDashboard = () => {
   return (
