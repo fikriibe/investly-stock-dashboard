@@ -368,12 +368,14 @@ export namespace StockType {
 
     export interface Response
       extends InvestlyApiResponse<{
-        source: {
-          label: string;
-          percentage: number;
-          value: number;
-        }[];
-        data: ItemData;
+        source:
+          | {
+              label: string;
+              percentage: number;
+              value: number;
+            }[]
+          | null;
+        data: ItemData | null;
       }> {}
   }
 
