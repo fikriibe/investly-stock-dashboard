@@ -22,15 +22,18 @@ const EnumIcon = {
 };
 
 const IndexAddItem: FC<IndexAddItemProp> = ({
-  id,
   code,
   name,
   isSelected,
   onAdd,
 }) => {
-  const handleAdd = useCallback(() => {
-    onAdd?.(code);
-  }, [code, onAdd]);
+  const handleAdd = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      onAdd?.(code);
+    },
+    [code, onAdd]
+  );
   const icon = isSelected ? "selected" : "unselected";
   return (
     <button
