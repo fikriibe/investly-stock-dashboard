@@ -6,7 +6,6 @@ import { StockType } from "@infra/services/stock/type";
 import { ListGroup } from "flowbite-react";
 import { debounce } from "lodash";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useCallback, useMemo, useState } from "react";
 import { useClickOutside } from "src/hooks/useClickOutside";
@@ -101,16 +100,6 @@ const MyHeader = () => {
 
   return (
     <div className="flex px-6 py-4 dark:bg-surface justify-between sticky top-0 border-b items-center border-neutral-600 z-40 max-h-16 gap-5">
-      <Link href={"/"}>
-        <Image
-          alt="investly-logo"
-          src={"/logo-white.webp"}
-          height={"28"}
-          width={"106"}
-          className="self-center"
-          priority
-        />
-      </Link>
       <div className="w-full max-w-lg relative" ref={componentRef}>
         <MySearchInput
           placeholder="Search Asset"
