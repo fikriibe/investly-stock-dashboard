@@ -41,7 +41,7 @@ const AUMByFund = () => {
               },
               plotOptions: {
                 pie: {
-                  innerSize: "50%",
+                  innerSize: "60%",
                   borderWidth: 0,
                   dataLabels: {
                     enabled: false,
