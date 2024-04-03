@@ -8,7 +8,8 @@ export const datePickerThemes = {
     root: {
       base: "absolute top-10 z-50 block pt-2",
       inline: "relative top-0 z-auto",
-      inner: "inline-block rounded-lg bg-white p-4 shadow-lg dark:bg-gray-700",
+      inner:
+        "inline-block rounded-lg bg-white p-4 shadow-lg dark:bg-surface border border-neutral-700",
     },
     header: {
       base: "",
@@ -17,7 +18,7 @@ export const datePickerThemes = {
       selectors: {
         base: "mb-2 flex justify-between",
         button: {
-          base: "rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600",
+          base: "rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:bg-surface dark:text-white dark:hover:bg-gray-600",
           prev: "",
           next: "",
           view: "",
@@ -34,7 +35,7 @@ export const datePickerThemes = {
         today:
           "bg-primary-300 text-white hover:bg-cyan-800 dark:bg-cyan-600 dark:hover:bg-cyan-700 text-surface",
         clear:
-          "border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600",
+          "border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:bg-surface dark:text-white dark:hover:bg-gray-600",
       },
     },
   },

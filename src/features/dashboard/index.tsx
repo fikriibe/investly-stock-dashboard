@@ -6,7 +6,6 @@ import useWatchlist from "./hooks/useWatchlist";
 import { stockService } from "@infra/services";
 import { ROUTES } from "src/routes";
 import dynamic from "next/dynamic";
-import { MyDatePicker } from "@components/molecules";
 
 const LazyLoading = () => <div className="text-center">loading...</div>;
 
@@ -85,9 +84,6 @@ const Dashboard = () => {
 
   return (
     <div className="flex h-fit flex-col py-6 overflow-y-auto">
-      <div className="w-40">
-        <MyDatePicker />
-      </div>
       <WatchListLazy
         data={watchList?.data}
         isLoading={watchlistLoading}
