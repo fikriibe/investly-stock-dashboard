@@ -4,7 +4,7 @@ import DiscoverAUMAsset from "../discover-aum-asset";
 const DashboardCompareAUM = () => {
   const options = ["1M", "3M", "6M", "9M", "Last Year"];
   return (
-    <div className="border border-neutral-600 rounded-md h-full">
+    <div className="border border-neutral-600 rounded-xl h-full">
       <MyText variant="heading-md" textClass="m-4">
         AUM Compare by Fund
       </MyText>
