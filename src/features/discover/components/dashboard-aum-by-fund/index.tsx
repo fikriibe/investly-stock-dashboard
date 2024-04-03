@@ -24,7 +24,7 @@ const AUMByFund = () => {
     (topAUM.y / EXAMPLE_DATA.reduce((acc, curr) => acc + curr.y, 0)) * 100;
 
   return (
-    <div className="border border-neutral-600 rounded-md">
+    <div className="border border-neutral-600 rounded-xl">
       <MyText variant="heading-md" textClass="m-4">
         Top AUM By Fund
       </MyText>
