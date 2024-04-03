@@ -55,7 +55,7 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
   const data = response?.data;
 
   const options = useMemo<Highcharts.Options>(() => {
-    if (!data) {
+    if (!data || !data.data || !data.source) {
       return {};
     }
 
@@ -100,7 +100,7 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
           keys: ["from", "to", "weight", "color"],
           data: [
             ...data.source.map(({ label, value }) =>
-              createSeriesData(label, data.data.label, value)
+              createSeriesData(label, data.data?.label ?? "", value)
             ),
             ...convertData(data.data),
           ],

@@ -360,6 +360,12 @@ export namespace StockType {
       expense?: ItemData[];
     }
 
+    export interface SourceData {
+      label: string;
+      percentage: number;
+      value: number;
+    }
+
     export interface Request {
       code: string;
       period: "Q1" | "Q2" | "Q3" | "Q4" | "FY";
@@ -368,12 +374,8 @@ export namespace StockType {
 
     export interface Response
       extends InvestlyApiResponse<{
-        source: {
-          label: string;
-          percentage: number;
-          value: number;
-        }[];
-        data: ItemData;
+        source: SourceData[] | null;
+        data: ItemData | null;
       }> {}
   }
 
