@@ -9,7 +9,7 @@ const DashboardAUM = () => {
   const color700 = getTwColor("neutral-700");
 
   return (
-    <div className="border border-neutral-600 rounded-md">
+    <div className="border border-neutral-600 rounded-xl">
       <MyText variant="heading-md" textClass="m-4">
         AUM
       </MyText>
