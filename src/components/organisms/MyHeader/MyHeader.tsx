@@ -100,6 +100,7 @@ const MyHeader = () => {
 
   return (
     <div className="flex px-6 py-4 dark:bg-surface justify-between sticky top-0 border-b items-center border-neutral-600 z-40 max-h-16 gap-5">
+      <div />
       <div className="w-full max-w-lg relative" ref={componentRef}>
         <MySearchInput
           placeholder="Search Asset"
