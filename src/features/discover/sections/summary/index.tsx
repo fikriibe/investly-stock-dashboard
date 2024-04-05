@@ -1,4 +1,5 @@
 import SummaryAum from "@features/discover/components/summary-aum";
+import SummarySector from "@features/discover/components/summary-by-sector";
 import SummaryPie from "@features/discover/components/summary-pie";
 
 const DiscoverSummary = () => {
@@ -16,7 +17,7 @@ const DiscoverSummary = () => {
             { name: "Ind. Dasar & Kimia", y: 220 },
           ]}
         />
-        {/* TODO: NEED TO ADD SECTOR QUANTITY  */}
+        <SummarySector />
         <SummaryPie
           title="By Asset Type"
           seriesData={[
