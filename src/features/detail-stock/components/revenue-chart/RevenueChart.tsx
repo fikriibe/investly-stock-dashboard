@@ -1,7 +1,6 @@
-import { MyButton, MyIcon, MyText } from "@components/atoms";
+import { MyButton, MyIcon, MySelect, MyText } from "@components/atoms";
 import { withPremiumContent } from "@components/template/premium-content";
 import { MyChart } from "@components/molecules";
-import FinancialSelect from "@features/detail-stock/components/select";
 import { stockService } from "@infra/services";
 import { StockType } from "@infra/services/stock/type";
 import { getTwColor } from "@utils/color";
@@ -158,12 +157,12 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
         </MyText>
         {isPremium && (
           <>
-            <FinancialSelect
+            <MySelect
               options={yearList.current}
               value={year}
               onChange={setYear}
             />
-            <FinancialSelect
+            <MySelect
               options={quarterList}
               value={period}
               onChange={setPeriod}

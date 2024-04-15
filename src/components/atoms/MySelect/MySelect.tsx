@@ -7,11 +7,7 @@ interface Props<T> {
   onChange?: (val: T) => void;
 }
 
-function FinancialSelect<T extends string>({
-  options,
-  value,
-  onChange,
-}: Props<T>) {
+function MySelect<T extends string>({ options, value, onChange }: Props<T>) {
   const selectRef = useRef<HTMLSelectElement>(null);
   return (
     <select
@@ -29,4 +25,4 @@ function FinancialSelect<T extends string>({
   );
 }
 
-export default FinancialSelect;
+export default MySelect;
