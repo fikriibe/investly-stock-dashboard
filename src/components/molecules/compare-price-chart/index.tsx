@@ -3,7 +3,7 @@ import { MyChart, MyEmptyList } from "@components/molecules";
 import { StockType } from "@infra/services/stock/type";
 import { Spinner } from "flowbite-react";
 import React, { FC, useMemo } from "react";
-import { ARRAY_FILTER } from "../stock-price-chart/config";
+import { ARRAY_FILTER } from "../../../features/detail-stock/components/stock-price-chart/config";
 import { TimeSeries, generateConfig } from "./config";
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
   refetchChart?: () => void;
 };
 
-const ComparePriceChart: FC<Props> = ({
+const MyComparePriceChart: FC<Props> = ({
   data,
   isLoading,
   timeFrame,
@@ -66,4 +66,4 @@ const ComparePriceChart: FC<Props> = ({
   );
 };
 
-export default ComparePriceChart;
+export default MyComparePriceChart;
