@@ -21,8 +21,10 @@ const SummarySector = () => {
 
   const dataValues = [5, 3, 4, 7, 2, 6, 6, 1, 4, 2, 5];
   return (
-    <div className="border border-neutral-600 rounded-[12px] flex flex-col items-center justify-center">
-      <MyText variant="heading-sm">By Sector Quantity</MyText>
+    <div className="border border-neutral-600 rounded-[12px] items-center justify-center">
+      <MyText variant="heading-sm" containerStyle="w-full text-center mt-4">
+        By Sector Quantity
+      </MyText>
       <MyChart
         id="aum-by-sector-quantity"
         options={{

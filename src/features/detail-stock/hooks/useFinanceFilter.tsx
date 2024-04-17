@@ -1,6 +1,6 @@
 import React, { useCallback, useReducer } from "react";
 import { StockType } from "@infra/services/stock/type";
-import FinancialSelect from "../components/select";
+import { MySelect } from "@components/atoms";
 
 type Periode = StockType.FinancialV2.Request["period"];
 type Currency = "IDR" | "USD";
@@ -143,22 +143,22 @@ export default function useFinanceFilter() {
             className="flex gap-2 items-center px-4 border-b border-neutral-700 pb-4"
             key="filter-tab"
           >
-            <FinancialSelect
+            <MySelect
               options={periodeOptions}
               value={state.period}
               onChange={onChangePeriod}
             />
-            <FinancialSelect
+            <MySelect
               options={timeFrameOptions}
               value={state.timeframe}
               onChange={onChangeTimeframe}
             />
-            <FinancialSelect
+            <MySelect
               options={currencyOptions}
               value={state.currency}
               onChange={onChangeCurrency}
             />
-            <FinancialSelect
+            <MySelect
               options={monetaryUnitOptions}
               value={state.monetaryUnit}
               onChange={onChangeMonetaryUnit}

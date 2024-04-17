@@ -1,5 +1,6 @@
 import SummaryAum from "@features/discover/components/summary-aum";
 import SummarySector from "@features/discover/components/summary-by-sector";
+import SummaryHoldingList from "@features/discover/components/summary-holding-list";
 import SummaryPie from "@features/discover/components/summary-pie";
 
 const DiscoverSummary = () => {
@@ -27,6 +28,7 @@ const DiscoverSummary = () => {
           ]}
         />
       </div>
+      <SummaryHoldingList />
     </>
   );
 };

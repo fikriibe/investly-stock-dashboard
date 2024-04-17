@@ -16,24 +16,27 @@ const MySidebar = () => {
     { icon: "file", link: "/file" },
   ]).current;
 
-  const renderMenu = useCallback((item: Menu) => {
-    const active = router.pathname.includes(item.link);
-    return (
-      <li
-        className={`p-[10px] rounded-md ${active ? "bg-neutral-600" : ""}`}
-        key={item.link}
-      >
-        <Link href={item.link}>
-          <MyIcon
-            name={item.icon}
-            width={20}
-            height={20}
-            fill={active ? "primary-300" : "white"}
-          />
-        </Link>
-      </li>
-    );
-  }, []);
+  const renderMenu = useCallback(
+    (item: Menu) => {
+      const active = router.pathname.includes(item.link);
+      return (
+        <li
+          className={`p-[10px] rounded-md ${active ? "bg-neutral-600" : ""}`}
+          key={item.link}
+        >
+          <Link href={item.link}>
+            <MyIcon
+              name={item.icon}
+              width={20}
+              height={20}
+              fill={active ? "primary-300" : "white"}
+            />
+          </Link>
+        </li>
+      );
+    },
+    [router.pathname]
+  );
 
   return (
     <div className="h-full min-h-[100vh] bg-neutral-700 px-4 py-3 sticky top-0">
