@@ -2,6 +2,7 @@ import { MyText } from "@components/atoms";
 import { MyTabs } from "@components/molecules";
 import DiscoverDashboard from "./sections/dashboard";
 import DiscoverSummary from "./sections/summary";
+import DiscoverAssetClass from "./sections/asset-class";
 
 const Discover = () => {
   return (
@@ -13,6 +14,7 @@ const Discover = () => {
         data={[
           { title: "Dashboard", children: <DiscoverDashboard /> },
           { title: "Summary", children: <DiscoverSummary /> },
+          { title: "Asset Class", children: <DiscoverAssetClass /> },
         ]}
       />
     </div>
