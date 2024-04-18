@@ -7,8 +7,11 @@ const TopHoldings = () => {
   const percentageTextColor = true ? "text-green-300" : "text-red-300";
   return (
     <div className="border border-neutral-500 rounded-[12px]">
-      <MyText containerStyle="px-4 pt-4">
-        Top 10 Holdings: Rp142M
+      <MyText
+        variant="heading-md"
+        containerStyle="p-4 border-b border-neutral-700"
+      >
+        Top 10 Holdings: Rp142M{" "}
         <span className={`font-normal text-sm ${percentageTextColor}`}>
           +24%
         </span>
