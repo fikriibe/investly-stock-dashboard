@@ -98,7 +98,7 @@ const Dashboard = () => {
           showButton={true}
           onRefresh={refetchNews}
         />
-        <div>
+        <div className="flex flex-col gap-4">
           <div className="border border-neutral-600 rounded-lg py-4">
             <div className="flex justify-between items-center px-4">
               <MyText variant="heading-md" color="text-neutral-100">
@@ -112,7 +112,6 @@ const Dashboard = () => {
                 Show All
               </MyButton>
             </div>
-
             <MarketOverviewTable
               data={MOdata?.data ?? []}
               isError={MOIsError}
@@ -120,34 +119,23 @@ const Dashboard = () => {
               refetch={MoRefetch}
             />
           </div>
-          <div className="border border-neutral-600 rounded-lg mt-4">
-            <MyText
-              variant="heading-md"
-              color="text-neutral-100"
-              containerStyle="px-4 pt-4 mb-1"
-            >
-              Top gainers & losers
-            </MyText>
-            <TopGainerLoserLazy
-              data={topGainerLoser?.data}
-              isLoading={topGainerLoserLoading}
-              refetch={refetchTopGainerLoser}
-              onChangeTab={(value) => setGainerLoser(value)}
-            />
-          </div>
-          <div className="my-4">
-            <AnalysisRating
-              data={COData?.data ?? []}
-              isLoading={COIsLoading}
-              isError={COIsError}
-              refetch={CORefetch}
-              rightHeader={
-                <MyButton variant="link" size="small" href="/analysis-rating">
-                  Show all
-                </MyButton>
-              }
-            />
-          </div>
+          <TopGainerLoserLazy
+            data={topGainerLoser?.data}
+            isLoading={topGainerLoserLoading}
+            refetch={refetchTopGainerLoser}
+            onChangeTab={(value) => setGainerLoser(value)}
+          />
+          <AnalysisRating
+            data={COData?.data ?? []}
+            isLoading={COIsLoading}
+            isError={COIsError}
+            refetch={CORefetch}
+            rightHeader={
+              <MyButton variant="link" size="small" href="/analysis-rating">
+                Show all
+              </MyButton>
+            }
+          />
         </div>
       </div>
     </div>

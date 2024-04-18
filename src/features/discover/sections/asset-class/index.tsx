@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import AssetBySector from "@features/discover/components/asset-by-sector";
 import FixedIncomePerformanceChart from "@features/discover/components/fixed-income-performance-chart";
+import TopGainerLoser from "@features/dashboard/components/TopGainerLoser/TopGainerLoser";
+import TopHoldings from "@features/discover/components/top-holdings";
 
 const AssetPerformance = dynamic(
   () => import("@features/discover/components/asset-performance")
@@ -12,17 +14,9 @@ type ContentOption = "equity" | "fixed-income";
 
 const DiscoverAssetClass = () => {
   const [selected, setSelected] = useState<ContentOption>("equity");
+
   const content =
-    selected === "equity" ? (
-      <>
-        <div className="flex flex-column lg:flex-row gap-2 w-full [&>div]:flex-1">
-          <AssetBySector />
-          <div />
-        </div>
-      </>
-    ) : (
-      <FixedIncomeContent />
-    );
+    selected === "equity" ? <EquityContent /> : <FixedIncomeContent />;
 
   return (
     <div>
@@ -49,6 +43,38 @@ const DiscoverAssetClass = () => {
 };
 
 //#region CHILD COMPONENT
+const EquityContent = () => {
+  const dummyGainers = [
+    "AAPL",
+    "MSFT",
+    "TSLA",
+    "BCBA",
+    "BBNI",
+    "NSDA",
+    "ADAA",
+    "ADAS",
+  ];
+  return (
+    <div className="gap-2 w-full [&>div]:flex-1">
+      <div className="grid grid-cols-2 gap-6 mb-6">
+        <TopHoldings />
+        <TopGainerLoser
+          data={dummyGainers.map((item) => ({
+            name: item,
+            change_percentage: 20,
+            change: 0.41,
+            code: item,
+          }))}
+          isLoading={false}
+        />
+      </div>
+      <div className="w-1/2">
+        <AssetBySector />
+      </div>
+      <div />
+    </div>
+  );
+};
 const FixedIncomeContent = () => {
   const categories = [
     "2014",
