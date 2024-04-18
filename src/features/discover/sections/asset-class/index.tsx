@@ -1,6 +1,7 @@
 import { MyFilter } from "@components/atoms";
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
+import AssetBySector from "@features/discover/components/asset-by-sector";
 
 const AssetPerformance = dynamic(
   () => import("@features/discover/components/asset-performance")
@@ -29,6 +30,10 @@ const DiscoverAssetClass = () => {
       </div>
       <div className="my-6">
         <AssetPerformance />
+      </div>
+      <div className="flex flex-column lg:flex-row gap-2 w-full [&>div]:flex-1">
+        <AssetBySector />
+        <div />
       </div>
     </div>
   );
