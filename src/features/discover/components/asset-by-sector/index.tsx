@@ -26,6 +26,7 @@ const AssetBySector = () => {
 
             legend: {
               enabled: true,
+              width: 200,
               itemStyle: {
                 color: "white",
               },
@@ -63,7 +64,7 @@ const AssetBySector = () => {
             ],
           }}
         />
-        <div className="text-center absolute top-[90px] left-0 w-[75%] flex flex-col items-center">
+        <div className="text-center absolute top-[90px] left-0 w-full pr-[200px] flex flex-col items-center">
           <MyText variant="heading-sm">
             {formatNumber(DUMMY_DATA[0].y).replace(/.\d\d/, "")}%
           </MyText>
