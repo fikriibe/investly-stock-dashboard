@@ -4,6 +4,7 @@ import getSpiderwebChartOptions from "../financial-health/config";
 import { SeriesOptionsType } from "highcharts";
 import { MyText } from "@components/atoms";
 import { formatNumberShort } from "@utils/string";
+import Link from "next/link";
 
 type Props = {
   categories: string[];
@@ -33,15 +34,26 @@ const CompetitorsChart: FC<Props> = ({ categories, data, stock, color }) => {
       }),
     [categories, seriesOptions]
   );
+
+  if (!stock) {
+    return null;
+  }
+
   return (
     <div className="items-center flex flex-col w-full px-4 py-8">
       <MyChart id="spider-web-competitors" options={options} className="mb-8" />
-      <MyText variant="heading-md" textClass="text-center">
-        {stock?.name ?? "Stock"}
-      </MyText>
-      <MyText variant="paragraph-md">{stock?.code ?? "Stock"}</MyText>
+      <Link
+        href={`/stock/${stock.code}`}
+        className="text-center hover:underline text-white"
+      >
+        <MyText variant="heading-md" textClass="text-center">
+          {stock.name ?? "Stock"}
+        </MyText>
+        <MyText variant="paragraph-md">{stock.code ?? "Stock"}</MyText>
+      </Link>
+
       <MyText variant="paragraph-md" color="text-neutral-500">
-        Rp {formatNumberShort(stock?.market_cap ?? 0) ?? "0"}
+        Rp {formatNumberShort(stock.market_cap ?? 0) ?? "0"}
       </MyText>
     </div>
   );

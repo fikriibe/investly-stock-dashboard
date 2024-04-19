@@ -84,20 +84,29 @@ const TopGainerLoser: FC<Props> = ({
   }, [isLoading, refetch, response]);
 
   return (
-    <MyTabs
-      className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
-      onActiveTabChange={onTabChange}
-      data={[
-        {
-          title: "Top Gainers",
-          children: renderContent(),
-        },
-        {
-          title: "Top Losers",
-          children: renderContent(),
-        },
-      ]}
-    />
+    <div className="border border-neutral-600 rounded-lg">
+      <MyText
+        variant="heading-md"
+        color="text-neutral-100"
+        containerStyle="px-4 pt-4 mb-1"
+      >
+        Top gainers & losers
+      </MyText>
+      <MyTabs
+        className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
+        onActiveTabChange={onTabChange}
+        data={[
+          {
+            title: "Top Gainers",
+            children: renderContent(),
+          },
+          {
+            title: "Top Losers",
+            children: renderContent(),
+          },
+        ]}
+      />
+    </div>
   );
 };
 

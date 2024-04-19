@@ -8,6 +8,7 @@ import { MyDivider } from "./MyDivider";
 import { MyCheckbox } from "./MyCheckbox";
 import { MyGoogleButton } from "./MyGoogleButton";
 import { MyToggle } from "./MyToggle";
+import MySelect from "./MySelect/MySelect";
 export * from "./MyTextInput";
 export * from "./MyButton";
 
@@ -21,4 +22,5 @@ export {
   MyCheckbox,
   MyGoogleButton,
   MyToggle,
+  MySelect,
 };

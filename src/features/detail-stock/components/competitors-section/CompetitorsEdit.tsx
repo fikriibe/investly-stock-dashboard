@@ -147,9 +147,6 @@ const CompetitorsEdit: FC<Props> = ({
         showReset={isDirty}
       />
       <div>
-        <MyText variant="heading-sm" color="text-neutral-300">
-          Financial Sector
-        </MyText>
         <MyText
           variant="special-xs"
           color={substitleColor}

@@ -1,10 +1,13 @@
-import { MySearchInput, MyTabs } from "@components/molecules";
+import {
+  MyComparePriceChart,
+  MySearchInput,
+  MyTabs,
+} from "@components/molecules";
 import EmitenTags from "@features/detail-stock/components/emiten-tags";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { chartColor, getColorForValue, getTwColor } from "@utils/color";
 import useCompare from "@features/detail-stock/hooks/useCompare";
 import { MyButton, MyIcon, MyText } from "@components/atoms";
-import ComparePriceChart from "@features/detail-stock/components/compare-price-chart";
 import { useRouter } from "next/router";
 import useCompareStockSearch from "@features/detail-stock/hooks/useCompareStockSearch";
 import { ListGroup } from "flowbite-react";
@@ -519,7 +522,7 @@ const CompareSection = () => {
         <div className="p-4">
           <MyText variant="heading-md">Price Performance History</MyText>
         </div>
-        <ComparePriceChart
+        <MyComparePriceChart
           data={priceCompare}
           timeFrame={timeFilter}
           onPressFilter={onChangeTimeFilter}
