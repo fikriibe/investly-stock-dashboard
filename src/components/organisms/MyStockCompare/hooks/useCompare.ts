@@ -4,7 +4,13 @@ import { chartColor } from "@utils/color";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
-export default function useCompare({ code }: { code?: string }) {
+export default function useCompare({
+  code,
+  withCompareChart,
+}: {
+  code?: string;
+  withCompareChart?: boolean;
+}) {
   const [emiten, setEmiten] = useState<StockType.StockList.IndexItem[]>([]);
   const [priceCompare, setPriceCompare] = useState<any>([]);
   const [timeFilter, setTimeFilter] =
@@ -23,20 +29,22 @@ export default function useCompare({ code }: { code?: string }) {
   const { mutate: saveComparison } = stockService.saveComparison.mutation({});
 
   const fetchPrice = useCallback(async () => {
-    try {
-      const mappedPromise = emiten.map(async (item) => {
-        return await mutateAsync({ code: item.code, timeframe: timeFilter });
-      });
-      const result = await Promise.all(mappedPromise);
-      return result.map(({ data }, idx) => ({
-        name: emiten[idx].code,
-        data: formatDatePrice(data),
-        color: chartColor[idx],
-      }));
-    } catch (error) {
-      return [];
+    if (withCompareChart) {
+      try {
+        const mappedPromise = emiten.map(async (item) => {
+          return await mutateAsync({ code: item.code, timeframe: timeFilter });
+        });
+        const result = await Promise.all(mappedPromise);
+        return result.map(({ data }, idx) => ({
+          name: emiten[idx].code,
+          data: formatDatePrice(data),
+          color: chartColor[idx],
+        }));
+      } catch (error) {
+        return [];
+      }
     }
-  }, [emiten, mutateAsync, timeFilter]);
+  }, [emiten, mutateAsync, timeFilter, withCompareChart]);
 
   const onSaveComparison = useCallback(
     (emitens: StockType.StockList.IndexItem[]) => {
@@ -70,10 +78,12 @@ export default function useCompare({ code }: { code?: string }) {
   };
 
   useEffect(() => {
-    fetchPrice().then((mutatedResults) => {
-      setPriceCompare(mutatedResults);
-    });
-  }, [fetchPrice]);
+    if (withCompareChart) {
+      fetchPrice().then((mutatedResults) => {
+        setPriceCompare(mutatedResults);
+      });
+    }
+  }, [fetchPrice, withCompareChart]);
 
   return {
     emiten,

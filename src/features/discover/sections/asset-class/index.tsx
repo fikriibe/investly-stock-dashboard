@@ -5,6 +5,7 @@ import AssetBySector from "@features/discover/components/asset-by-sector";
 import FixedIncomePerformanceChart from "@features/discover/components/fixed-income-performance-chart";
 import TopGainerLoser from "@features/dashboard/components/TopGainerLoser/TopGainerLoser";
 import TopHoldings from "@features/discover/components/top-holdings";
+import { MyStockCompare } from "@components/organisms";
 
 const AssetPerformance = dynamic(
   () => import("@features/discover/components/asset-performance")
@@ -68,7 +69,8 @@ const EquityContent = () => {
           isLoading={false}
         />
       </div>
-      <div className="w-1/2">
+      <MyStockCompare stockCode="BBCA" title="Fundamental Ratio" />
+      <div className="w-1/2 mt-6">
         <AssetBySector />
       </div>
       <div />
