@@ -36,7 +36,7 @@ const MySidebar = () => {
   }, []);
 
   return (
-    <div className="h-full min-h-[100vh] bg-neutral-700 px-4 py-3 sticky top-0">
+    <div className="bg-neutral-700 px-4 py-3 sidebar">
       <div className="p-2 mb-6 h-10 w-10">
         <Link href="/">
           <Image
