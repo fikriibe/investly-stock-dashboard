@@ -13,7 +13,7 @@ const MySidebar = () => {
     { icon: "house", link: "/dashboard" },
     { icon: "compas", link: "/compas" },
     { icon: "chart-pie", link: "/chart" },
-    { icon: "file", link: "/file" },
+    { icon: "file", link: "/backoffice" },
   ]).current;
 
   const renderMenu = useCallback(
