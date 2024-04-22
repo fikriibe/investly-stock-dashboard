@@ -27,6 +27,35 @@ input::placeholder {
   color: #bababd;
 }
 
+/* Template ROOT */
+.root-template {
+  display: grid;
+  grid-template-columns: 72px 1fr 1fr 1fr;
+  grid-template-areas: 
+    "trial trial trial trial"
+    "sidebar header header header"
+    "sidebar main main main";
+  overflow: hidden;
+  height: 100vh;
+}
+
+.root-template>.trial {
+  grid-area: trial;
+}
+
+.root-template>.header {
+  grid-area: header;
+}
+
+.root-template>.sidebar {
+  grid-area: sidebar;
+}
+
+.root-template>.main {
+  grid-area: main;
+  overflow: scroll;
+}
+
 /* Custom scrollbar styles for Chrome */
 ::-webkit-scrollbar {
   width: 4px;
@@ -41,3 +70,5 @@ input::placeholder {
   background-color: #383842; /* Change this color to your desired track color */
   border-radius: 6px;
 }
+
+
