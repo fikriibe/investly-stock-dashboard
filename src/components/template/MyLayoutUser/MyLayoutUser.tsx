@@ -18,50 +18,52 @@ const MyLayoutUser: FC<Props> = ({ children, rootName, ...myLayoutProps }) => {
     }
   );
 
-  const overDay = useMemo(() => {
-    if(!data?.data.subscription) {
+  const remainingDay = useMemo(() => {
+    if (!data?.data.subscription) {
       return 0;
-    } 
+    }
     const { plan, end_date } = data?.data.subscription;
-    if(plan.code === "TRIAL_7_DAYS") {
+    if (plan.code === "TRIAL_7_DAYS") {
       const now = new Date().getTime();
       const end = new Date(end_date).getTime();
       return Math.ceil((end - now) / (1000 * 60 * 60 * 24));
     }
     return 0;
-  }
-  ,[data]);
+  }, [data]);
 
-
-  
   return (
     <MyLayout {...myLayoutProps}>
       <main className="root-template">
-      {!overDay && <FreeTrialFlag overDay={overDay} />}  
-      <MyHeader />
-      <MySidebar />
-      <div className="main">
-        {children}
-      <MyFooter />
-      </div>
-          
+        {!remainingDay && <FreeTrialFlag remainingDay={remainingDay} />}
+        <MyHeader />
+        <MySidebar />
+        <div className="main">
+          {children}
+          <MyFooter />
+        </div>
       </main>
     </MyLayout>
   );
 };
 
-const FreeTrialFlag = ({ overDay }:{overDay:number}) => {
+const FreeTrialFlag = ({ remainingDay }: { remainingDay: number }) => {
   return (
     <div className="bg-warning-300 text-center p-2 flex items-center justify-center gap-5 trial">
       <MyText variant="paragraph-md" color="text-neutral-700">
-      ⌛️ You are currently enjoying our trial version. The trial period will end in <b>{overDay} days.</b>
+        ⌛️ You are currently enjoying our trial version. The trial period will
+        end in <b>{remainingDay} days.</b>
       </MyText>
       <MyButton variant="primary" href="/plan" size="small">
-        <MyIcon name="unlock" width={12} height={12} fill={getTwColor("neutral-700")} />
+        <MyIcon
+          name="unlock"
+          width={12}
+          height={12}
+          fill={getTwColor("neutral-700")}
+        />
         Unlock Now
       </MyButton>
     </div>
   );
-}
+};
 
 export default MyLayoutUser;
