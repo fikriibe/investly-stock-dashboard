@@ -1,3 +1,5 @@
 import { MyHeader } from "./MyHeader";
 import { MyFooter } from "./MyFooter";
-export { MyFooter, MyHeader };
+import MyStockCompare from "./MyStockCompare";
+
+export { MyFooter, MyHeader, MyStockCompare };
