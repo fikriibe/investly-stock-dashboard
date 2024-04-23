@@ -31,7 +31,7 @@ input::placeholder {
 .root-template {
   display: grid;
   grid-template-columns: 72px 1fr 1fr 1fr;
-  grid-template-areas: 
+  grid-template-areas:
     "trial trial trial trial"
     "sidebar header header header"
     "sidebar main main main";
@@ -39,19 +39,19 @@ input::placeholder {
   height: 100vh;
 }
 
-.root-template>.trial {
+.root-template > .trial {
   grid-area: trial;
 }
 
-.root-template>.header {
+.root-template > .header {
   grid-area: header;
 }
 
-.root-template>.sidebar {
+.root-template > .sidebar {
   grid-area: sidebar;
 }
 
-.root-template>.main {
+.root-template > .main {
   grid-area: main;
   overflow: scroll;
 }
@@ -71,4 +71,9 @@ input::placeholder {
   border-radius: 6px;
 }
 
-
+select option {
+  background-color: #383842;
+  color: white;
+  font-size: 14;
+  font-weight: 400;
+}

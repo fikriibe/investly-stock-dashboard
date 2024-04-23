@@ -1,12 +1,16 @@
 import { MyButton, MyIcon, MyText } from "@components/atoms";
 import MyTable from "@components/molecules/table/MyTable";
-import React from "react";
+import React, { FC, useCallback } from "react";
 import { fileColumn, files } from "./config";
 
-const FileTable = () => {
-  const UploadButton = () => {
+type Props = {
+  onPressUpload: () => void;
+};
+
+const FileTable: FC<Props> = ({ onPressUpload }) => {
+  const UploadButton = useCallback(() => {
     return (
-      <MyButton isIcon variant="secondary">
+      <MyButton isIcon variant="secondary" onClick={onPressUpload}>
         <div className="px-3 flex items-center gap-2">
           <MyIcon name="arrow-up-line" size={12} fill="primary-300" />
           <MyText variant="button-sm" color="text-primary-300">
@@ -15,7 +19,8 @@ const FileTable = () => {
         </div>
       </MyButton>
     );
-  };
+  }, [onPressUpload]);
+
   const EmptyState = () => {
     return (
       <div className="w-full flex flex-col justify-center h-64 gap-4 items-center">
