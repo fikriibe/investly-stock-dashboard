@@ -3,6 +3,7 @@ import {
   InvestlyApiResponse,
   InvestlyRequestPagination,
 } from "@type/api";
+import exp from "constants";
 
 export namespace StockType {
   export namespace MarketOverview {
@@ -376,7 +377,7 @@ export namespace StockType {
       extends InvestlyApiResponse<{
         source: SourceData[] | null;
         data: ItemData | null;
-      }> {}
+      }> { }
   }
 
   export namespace ConsensusOverview {
@@ -431,17 +432,17 @@ export namespace StockType {
     export interface Request {
       code: string;
       timeframe?:
-        | "1D"
-        | "1W"
-        | "1M"
-        | "3M"
-        | "6M"
-        | "1Y"
-        | "3Y"
-        | "5Y"
-        | "10Y"
-        | "YTD"
-        | "ALL";
+      | "1D"
+      | "1W"
+      | "1M"
+      | "3M"
+      | "6M"
+      | "1Y"
+      | "3Y"
+      | "5Y"
+      | "10Y"
+      | "YTD"
+      | "ALL";
     }
     export type Response = InvestlyApiResponse<
       {
@@ -499,5 +500,53 @@ export namespace StockType {
     export type Response = InvestlyApiResponse<
       Record<"code" | "summary", string>
     >;
+  }
+
+  export type Matrix = {
+    code:string
+    label:string
+    desc:string
+    is_premium:boolean
+    category:string
+    unit:string
+    default_period:string
+  }
+
+  export type MatrixView = {
+    id: string
+    title: string
+    matrices: Matrix[]
+  }
+
+  export namespace ComparisonGetAllMatrixView {
+    
+    export type Request = {
+      code: string;
+    };
+    export type Response = InvestlyApiResponse<MatrixView[]>;
+  }
+
+  export namespace ComparisonCreateMatrixView {
+    export type Request = {
+      code: string;
+      title: string,
+      matrices: string[]
+    };
+    export type Response = InvestlyApiResponse<MatrixView[]>;
+  }
+
+  export namespace ComparisonSaveMatrixView {
+    export type Request = {
+      code: string;
+      viewId  : string;
+      matrices: string[]
+    };
+    export type Response = InvestlyApiResponse<null>;
+  }
+
+  export namespace ListMatrixDict {
+    export type Response = InvestlyApiResponse<Matrix[]>;
+
+    export type ResponseGroupBy = InvestlyApiResponse<Record<string, Matrix[]>>;
   }
 }

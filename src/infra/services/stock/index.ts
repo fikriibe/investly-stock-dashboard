@@ -132,4 +132,43 @@ export class StockService extends HttpBaseClient {
     }: StockType.FinancialSummary.Request): Promise<StockType.FinancialSummary.Response> =>
       this.get(`/v1/stock/${code}/financial/summary`, { timeout: 40000 })
   );
+
+  comparisonGetAllMatrixView = this.withQuery(
+    "stock/comparison-get-all-metrix-view",
+    ({
+      code,
+    }: StockType.ComparisonGetAllMatrixView.Request): Promise<StockType.ComparisonGetAllMatrixView.Response> =>
+      this.get(`/v1/stock/${code}/comparison-preference/matrix`)
+  );
+
+  comparisonCreateMatrixView = this.withQuery(
+    "stock/comparison-create-metrix-view",
+    ({
+      code,
+      ...data
+    }: StockType.ComparisonCreateMatrixView.Request): Promise<StockType.ComparisonCreateMatrixView.Response> =>
+      this.post(`/v1/stock/${code}/comparison-preference/matrix/view`, data)
+  );
+
+  comparisonSaveMatrixView = this.withQuery(
+    "stock/comparison-save-metrix-view",
+    ({
+      code,
+      viewId,
+      matrices
+    }: StockType.ComparisonSaveMatrixView.Request): Promise<StockType.ComparisonSaveMatrixView.Response> =>
+      this.put(`/v1/stock/${code}/comparison-preference/matrix/view/${viewId}`, {matrices})
+  );
+
+  listMatrixDict = this.withQuery(
+    "stock/list-matrix-dict",
+    (): Promise<StockType.ListMatrixDict.Response> =>
+      this.get(`/v1/matrix`)
+  );
+
+  listMatrixDictByGroup = this.withQuery(
+    "stock/list-matrix-dict",
+    (): Promise<StockType.ListMatrixDict.ResponseGroupBy> =>
+      this.get(`/v1/matrix`, { params: { group_by: "CATEGORY" } })
+  );
 }
