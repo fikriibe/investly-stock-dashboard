@@ -34,7 +34,7 @@ const MyLayoutUser: FC<Props> = ({ children, rootName, ...myLayoutProps }) => {
   return (
     <MyLayout {...myLayoutProps}>
       <main className="root-template">
-        {!remainingDay && <FreeTrialFlag remainingDay={remainingDay} />}
+        {remainingDay && <FreeTrialFlag remainingDay={remainingDay} />}
         <MyHeader />
         <MySidebar />
         <div className="main">

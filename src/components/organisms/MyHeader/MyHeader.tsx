@@ -1,26 +1,23 @@
-import { MyAvatar, MyText } from "@components/atoms";
+import { MyAvatar, MyButton, MyText } from "@components/atoms";
 import { MySearchInput } from "@components/molecules";
 import { localTemp } from "@infra/libs/storage";
-import { stockService } from "@infra/services";
+import { stockService, userAccountService } from "@infra/services";
 import { StockType } from "@infra/services/stock/type";
 import { ListGroup } from "flowbite-react";
 import { debounce } from "lodash";
 import Image from "next/image";
-import { useRouter } from "next/router";
-import React, { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useClickOutside } from "src/hooks/useClickOutside";
 
 const MyHeader = () => {
-  const { push } = useRouter();
-  const [showDropdown, setShowDropdown] = useState(false);
-  const { logout } = localTemp.useAuthStore();
+  
+  
   const [focus, setFocus] = useState(false);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  
   const { componentRef } = useClickOutside(() => setFocus(false));
-  const { componentRef: profileBarRef } = useClickOutside(() =>
-    setShowDropdown(false)
-  );
+  
 
   const { data, mutate } = stockService.stockList.mutation({
     onSettled: () => setIsLoading(false),
@@ -28,7 +25,7 @@ const MyHeader = () => {
 
   const getData = useMemo(() => debounce(mutate, 300), [mutate]);
 
-  const gotoSubs = () => push("/profile/subscription");
+  
 
   const onSearch = useCallback(
     (value: string) => {
@@ -117,29 +114,65 @@ const MyHeader = () => {
           </div>
         )}
       </div>
-
-      <div className="relative" ref={profileBarRef}>
-        <MyAvatar
-          type="icon"
-          onClick={() => setShowDropdown((prev) => !prev)}
-        />
-        {showDropdown && (
-          <div
-            className={
-              "h-fit absolute w-40 flex flex-col bg-neutral-700 shadow-2xl rounded-lg right-0 top-6"
-            }
-          >
-            <button onClick={gotoSubs}>
-              <MyText containerStyle="px-4 py-4 text-left">My Account</MyText>
-            </button>
-            <button onClick={logout}>
-              <MyText containerStyle="px-4 py-4 text-left">Logout</MyText>
-            </button>
-          </div>
-        )}
-      </div>
+      <MyHeaderMenu />
     </div>
   );
 };
+
+const MyHeaderMenu = () => {
+  const { data } = userAccountService.profile.query({}, { enabled: false });
+  const { componentRef: profileBarRef } = useClickOutside(() =>
+    setShowDropdown(false)
+  );
+  const [showDropdown, setShowDropdown] = useState(false);
+
+
+  const { logout } = localTemp.useAuthStore();
+
+  return <div className="relative flex flex-col" ref={profileBarRef}>
+  <MyAvatar
+    type="icon"
+    size="lg"
+    onClick={() => setShowDropdown((prev) => !prev)}
+  />
+  <MyText>
+    {data?.data.name}
+  </MyText>
+  {showDropdown && (
+    <div
+      className={
+        "h-fit absolute w-[240px] flex flex-col bg-neutral-700 shadow-2xl rounded-lg right-0 top-6 [&>div]:px-5 [&>div]:flex [&>div]:flex-col"
+      }
+    >
+      <div className="border-b border-b-neutral-600 py-4 gap-3">
+      <MyText variant="heading-lg">
+        Account
+      </MyText>
+      <div className="flex gap-2 items-center">
+        <MyAvatar size="lg" />
+        <div>
+          <MyText variant="heading-sm" textClass="mb-1">
+            {data?.data.name || "-"}
+          </MyText>
+          <MyText variant="paragraph-md">
+            {data?.data.email}
+          </MyText>
+        </div>
+      </div>
+      </div>
+      <div className="border-b border-b-neutral-600 py-2">
+        <MyButton variant="link" containerStyle="w-full flex" href="/profile/subscription">
+          Edit Profile
+        </MyButton>
+      </div>
+      <div className="py-2">
+        <MyButton variant="link" containerStyle="w-full flex" onClick={logout}>
+          Logout
+        </MyButton>
+      </div>
+    </div>
+  )}
+</div>
+}
 
 export default MyHeader;
