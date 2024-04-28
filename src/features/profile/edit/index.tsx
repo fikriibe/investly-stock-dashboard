@@ -30,7 +30,7 @@ const EditProfile = () => {
         }
     })
     const imageInputRef = useRef<HTMLInputElement>(null)
-    const { register, handleSubmit, setValue, control } = useForm({
+    const { register, handleSubmit, setValue, control, formState: { errors } } = useForm({
         defaultValues,
         resolver: zodResolver(Schema),
         mode: "onTouched"
@@ -81,7 +81,7 @@ const EditProfile = () => {
                             </div>
                         )
                     }} />
-                    <MyTextInput label="Name" placeholder="Your Name" {...register('name')} />
+                    <MyTextInput label="Name" placeholder="Your Name" {...register('name')} errorText={errors.name?.message} />
                     <MyTextInput label="Email" placeholder="Your Email" disabled value={data?.data.email} />
                     <MyButton containerStyle="self-end" type="submit">
                         Save Profile
