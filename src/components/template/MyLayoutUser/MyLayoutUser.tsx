@@ -33,12 +33,14 @@ const MyLayoutUser: FC<Props> = ({ children, rootName, ...myLayoutProps }) => {
 
   return (
     <MyLayout {...myLayoutProps}>
-      <main className="root-template">
-        {remainingDay && <FreeTrialFlag remainingDay={remainingDay} />}
+      <main className={`root-template ${!!remainingDay && "trial"}`}>
+        {!!remainingDay && <FreeTrialFlag remainingDay={remainingDay} />}
         <MyHeader />
         <MySidebar />
-        <div className="main">
-          {children}
+        <div className="main flex flex-col">
+          <div className="flex-1">
+            {children}
+          </div>
           <MyFooter />
         </div>
       </main>
