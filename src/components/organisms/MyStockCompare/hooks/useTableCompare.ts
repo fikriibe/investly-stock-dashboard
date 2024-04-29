@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ColumnItemValue,
-  KeyMatrix,
   renderColumn,
   tableEfficiency,
   tableMarketView,
@@ -34,16 +33,21 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
   const { mutate: fetchScore } = stockService.viewMatrixScore.mutation({});
 
   const onSuccessGetScore = useCallback(
-    (data: StockType.MatrixScore.Item[]) => {
+    (data: StockType.MatrixScore.Response[]) => {
+      const allItem = [];
+      for (let i = 0; i < data.length; i++) {
+        allItem.push(...data[i].data);
+      }
       const transformedData: ColumnItemValue[] = [];
-      data.forEach((entry) => {
-        const matrixCode = entry.matrix.code as KeyMatrix;
+      allItem.forEach((entry) => {
+        const matrixCode = entry.matrix.code;
         Object.keys(entry.score).forEach((emitenCode) => {
-          const existingEntry = transformedData.find(
+          const existingEntry = transformedData.findIndex(
             (item) => item.code === emitenCode
           );
-          if (existingEntry) {
-            existingEntry[matrixCode] = entry.score[emitenCode];
+          if (existingEntry !== -1) {
+            transformedData[existingEntry][matrixCode] =
+              entry.score[emitenCode];
           } else {
             const newEntry = {
               code: emitenCode,
@@ -63,15 +67,12 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
 
   const onSuccessGetView = useCallback(
     (views: StockType.MatrixView[]) => {
+      const viewsId = views.map((item) => item.id);
+      fetchScore(
+        { code, viewId: viewsId },
+        { onSuccess: (data) => onSuccessGetScore(data) }
+      );
       const tables = views.map(({ title, matrices, id }) => {
-        fetchScore(
-          { viewId: id, code },
-          {
-            onSuccess: ({ data }) => {
-              onSuccessGetScore(data);
-            },
-          }
-        );
         const columns = matrices.map((item) => {
           return renderColumn(item);
         });

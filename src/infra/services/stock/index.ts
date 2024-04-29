@@ -180,10 +180,17 @@ export class StockService extends HttpBaseClient {
     ({
       code,
       viewId,
-    }: StockType.MatrixScore.Request): Promise<StockType.MatrixScore.Response> =>
-      this.get(
-        `/v1/stock/${code}/comparison-preference/matrix/view/${viewId}/score`
-      )
+    }: StockType.MatrixScore.Request): Promise<
+      StockType.MatrixScore.Response[]
+    > => {
+      return Promise.all<StockType.MatrixScore.Response>(
+        viewId.map((id) =>
+          this.get(
+            `/v1/stock/${code}/comparison-preference/matrix/view/${id}/score`
+          )
+        )
+      );
+    }
   );
 }
 //#endregion

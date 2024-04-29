@@ -556,7 +556,7 @@ export namespace StockType {
     };
     export type Request = {
       code: string;
-      viewId: string;
+      viewId: string[];
     };
     export type Response = InvestlyApiResponse<Item[]>;
   }

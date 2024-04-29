@@ -4,70 +4,6 @@ import { StockType } from "@infra/services/stock/type";
 import { getColorForValue } from "@utils/color";
 import { formatNumber, formatSymbolPercentage } from "@utils/string";
 
-export type KeyMatrix =
-  | "cashAmountOfLastDividend"
-  | "cashAmountOfLastDividendSplitAdj"
-  | "dividendGrowth1y"
-  | "avgCapitalExpendituresMargin5y"
-  | "avgEBITMargin5y"
-  | "avgEBITMargin5y"
-  | "avgGrossProfitMargin5y"
-  | "avgGrossProfitMargin5y"
-  | "avgOperatingIncomeMargin5y"
-  | "avgReturnOnAssets5y"
-  | "avgReturnOnCommonEquity5y"
-  | "avgReturnOnInvestedCapital5y"
-  | "capitalExpendituresMargin"
-  | "cashReturnOnInvestedCapital"
-  | "costOfGoodsSoldMargin"
-  | "daysPayablesOutstanding"
-  | "daysSalesOutstanding"
-  | "depreciation&AmortizationMargin"
-  | "ebitMargin"
-  | "ebitdaMargin"
-  | "effectiveTaxRate"
-  | "fundsFromOperationsMargin"
-  | "incomeTaxExpenseMargin"
-  | "interestExpenseMargin"
-  | "minorityInterestInEarningsMargin"
-  | "netIncomeToCommonMargin"
-  | "netIncomeToStockholdersMargin"
-  | "netWorkingCapitalMargin"
-  | "operatingCashFlowMargin"
-  | "payoutRatio"
-  | "piotroskiScore"
-  | "preTaxIncomeMargin"
-  | "preferredDividendsPaidMargin"
-  | "researchAndDevelopmentMargin"
-  | "roc"
-  | "returnOnEquity"
-  | "returnOnAsset"
-  | "returnOnInvestedCapital"
-  | "sellingGeneralAndAdminMargin"
-  | "bookValueShare"
-  | "bookValuePerShare"
-  | "changeInNetWorkingCapital"
-  | "depreciation&Amortization"
-  | "netWorkingCapital"
-  | "tangibleBookValuePerShare"
-  | "basicEPSGrowth"
-  | "capitalExpendituresGrowth1y"
-  | "costOfGoodsSoldGrowth1y"
-  | "depreciation&AmortizationGrowth"
-  | "dilutedEPSGrowth"
-  | "ebitGrowth1y"
-  | "ebitdaGrowth"
-  | "grossProfitGrowth"
-  | "roeDuPont"
-  | "sellingGeneralAndAdminGrowth"
-  | "altmanZScore"
-  | "beneishMScore"
-  | "cashFlowToLiabilities"
-  | "equityTotalAssets"
-  | "cashAndSTInvestmentsTotalAssets"
-  | "totalDebtTotalAssets"
-  | "netDebtEquity";
-
 type Code = {
   id: string;
   code: string;
@@ -75,7 +11,7 @@ type Code = {
 };
 
 export type ColumnItemValue = Code & {
-  [K in KeyMatrix]: number;
+  [K in string]: number;
 };
 
 export type Table<T> = {
@@ -88,18 +24,6 @@ export type Table<T> = {
 export type MetricModalHandler = {
   show: () => void;
 };
-
-export function randomPercentage() {
-  return Math.random() * 200 - 100;
-}
-
-export function randomAmount() {
-  return Math.random() * 10000;
-}
-
-export function randomX() {
-  return Math.random() * 5;
-}
 
 export function filterByNum<T extends Object>(key: keyof T) {
   return (q: string, data: T) => {
@@ -124,14 +48,15 @@ export function generateMeterFair(value: number) {
 export function renderColumn(item: StockType.Matrix) {
   return {
     label: item.label,
-    renderCell: (data: any) => (
+    renderCell: (data: ColumnItemValue) => (
       <div className="flex items-center justify-between">
+        {/* TODO: ADD FORMATING BY UNIT FROM MATRIX.UNIT */}
         <MyText variant="paragraph-md">{data[item.code]}</MyText>
       </div>
     ),
     search: {
       placeholder: "> #",
-      onFilter: () => true,
+      onFilter: filterByNum(item.code),
     },
   };
 }
