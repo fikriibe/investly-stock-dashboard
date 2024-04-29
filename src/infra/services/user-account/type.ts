@@ -46,8 +46,22 @@ export namespace UserAccountServiceType {
       id: string;
       name: string;
       email: string;
+      photo_profile: {
+        name_display: string;
+        full_path: string;
+        size: number;
+        mime_type: string;
+      } | null;
       subscription: Subscription | null;
     }>;
+  }
+
+  export namespace UpdateProfile {
+    export type Request = {
+      name?: string;
+      photo_profile?: File
+    };
+    export type Response = InvestlyApiResponse;
   }
 
   export namespace Plan {

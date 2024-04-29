@@ -10,14 +10,14 @@ import { useCallback, useMemo, useState } from "react";
 import { useClickOutside } from "src/hooks/useClickOutside";
 
 const MyHeader = () => {
-  
-  
+
+
   const [focus, setFocus] = useState(false);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const { componentRef } = useClickOutside(() => setFocus(false));
-  
+
 
   const { data, mutate } = stockService.stockList.mutation({
     onSettled: () => setIsLoading(false),
@@ -25,7 +25,7 @@ const MyHeader = () => {
 
   const getData = useMemo(() => debounce(mutate, 300), [mutate]);
 
-  
+
 
   const onSearch = useCallback(
     (value: string) => {
@@ -129,50 +129,51 @@ const MyHeaderMenu = () => {
 
   const { logout } = localTemp.useAuthStore();
 
-  return <div className="relative flex flex-col" ref={profileBarRef}>
-  <MyAvatar
-    type="icon"
-    size="lg"
-    onClick={() => setShowDropdown((prev) => !prev)}
-  />
-  <MyText>
-    {data?.data.name}
-  </MyText>
-  {showDropdown && (
-    <div
-      className={
-        "h-fit absolute w-[240px] flex flex-col bg-neutral-700 shadow-2xl rounded-lg right-0 top-6 [&>div]:px-5 [&>div]:flex [&>div]:flex-col"
-      }
-    >
-      <div className="border-b border-b-neutral-600 py-4 gap-3">
-      <MyText variant="heading-lg">
-        Account
+  const { name, email, photo_profile } = data?.data || {};
+
+  return <div className="relative flex items-center gap-3" ref={profileBarRef}>
+    <MyButton variant="link" onClick={() => setShowDropdown((prev) => !prev)}>
+      <MyAvatar type="photo" className="object-cover" size="lg" source={photo_profile?.full_path ?? ""} />
+      <MyText>
+        {name?.match(/^\w*/)}
       </MyText>
-      <div className="flex gap-2 items-center">
-        <MyAvatar size="lg" />
-        <div>
-          <MyText variant="heading-sm" textClass="mb-1">
-            {data?.data.name || "-"}
+    </MyButton>
+
+    {showDropdown && (
+      <div
+        className={
+          "h-fit absolute w-[240px] flex flex-col bg-neutral-700 shadow-2xl rounded-lg right-0 top-6 [&>div]:px-5 [&>div]:flex [&>div]:flex-col"
+        }
+      >
+        <div className="border-b border-b-neutral-600 py-4 gap-3">
+          <MyText variant="heading-lg">
+            Account
           </MyText>
-          <MyText variant="paragraph-md">
-            {data?.data.email}
-          </MyText>
+          <div className="flex gap-2 items-center">
+            <MyAvatar size="lg" source={photo_profile?.full_path ?? ""} type="photo" className="object-cover" />
+            <div>
+              <MyText variant="heading-sm" textClass="mb-1">
+                {name || "-"}
+              </MyText>
+              <MyText variant="paragraph-md">
+                {email}
+              </MyText>
+            </div>
+          </div>
+        </div>
+        <div className="border-b border-b-neutral-600 py-2">
+          <MyButton variant="link" containerStyle="w-full flex" href="/profile">
+            Edit Profile
+          </MyButton>
+        </div>
+        <div className="py-2">
+          <MyButton variant="link" containerStyle="w-full flex" onClick={logout}>
+            Logout
+          </MyButton>
         </div>
       </div>
-      </div>
-      <div className="border-b border-b-neutral-600 py-2">
-        <MyButton variant="link" containerStyle="w-full flex" href="/profile/subscription">
-          Edit Profile
-        </MyButton>
-      </div>
-      <div className="py-2">
-        <MyButton variant="link" containerStyle="w-full flex" onClick={logout}>
-          Logout
-        </MyButton>
-      </div>
-    </div>
-  )}
-</div>
+    )}
+  </div>
 }
 
 export default MyHeader;

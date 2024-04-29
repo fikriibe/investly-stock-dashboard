@@ -31,12 +31,20 @@ input::placeholder {
 .root-template {
   display: grid;
   grid-template-columns: 72px 1fr 1fr 1fr;
+  grid-template-rows: 64px 1fr;
   grid-template-areas:
-    "trial trial trial trial"
     "sidebar header header header"
     "sidebar main main main";
   overflow: hidden;
   height: 100vh;
+}
+
+.root-template.trial {
+  grid-template-rows: 50px 64px 1fr;
+  grid-template-areas:
+  "trial trial trial trial"
+  "sidebar header header header"
+  "sidebar main main main";
 }
 
 .root-template > .trial {

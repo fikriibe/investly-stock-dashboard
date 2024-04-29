@@ -38,7 +38,7 @@ const MyAvatar: FC<MyAvatarProp> = ({ type, size, source, ...props }) => {
       );
     }
     if (type === "photo" && source) {
-      return <Image src={source} alt="my-avatar-photo" fill={true} />;
+      return <Image src={source} alt="my-avatar-photo" fill={true} className={props.className} />;
     }
     return (
       <MyIcon
@@ -47,7 +47,7 @@ const MyAvatar: FC<MyAvatarProp> = ({ type, size, source, ...props }) => {
         name="user"
       />
     );
-  }, [size, source, type]);
+  }, [props.className, size, source, type]);
   return (
     <button
       {...props}
