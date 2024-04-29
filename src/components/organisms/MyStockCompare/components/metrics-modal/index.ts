@@ -1,1 +1,1 @@
-export { default as MetricsModal } from "./MetricsModal";
+export { default as MatrixModal } from "./MatrixModal";

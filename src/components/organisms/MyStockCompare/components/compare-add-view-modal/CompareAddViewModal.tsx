@@ -5,7 +5,6 @@ import {
   forwardRef,
   useCallback,
   useImperativeHandle,
-  useRef,
   useState,
 } from "react";
 import { themes } from "../metrics-modal/config";
@@ -21,22 +20,25 @@ type Props = {
 const CompareAddViewModal = forwardRef<CompareAddViewModalHandler, Props>(
   function Component({ onAddView }, ref) {
     const [show, setShow] = useState(false);
-    const [isValid, setIsValid] = useState(false);
-    const label = useRef("");
+    const [label, setLabel] = useState<string>("");
 
     const onChangeLabel = useCallback<ChangeEventHandler<HTMLInputElement>>(
       (e) => {
-        label.current = e.target.value;
-        setIsValid(!!e.target.value);
+        setLabel(e.target.value);
       },
       []
     );
 
     const addView = useCallback(() => {
-      onAddView(label.current);
-      label.current = "";
+      onAddView(label);
+      setLabel("");
       setShow(false);
-    }, [onAddView]);
+    }, [label, onAddView]);
+
+    const handleClose = useCallback(() => {
+      setLabel("");
+      setShow(false);
+    }, []);
 
     useImperativeHandle(ref, () => ({ show: () => setShow(true) }));
 
@@ -63,17 +65,13 @@ const CompareAddViewModal = forwardRef<CompareAddViewModalHandler, Props>(
           )}
 
           <div className="flex justify-end gap-2">
-            <MyButton
-              variant="secondary"
-              color="error"
-              onClick={() => setShow(false)}
-            >
+            <MyButton variant="secondary" color="error" onClick={handleClose}>
               Cancel
             </MyButton>
             <MyButton
               variant="primary"
               color="primary"
-              disabled={!isValid}
+              disabled={label.length === 0}
               onClick={addView}
             >
               Create

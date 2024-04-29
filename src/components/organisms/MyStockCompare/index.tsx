@@ -19,7 +19,7 @@ import CompareAddViewModal, {
   CompareAddViewModalHandler,
 } from "./components/compare-add-view-modal";
 import CompareTable from "./components/compare-table";
-import { MetricsModal } from "./components/metrics-modal";
+import { MatrixModal } from "./components/metrics-modal";
 import EmitenTags from "./components/emiten-tags";
 
 type Props = {
@@ -63,7 +63,7 @@ const MyStockCompare: React.FC<Props> = ({
   } = useCompareStockSearch(emiten.map(({ code }) => code));
   const {
     tables,
-    data,
+    score,
     setActiveTabIndex,
     selectedView,
     metricModalRef,
@@ -252,19 +252,15 @@ const MyStockCompare: React.FC<Props> = ({
             children: (
               <CompareTable
                 column={column}
-                data={data}
-                onAddMetrics={() => metricModalRef?.current?.show()}
+                data={score}
+                onAddMetrics={() => metricModalRef?.current?.show("")}
               />
             ),
           }))}
           onActiveTabChange={setActiveTabIndex}
         />
       </div>
-      <MetricsModal
-        ref={metricModalRef}
-        views={selectedView}
-        onSaveLocalMetrics={onSaveMetrics}
-      />
+      <MatrixModal ref={metricModalRef} onSaveLocalMetrics={onSaveMetrics} />
       <CompareAddViewModal ref={addViewRef} onAddView={onAddView} />
     </div>
   );

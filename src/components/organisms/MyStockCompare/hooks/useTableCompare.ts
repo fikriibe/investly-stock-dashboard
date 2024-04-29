@@ -1,19 +1,26 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Dummy,
-  MetricModalHandler,
-  Table,
-  randomAmount,
-  randomPercentage,
-  randomX,
+  ColumnItemValue,
+  KeyMatrix,
+  renderColumn,
   tableEfficiency,
   tableMarketView,
   tableRisk,
 } from "../config";
 import { StockType } from "@infra/services/stock/type";
+import { useRouter } from "next/router";
+import { stockService } from "@infra/services";
+import { MetricModalHandler } from "../components/metrics-modal/MatrixModal";
+import { toast } from "react-toastify";
 
 export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
+  //#region states
   const metricModalRef = useRef<MetricModalHandler>(null);
+  const { query } = useRouter();
+  const code = query?.code as string;
+
+  const createParams = useRef<string>("");
+  const [score, setScore] = useState<ColumnItemValue[]>([]);
   const [tables, setTables] = useState([
     tableMarketView,
     tableRisk,
@@ -25,53 +32,109 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
     return tables[activeTabIndex];
   }, [activeTabIndex, tables]);
 
-  const onAddView = useCallback(
-    (title: string) => {
-      setTables((prev) => [...prev, { title, column: [] }]);
-      setActiveTabIndex(tables.length);
-      metricModalRef.current?.show();
-    },
-    [tables.length]
-  );
+  //#endregion
 
-  //TODO: MAY REMOVE THIS LATER
-  const onSaveMetrics = useCallback(
-    (view: Table<Dummy>) => {
+  //#region fetching, mutation
+  const { mutate: fetchScore } = stockService.viewMatrixScore.mutation({});
+
+  const onSuccessGetView = useCallback(
+    (views: StockType.MatrixView[]) => {
+      const tables = views.map(({ title, matrices, id }) => {
+        fetchScore(
+          { viewId: id, code },
+          {
+            onSuccess: ({ data }) => {
+              const transformedData: ColumnItemValue[] = [];
+              data.forEach((entry) => {
+                const matrixCode = entry.matrix.code as KeyMatrix;
+                Object.keys(entry.score).forEach((emitenCode) => {
+                  const existingEntry = transformedData.find(
+                    (item) => item.code === emitenCode
+                  );
+                  if (existingEntry) {
+                    existingEntry[matrixCode] = entry.score[emitenCode];
+                  } else {
+                    const newEntry = {
+                      code: emitenCode,
+                    } as ColumnItemValue;
+                    newEntry[matrixCode] = entry.score[emitenCode];
+                    transformedData.push(newEntry);
+                  }
+                });
+              });
+              setScore(transformedData);
+            },
+          }
+        );
+        const columns = matrices.map((item) => {
+          return renderColumn(item);
+        });
+        return {
+          title,
+          id,
+          column: columns,
+        };
+      });
       setTables((prev) => {
-        const newTables = [...prev];
-        newTables[activeTabIndex] = { title: view.title, column: view.column };
-        return newTables;
+        const newTable = [...prev, ...tables];
+        if (newTable.length === prev.length) {
+          return prev;
+        }
+        return newTable;
       });
     },
-    [activeTabIndex]
+    [code, fetchScore]
   );
 
-  const data = compares
-    .filter((item) => item.logo_url !== "-")
-    .map<Dummy>(({ code, name, id }) => ({
-      id,
-      code,
-      name,
-      price: randomAmount(),
-      fair: randomAmount(),
-      pricePercentage: randomPercentage(),
-      fairPercentage: randomPercentage(),
-      beta5Year: randomX(),
-      cashPerTotalCap: randomX(),
-      currentRatio: randomX(),
-      debtPerCap: randomX(),
-      zScore: randomX(),
-      grossProfit: randomX(),
-      operMargin: randomX(),
-      roCommonEquity: randomX(),
-      taxMargin: randomX(),
-      roAsset: randomX(),
-      roInvestedCap: randomX(),
-    }));
+  const { refetch: fetchAllView } =
+    stockService.comparisonGetAllMatrixView.query(
+      { code },
+      {
+        enabled: false,
+        onSuccess: (data) => {
+          onSuccessGetView(data.data);
+        },
+      }
+    );
+
+  const { mutateAsync: createView } =
+    stockService.comparisonCreateMatrixView.mutation({
+      onSuccess: () => {
+        fetchAllView();
+        toast.success("View created successfully");
+      },
+    });
+
+  //#endregion
+
+  //#region controller
+  const onAddView = useCallback((title: string) => {
+    createParams.current = title;
+    metricModalRef.current?.show(title);
+  }, []);
+
+  const onSaveMetrics = useCallback(
+    (listMatrix: StockType.Matrix[]) => {
+      createView({
+        title: createParams.current,
+        code,
+        matrices: listMatrix.map((item) => item.code),
+      });
+    },
+    [code, createView]
+  );
+
+  //#endregion
+
+  useEffect(() => {
+    if (code) {
+      fetchAllView();
+    }
+  }, [code, fetchAllView]);
 
   return {
     tables,
-    data,
+    score,
     setActiveTabIndex,
     selectedView,
     metricModalRef,

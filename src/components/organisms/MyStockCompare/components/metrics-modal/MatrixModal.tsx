@@ -4,26 +4,20 @@ import React, {
   FC,
   forwardRef,
   useCallback,
+  useEffect,
   useImperativeHandle,
   useState,
 } from "react";
-import {
-  ListMetrics,
-  Metrics,
-  Table,
-  themes,
-  useCustomMetrics,
-} from "./config";
+import { themes } from "./config";
 import { MySearchInput, MyTabs } from "@components/molecules";
 import { Column } from "../compare-table";
-import { formatNumber, formatSymbolPercentage } from "@utils/string";
-import { getColorForValue } from "@utils/color";
+import { ListMatrixTab, useMatrixModal } from "./useMatrixModal";
+import { StockType } from "@infra/services/stock/type";
 
 //#region TYPES
 type Props = {
-  views: Table<any>;
-  //TODO: LATER MAY DOES NOT NEED THIS
-  onSaveLocalMetrics: (view: Table<any>) => void;
+  initialMatrix?: StockType.Matrix[];
+  onSaveLocalMetrics: (selected: StockType.Matrix[]) => void;
 };
 
 type ElementProps = {
@@ -33,40 +27,43 @@ type ElementProps = {
 };
 
 type ListMetricProps = {
-  list: Metrics[];
+  list: StockType.Matrix[];
   selected: Column<any>[];
-  onClickItem?: (item: Column<any>) => void;
+  onClickItem?: (item: StockType.Matrix) => void;
 };
 
 export type MetricModalHandler = {
-  show: () => void;
+  show: (title: string) => void;
 };
 //#endregion
 
-const MetricsModal = forwardRef<MetricModalHandler, Props>(
-  ({ views, onSaveLocalMetrics }, ref) => {
+const MatrixModal = forwardRef<MetricModalHandler, Props>(
+  ({ initialMatrix, onSaveLocalMetrics }, ref) => {
     const {
       isButtonDisabled,
       selected,
-      resetState,
-      listMetrics,
+      listMatrix,
+      fetchDictMatrix,
+      resetSelected,
       onClickMetric,
       onClickMetricBox,
-      onSaveMetric,
-    } = useCustomMetrics(views);
+    } = useMatrixModal(initialMatrix);
     const [show, setShow] = useState<boolean>(false);
+    const [headerTitle, setHeaderTitle] = useState("");
 
-    const handleClose = useCallback(() => setShow(false), []);
+    const handleClose = useCallback(() => {
+      resetSelected();
+      setShow(false);
+    }, [resetSelected]);
 
     const onModalClose = useCallback(() => {
-      resetState();
       handleClose();
-    }, [handleClose, resetState]);
+    }, [handleClose]);
 
     const renderTags = useCallback(
-      (item: Column<any>) => (
+      (item: StockType.Matrix) => (
         <Element
-          key={item.label}
+          key={item.code}
           label={item.label}
           handleClick={() => onClickMetric(item)}
         >
@@ -77,13 +74,14 @@ const MetricsModal = forwardRef<MetricModalHandler, Props>(
     );
 
     const renderTabs = useCallback(
-      ({ title, metrics }: ListMetrics, idx: number) => {
+      ({ title, matrix }: ListMatrixTab, idx: number) => {
+        const converted = title.charAt(0).toUpperCase() + title.slice(1);
         return {
           key: `${idx}-${title}`,
-          title,
+          title: converted,
           children: (
             <ListMetrics
-              list={metrics}
+              list={matrix}
               selected={selected}
               onClickItem={onClickMetricBox}
             />
@@ -94,15 +92,22 @@ const MetricsModal = forwardRef<MetricModalHandler, Props>(
     );
 
     useImperativeHandle(ref, () => ({
-      show: () => setShow(true),
+      show: (title: string) => {
+        setHeaderTitle(title);
+        setShow(true);
+      },
     }));
 
     const onSave = useCallback(() => {
-      onSaveMetric();
-      //TODO: MAY REMOVE THIS LATER
-      onSaveLocalMetrics({ title: views.title, column: selected });
+      onSaveLocalMetrics(selected);
       setShow(false);
-    }, [onSaveLocalMetrics, onSaveMetric, selected, views.title]);
+    }, [onSaveLocalMetrics, selected]);
+
+    useEffect(() => {
+      if (show) {
+        fetchDictMatrix();
+      }
+    }, [fetchDictMatrix, resetSelected, show]);
 
     return (
       <Modal show={show} theme={themes} size={"5xl"}>
@@ -110,7 +115,7 @@ const MetricsModal = forwardRef<MetricModalHandler, Props>(
           <div>
             <div id="header-modal-metrics" className="flex flex-col px-6">
               <MyText variant="heading-lg">
-                {`Edit Metrics to Display in “${views?.title}” View`}
+                {`Edit Metrics to Display in “${headerTitle}” View`}
               </MyText>
               <div className="flex flex-wrap gap-2 py-4">
                 {selected?.map(renderTags)}
@@ -132,7 +137,7 @@ const MetricsModal = forwardRef<MetricModalHandler, Props>(
               className="h-[1px] w-full bg-neutral-600"
             />
             <div id="list-metrics-modal-metrics">
-              <MyTabs data={listMetrics.map(renderTabs)}></MyTabs>
+              <MyTabs data={listMatrix.map(renderTabs)}></MyTabs>
             </div>
             <div
               id="footer-modal-metrics"
@@ -162,7 +167,7 @@ const MetricsModal = forwardRef<MetricModalHandler, Props>(
   }
 );
 
-MetricsModal.displayName = "MetricModal";
+MatrixModal.displayName = "MetricModal";
 //#region CHILDREN
 // TODO: NEED TO MAKE ELEMENT INTO ATOM LATER (DESIGN SYSTEM)
 const Element: FC<ElementProps> = ({ handleClick, children, label }) => {
@@ -180,29 +185,8 @@ const Element: FC<ElementProps> = ({ handleClick, children, label }) => {
 };
 
 const ListMetrics: FC<ListMetricProps> = ({ list, selected, onClickItem }) => {
-  const handleClickItem = useCallback(
-    (label: string) => {
-      const params: Column<any> = {
-        label,
-        renderCell: ({ price, pricePercentage }) => (
-          <div className="flex items-center justify-between">
-            <MyText variant="paragraph-md">Rp {formatNumber(price)}</MyText>
-            <MyText
-              variant="paragraph-sm"
-              color={getColorForValue(pricePercentage)}
-            >
-              {formatSymbolPercentage(pricePercentage)}
-            </MyText>
-          </div>
-        ),
-      };
-      onClickItem?.(params);
-    },
-    [onClickItem]
-  );
-
   const renderItem = useCallback(
-    ({ label, description }: Metrics, idx: number) => {
+    ({ label, desc, ...props }: StockType.Matrix, idx: number) => {
       const isActive = !!selected?.filter((item) => item.label === label)
         .length;
       return (
@@ -214,7 +198,7 @@ const ListMetrics: FC<ListMetricProps> = ({ list, selected, onClickItem }) => {
               ? "bg-surface border-surface"
               : "bg-neutral-700 border-neutral-600"
           }`}
-          onClick={() => handleClickItem(label)}
+          onClick={() => onClickItem?.({ label, desc, ...props })}
         >
           <div className="flex w-full flex-row justify-between items-center">
             <MyText variant="heading-sm" containerStyle="mb-1">
@@ -225,12 +209,12 @@ const ListMetrics: FC<ListMetricProps> = ({ list, selected, onClickItem }) => {
             )}
           </div>
           <MyText variant="paragraph-sm" color="text-neutral-500">
-            {description}
+            {desc}
           </MyText>
         </button>
       );
     },
-    [handleClickItem, selected]
+    [onClickItem, selected]
   );
   return (
     <div className="w-full grid grid-cols-2 px-4 gap-4">
@@ -240,4 +224,4 @@ const ListMetrics: FC<ListMetricProps> = ({ list, selected, onClickItem }) => {
 };
 //#endregion
 
-export default MetricsModal;
+export default MatrixModal;

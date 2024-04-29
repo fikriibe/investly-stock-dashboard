@@ -1,7 +1,80 @@
 import { MyText } from "@components/atoms";
 import { Column } from "@components/organisms/MyStockCompare/components/compare-table";
+import { StockType } from "@infra/services/stock/type";
 import { getColorForValue } from "@utils/color";
 import { formatNumber, formatSymbolPercentage } from "@utils/string";
+
+export type KeyMatrix =
+  | "cashAmountOfLastDividend"
+  | "cashAmountOfLastDividendSplitAdj"
+  | "dividendGrowth1y"
+  | "avgCapitalExpendituresMargin5y"
+  | "avgEBITMargin5y"
+  | "avgEBITMargin5y"
+  | "avgGrossProfitMargin5y"
+  | "avgGrossProfitMargin5y"
+  | "avgOperatingIncomeMargin5y"
+  | "avgReturnOnAssets5y"
+  | "avgReturnOnCommonEquity5y"
+  | "avgReturnOnInvestedCapital5y"
+  | "capitalExpendituresMargin"
+  | "cashReturnOnInvestedCapital"
+  | "costOfGoodsSoldMargin"
+  | "daysPayablesOutstanding"
+  | "daysSalesOutstanding"
+  | "depreciation&AmortizationMargin"
+  | "ebitMargin"
+  | "ebitdaMargin"
+  | "effectiveTaxRate"
+  | "fundsFromOperationsMargin"
+  | "incomeTaxExpenseMargin"
+  | "interestExpenseMargin"
+  | "minorityInterestInEarningsMargin"
+  | "netIncomeToCommonMargin"
+  | "netIncomeToStockholdersMargin"
+  | "netWorkingCapitalMargin"
+  | "operatingCashFlowMargin"
+  | "payoutRatio"
+  | "piotroskiScore"
+  | "preTaxIncomeMargin"
+  | "preferredDividendsPaidMargin"
+  | "researchAndDevelopmentMargin"
+  | "roc"
+  | "returnOnEquity"
+  | "returnOnAsset"
+  | "returnOnInvestedCapital"
+  | "sellingGeneralAndAdminMargin"
+  | "bookValueShare"
+  | "bookValuePerShare"
+  | "changeInNetWorkingCapital"
+  | "depreciation&Amortization"
+  | "netWorkingCapital"
+  | "tangibleBookValuePerShare"
+  | "basicEPSGrowth"
+  | "capitalExpendituresGrowth1y"
+  | "costOfGoodsSoldGrowth1y"
+  | "depreciation&AmortizationGrowth"
+  | "dilutedEPSGrowth"
+  | "ebitGrowth1y"
+  | "ebitdaGrowth"
+  | "grossProfitGrowth"
+  | "roeDuPont"
+  | "sellingGeneralAndAdminGrowth"
+  | "altmanZScore"
+  | "beneishMScore"
+  | "cashFlowToLiabilities"
+  | "equityTotalAssets"
+  | "cashAndSTInvestmentsTotalAssets"
+  | "totalDebtTotalAssets"
+  | "netDebtEquity";
+
+type Code = {
+  code: string;
+};
+
+export type ColumnItemValue = Code & {
+  [K in KeyMatrix]: number;
+};
 
 export type Dummy = {
   id: string;
@@ -25,6 +98,7 @@ export type Dummy = {
 };
 
 export type Table<T> = {
+  id: string;
   title: string;
   column: Column<T>[];
 };
@@ -65,7 +139,23 @@ export function generateMeterFair(value: number) {
   return "unfair";
 }
 
+export function renderColumn(item: StockType.Matrix) {
+  return {
+    label: item.label,
+    renderCell: (data: any) => (
+      <div className="flex items-center justify-between">
+        <MyText variant="paragraph-md">{data[item.code]}</MyText>
+      </div>
+    ),
+    search: {
+      placeholder: "> #",
+      onFilter: () => true,
+    },
+  };
+}
+
 export const tableMarketView: Table<Dummy> = {
+  id: "market_view",
   title: "Market View",
   column: [
     {
@@ -152,6 +242,7 @@ export const tableMarketView: Table<Dummy> = {
 };
 
 export const tableRisk: Table<Dummy> = {
+  id: "Risk",
   title: "Risk",
   column: [
     {
@@ -220,6 +311,7 @@ export const tableRisk: Table<Dummy> = {
 };
 
 export const tableEfficiency: Table<Dummy> = {
+  id: "effifiency",
   title: "Efficiency",
   column: [
     {
