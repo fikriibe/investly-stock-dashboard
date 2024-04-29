@@ -22,6 +22,7 @@ import CompareTable from "./components/compare-table";
 import { MatrixModal } from "./components/metrics-modal";
 import EmitenTags from "./components/emiten-tags";
 import { ColumnItemValue, Table } from "./config";
+import DeleteModal from "./components/delete-modal";
 
 type Props = {
   withCompareChart?: boolean;
@@ -66,9 +67,13 @@ const MyStockCompare: React.FC<Props> = ({
     tables,
     score,
     metricModalRef,
+    deleteModalRef,
     onAddView,
     onSaveMetrics,
     onClickEdit,
+    onChangeTab,
+    onClickTrash,
+    onDeleteView,
   } = useTableCompare(emiten);
 
   const onClickEmiten = useCallback(
@@ -234,6 +239,12 @@ const MyStockCompare: React.FC<Props> = ({
             <MyText textClass="mr-auto" variant="heading-md">
               {title}
             </MyText>
+            <button
+              className="flex items-center justify-center p-2 mr-2"
+              onClick={onClickTrash}
+            >
+              <MyIcon name="trash" size={20} fill="primary-300" />
+            </button>
             <MyButton
               size="small"
               variant="teriary"
@@ -262,10 +273,12 @@ const MyStockCompare: React.FC<Props> = ({
         <MyTabs
           className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
           data={tables.map(renderTab)}
+          onActiveTabChange={onChangeTab}
         />
       </div>
       <MatrixModal ref={metricModalRef} onSaveLocalMetrics={onSaveMetrics} />
       <CompareAddViewModal ref={addViewRef} onAddView={onAddView} />
+      <DeleteModal ref={deleteModalRef} onDelete={onDeleteView} />
     </div>
   );
 };

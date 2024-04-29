@@ -11,10 +11,12 @@ import { useRouter } from "next/router";
 import { stockService } from "@infra/services";
 import { MetricModalHandler } from "../components/metrics-modal/MatrixModal";
 import { toast } from "react-toastify";
+import { DeleteModalHandler } from "../components/delete-modal";
 
 export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
   //#region states
   const metricModalRef = useRef<MetricModalHandler>(null);
+  const deleteModalRef = useRef<DeleteModalHandler>(null);
   const { query } = useRouter();
   const code = query?.code as string;
 
@@ -26,6 +28,7 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
     tableEfficiency,
   ]);
   const [isEdit, setisEdit] = useState<boolean>(false);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
 
   //#endregion
 
@@ -128,6 +131,13 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
     }
   );
 
+  const { mutate: deleteView } = stockService.deleteView.mutation({
+    onSuccess: () => {
+      fetchAllView();
+      toast.success("View deleted successfully");
+    },
+  });
+
   //#endregion
 
   //#region controller
@@ -173,6 +183,19 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
     [tables]
   );
 
+  const onChangeTab = (index: number) => {
+    setActiveIndex(index);
+  };
+
+  const onClickTrash = useCallback(() => {
+    deleteModalRef.current?.show();
+  }, []);
+
+  const onDeleteView = useCallback(() => {
+    const selectedView = tables[activeIndex];
+    deleteView({ code, viewId: selectedView.id });
+  }, [activeIndex, code, deleteView, tables]);
+
   //#endregion
 
   useEffect(() => {
@@ -184,9 +207,14 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
   return {
     tables,
     score,
+    deleteModalRef,
     metricModalRef,
+    setActiveIndex,
     onSaveMetrics,
     onAddView,
     onClickEdit,
+    onChangeTab,
+    onClickTrash,
+    onDeleteView,
   };
 }

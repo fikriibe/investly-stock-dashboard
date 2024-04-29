@@ -560,4 +560,12 @@ export namespace StockType {
     };
     export type Response = InvestlyApiResponse<Item[]>;
   }
+
+  export namespace DeleteView {
+    export type Request = {
+      code: string;
+      viewId: string;
+    };
+    export type Response = InvestlyApiResponse<null>;
+  }
 }

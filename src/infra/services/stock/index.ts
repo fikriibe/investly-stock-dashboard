@@ -192,5 +192,16 @@ export class StockService extends HttpBaseClient {
       );
     }
   );
+
+  deleteView = this.withQuery(
+    "stock/delete-view",
+    ({
+      code,
+      viewId,
+    }: StockType.DeleteView.Request): Promise<StockType.DeleteView.Response> =>
+      this.delete(
+        `/v1/stock/${code}/comparison-preference/matrix/view/${viewId}`
+      )
+  );
 }
 //#endregion
