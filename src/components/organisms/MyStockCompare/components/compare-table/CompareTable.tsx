@@ -13,6 +13,7 @@ import { getTwColor } from "@utils/color";
 import { FC, useCallback, useMemo, useRef } from "react";
 import useFilterCompareTable from "./useFilter";
 import { IconName } from "@components/atoms/MyIcon/MyIcon";
+import { ColumnItemValue } from "../../config";
 
 export type Column<T> = {
   label: string;
@@ -33,7 +34,7 @@ interface Props<T> {
   onAddMetrics?: () => void;
 }
 
-function CompareTable<T extends { id: string; name: string; code: string }>({
+function CompareTable<T extends ColumnItemValue>({
   column,
   data,
   onAddMetrics,

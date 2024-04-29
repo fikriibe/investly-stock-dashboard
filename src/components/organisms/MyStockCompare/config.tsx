@@ -69,38 +69,20 @@ export type KeyMatrix =
   | "netDebtEquity";
 
 type Code = {
+  id: string;
   code: string;
+  name: string;
 };
 
 export type ColumnItemValue = Code & {
   [K in KeyMatrix]: number;
 };
 
-export type Dummy = {
-  id: string;
-  code: string;
-  name: string;
-  price: number;
-  pricePercentage: number;
-  fair: number;
-  fairPercentage: number;
-  beta5Year: number;
-  cashPerTotalCap: number;
-  debtPerCap: number;
-  currentRatio: number;
-  zScore: number;
-  grossProfit: number;
-  operMargin: number;
-  taxMargin: number;
-  roCommonEquity: number;
-  roAsset: number;
-  roInvestedCap: number;
-};
-
 export type Table<T> = {
   id: string;
   title: string;
   column: Column<T>[];
+  matrix?: StockType.Matrix[];
 };
 
 export type MetricModalHandler = {
@@ -154,58 +136,52 @@ export function renderColumn(item: StockType.Matrix) {
   };
 }
 
-export const tableMarketView: Table<Dummy> = {
+export const tableMarketView: Table<ColumnItemValue> = {
   id: "market_view",
   title: "Market View",
   column: [
     {
       label: "Price",
-      renderCell: ({ price, pricePercentage }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">Rp {formatNumber(price)}</MyText>
-          <MyText
-            variant="paragraph-sm"
-            color={getColorForValue(pricePercentage)}
-          >
-            {formatSymbolPercentage(pricePercentage)}
+          <MyText variant="paragraph-md">Rp {formatNumber(0)}</MyText>
+          <MyText variant="paragraph-sm" color={getColorForValue(0)}>
+            {formatSymbolPercentage(0)}
           </MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("price"),
+        onFilter: filterByNum("altmanZScore"),
       },
       minWidth: "224px",
     },
     {
       label: "Fair Value",
-      renderCell: ({ fair, fairPercentage }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">Rp {formatNumber(fair)}</MyText>
-          <MyText
-            variant="paragraph-sm"
-            color={getColorForValue(fairPercentage)}
-          >
-            {formatSymbolPercentage(fairPercentage)}
+          <MyText variant="paragraph-md">Rp {formatNumber(0)}</MyText>
+          <MyText variant="paragraph-sm" color={getColorForValue(0)}>
+            {formatSymbolPercentage(0)}
           </MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("fair"),
+        onFilter: filterByNum("altmanZScore"),
       },
       minWidth: "224px",
     },
     {
       label: "Fair Value Label",
-      renderCell: ({ fairPercentage }) => (
+      renderCell: ({}) => (
         <div className="relative">
           <MyText variant="paragraph-sm" textClass="capitalize">
-            {generateMeterFair(fairPercentage)}
+            {generateMeterFair(0)}
           </MyText>
           <div
             className="text-white text-[10px]"
-            style={{ marginLeft: `${(fairPercentage + 100) / 2}%` }}
+            style={{ marginLeft: `${(0 + 100) / 2}%` }}
           >
             ▼
           </div>
@@ -214,176 +190,171 @@ export const tableMarketView: Table<Dummy> = {
       ),
       search: {
         placeholder: "abc",
-        onFilter: (q, { fairPercentage }) =>
-          generateMeterFair(fairPercentage).includes(q.toLocaleLowerCase()),
+        onFilter: (q, {}) =>
+          generateMeterFair(0).includes(q.toLocaleLowerCase()),
       },
       minWidth: "224px",
     },
     {
       label: "Fair Value (Analysis Target)",
-      renderCell: ({ fair, fairPercentage }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">Rp {formatNumber(fair)}</MyText>
-          <MyText
-            variant="paragraph-sm"
-            color={getColorForValue(fairPercentage)}
-          >
-            {formatSymbolPercentage(fairPercentage)}
+          <MyText variant="paragraph-md">Rp {formatNumber(0)}</MyText>
+          <MyText variant="paragraph-sm" color={getColorForValue(0)}>
+            {formatSymbolPercentage(0)}
           </MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("fairPercentage"),
+        onFilter: filterByNum("avgEBITMargin5y"),
       },
       minWidth: "224px",
     },
   ],
 };
 
-export const tableRisk: Table<Dummy> = {
+export const tableRisk: Table<ColumnItemValue> = {
   id: "Risk",
   title: "Risk",
   column: [
     {
       label: "Beta (5 Year)",
-      renderCell: ({ beta5Year }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(beta5Year)}</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("beta5Year"),
+        onFilter: filterByNum("altmanZScore"),
       },
     },
     {
       label: "Cash /  Total Cap",
-      renderCell: ({ cashPerTotalCap }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">
-            {formatNumber(cashPerTotalCap)}%
-          </MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}%</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("cashPerTotalCap"),
+        onFilter: filterByNum("avgEBITMargin5y"),
       },
     },
     {
       label: "Total Debt / Total Cap",
-      renderCell: ({ debtPerCap }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(debtPerCap)}%</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}%</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("debtPerCap"),
+        onFilter: filterByNum("avgEBITMargin5y"),
       },
     },
     {
       label: "Current Ratio",
-      renderCell: ({ currentRatio }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(currentRatio)}x</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}x</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("currentRatio"),
+        onFilter: filterByNum("avgReturnOnAssets5y"),
       },
     },
     {
       label: "Altman Z-Score",
-      renderCell: ({ zScore }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(zScore)}</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("zScore"),
+        onFilter: filterByNum("avgEBITMargin5y"),
       },
     },
   ],
 };
 
-export const tableEfficiency: Table<Dummy> = {
+export const tableEfficiency: Table<ColumnItemValue> = {
   id: "effifiency",
   title: "Efficiency",
   column: [
     {
       label: "Gross Profit",
-      renderCell: ({ grossProfit }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(grossProfit)}</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("grossProfit"),
+        onFilter: filterByNum("avgEBITMargin5y"),
       },
     },
     {
       label: "Oper. Inc. Margin",
-      renderCell: ({ operMargin }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(operMargin)}</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("operMargin"),
+        onFilter: filterByNum("avgEBITMargin5y"),
       },
     },
     {
       label: "Pre-tax Inc. Margin",
-      renderCell: ({ taxMargin }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(taxMargin)}</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("taxMargin"),
+        onFilter: filterByNum("avgOperatingIncomeMargin5y"),
       },
     },
     {
       label: "RO Common Equity",
-      renderCell: ({ roCommonEquity }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(roCommonEquity)}</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("roCommonEquity"),
+        onFilter: filterByNum("avgOperatingIncomeMargin5y"),
       },
     },
     {
       label: "RO Assets",
-      renderCell: ({ roAsset }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(roAsset)}</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("roAsset"),
+        onFilter: filterByNum("basicEPSGrowth"),
       },
     },
     {
       label: "RO Invested Cap.",
-      renderCell: ({ roInvestedCap }) => (
+      renderCell: ({}) => (
         <div className="flex items-center justify-between">
-          <MyText variant="paragraph-md">{formatNumber(roInvestedCap)}</MyText>
+          <MyText variant="paragraph-md">{formatNumber(0)}</MyText>
         </div>
       ),
       search: {
         placeholder: "> #",
-        onFilter: filterByNum("roInvestedCap"),
+        onFilter: filterByNum("beneishMScore"),
       },
     },
   ],

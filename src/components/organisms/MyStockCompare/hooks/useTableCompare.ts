@@ -19,23 +19,47 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
   const { query } = useRouter();
   const code = query?.code as string;
 
-  const createParams = useRef<string>("");
+  const createUpdateParams = useRef<string>("");
   const [score, setScore] = useState<ColumnItemValue[]>([]);
   const [tables, setTables] = useState([
     tableMarketView,
     tableRisk,
     tableEfficiency,
   ]);
-  const [activeTabIndex, setActiveTabIndex] = useState<number>(0);
-
-  const selectedView = useMemo(() => {
-    return tables[activeTabIndex];
-  }, [activeTabIndex, tables]);
+  const [isEdit, setisEdit] = useState<boolean>(false);
 
   //#endregion
 
   //#region fetching, mutation
   const { mutate: fetchScore } = stockService.viewMatrixScore.mutation({});
+
+  const onSuccessGetScore = useCallback(
+    (data: StockType.MatrixScore.Item[]) => {
+      const transformedData: ColumnItemValue[] = [];
+      data.forEach((entry) => {
+        const matrixCode = entry.matrix.code as KeyMatrix;
+        Object.keys(entry.score).forEach((emitenCode) => {
+          const existingEntry = transformedData.find(
+            (item) => item.code === emitenCode
+          );
+          if (existingEntry) {
+            existingEntry[matrixCode] = entry.score[emitenCode];
+          } else {
+            const newEntry = {
+              code: emitenCode,
+              name:
+                compares.find((item) => item.code === emitenCode)?.name ??
+                emitenCode,
+            } as ColumnItemValue;
+            newEntry[matrixCode] = entry.score[emitenCode];
+            transformedData.push(newEntry);
+          }
+        });
+      });
+      setScore(transformedData);
+    },
+    [compares]
+  );
 
   const onSuccessGetView = useCallback(
     (views: StockType.MatrixView[]) => {
@@ -44,25 +68,7 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
           { viewId: id, code },
           {
             onSuccess: ({ data }) => {
-              const transformedData: ColumnItemValue[] = [];
-              data.forEach((entry) => {
-                const matrixCode = entry.matrix.code as KeyMatrix;
-                Object.keys(entry.score).forEach((emitenCode) => {
-                  const existingEntry = transformedData.find(
-                    (item) => item.code === emitenCode
-                  );
-                  if (existingEntry) {
-                    existingEntry[matrixCode] = entry.score[emitenCode];
-                  } else {
-                    const newEntry = {
-                      code: emitenCode,
-                    } as ColumnItemValue;
-                    newEntry[matrixCode] = entry.score[emitenCode];
-                    transformedData.push(newEntry);
-                  }
-                });
-              });
-              setScore(transformedData);
+              onSuccessGetScore(data);
             },
           }
         );
@@ -73,17 +79,20 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
           title,
           id,
           column: columns,
+          matrix: matrices,
         };
       });
       setTables((prev) => {
-        const newTable = [...prev, ...tables];
-        if (newTable.length === prev.length) {
+        const existing = tables.filter((newData) =>
+          prev.some((item) => item.id === newData.id)
+        );
+        if (existing.length > 0) {
           return prev;
         }
-        return newTable;
+        return [...prev, ...tables];
       });
     },
-    [code, fetchScore]
+    [code, fetchScore, onSuccessGetScore]
   );
 
   const { refetch: fetchAllView } =
@@ -105,23 +114,62 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
       },
     });
 
+  const { mutate: updateView } = stockService.comparisonSaveMatrixView.mutation(
+    {
+      onSuccess: () => {
+        fetchAllView();
+        setisEdit(false);
+        toast.success("View updated successfully");
+      },
+      onSettled: () => {
+        createUpdateParams.current = "";
+      },
+    }
+  );
+
   //#endregion
 
   //#region controller
   const onAddView = useCallback((title: string) => {
-    createParams.current = title;
+    createUpdateParams.current = title;
     metricModalRef.current?.show(title);
   }, []);
 
   const onSaveMetrics = useCallback(
     (listMatrix: StockType.Matrix[]) => {
-      createView({
-        title: createParams.current,
+      if (!isEdit) {
+        createView(
+          {
+            title: createUpdateParams.current,
+            code,
+            matrices: listMatrix.map((item) => item.code),
+          },
+          {
+            onSettled: () => {
+              createUpdateParams.current = "";
+            },
+          }
+        );
+        return;
+      }
+      updateView({
         code,
+        viewId: createUpdateParams.current,
         matrices: listMatrix.map((item) => item.code),
       });
+      return;
     },
-    [code, createView]
+    [code, createView, isEdit, updateView]
+  );
+
+  const onClickEdit = useCallback(
+    (index: number) => {
+      setisEdit(true);
+      const selectedView = tables[index];
+      createUpdateParams.current = selectedView.id;
+      metricModalRef.current?.show(selectedView.title, selectedView?.matrix);
+    },
+    [tables]
   );
 
   //#endregion
@@ -135,10 +183,9 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
   return {
     tables,
     score,
-    setActiveTabIndex,
-    selectedView,
     metricModalRef,
     onSaveMetrics,
     onAddView,
+    onClickEdit,
   };
 }

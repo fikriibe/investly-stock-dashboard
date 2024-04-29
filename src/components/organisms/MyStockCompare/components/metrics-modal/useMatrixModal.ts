@@ -16,8 +16,11 @@ export function useMatrixModal(initialMatrix?: StockType.Matrix[]) {
   const initial = useRef<StockType.Matrix[]>();
   const isButtonDisabled = isEqual(selected, initial.current);
 
-  const { refetch: fetchDictMatrix, data: dictMatrix } =
-    stockService.listMatrixDictByGroup.query({}, { enabled: false });
+  const {
+    refetch: fetchDictMatrix,
+    data: dictMatrix,
+    isLoading,
+  } = stockService.listMatrixDictByGroup.query({}, { enabled: false });
 
   const listMatrix = useMemo(() => {
     if (!!Object.keys(dictMatrix?.data ?? {}).length) {
@@ -63,12 +66,20 @@ export function useMatrixModal(initialMatrix?: StockType.Matrix[]) {
     [selected]
   );
 
+  useEffect(() => {
+    if (initialMatrix) {
+      setSelected(initialMatrix);
+    }
+  }, [initialMatrix]);
+
   return {
     isButtonDisabled,
+    isLoading,
     selected,
     listMatrix,
     fetchDictMatrix,
     resetSelected,
+    setSelected,
     onClickMetric,
     onClickMetricBox,
   };

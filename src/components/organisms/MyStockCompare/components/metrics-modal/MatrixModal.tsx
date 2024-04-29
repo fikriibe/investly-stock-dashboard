@@ -1,5 +1,5 @@
 import { MyButton, MyIcon, MyText } from "@components/atoms";
-import { Modal } from "flowbite-react";
+import { Modal, Spinner } from "flowbite-react";
 import React, {
   FC,
   forwardRef,
@@ -16,7 +16,6 @@ import { StockType } from "@infra/services/stock/type";
 
 //#region TYPES
 type Props = {
-  initialMatrix?: StockType.Matrix[];
   onSaveLocalMetrics: (selected: StockType.Matrix[]) => void;
 };
 
@@ -33,21 +32,23 @@ type ListMetricProps = {
 };
 
 export type MetricModalHandler = {
-  show: (title: string) => void;
+  show: (title: string, initialMatrix?: StockType.Matrix[]) => void;
 };
 //#endregion
 
 const MatrixModal = forwardRef<MetricModalHandler, Props>(
-  ({ initialMatrix, onSaveLocalMetrics }, ref) => {
+  ({ onSaveLocalMetrics }, ref) => {
     const {
       isButtonDisabled,
+      isLoading,
       selected,
       listMatrix,
       fetchDictMatrix,
       resetSelected,
+      setSelected,
       onClickMetric,
       onClickMetricBox,
-    } = useMatrixModal(initialMatrix);
+    } = useMatrixModal();
     const [show, setShow] = useState<boolean>(false);
     const [headerTitle, setHeaderTitle] = useState("");
 
@@ -92,7 +93,10 @@ const MatrixModal = forwardRef<MetricModalHandler, Props>(
     );
 
     useImperativeHandle(ref, () => ({
-      show: (title: string) => {
+      show: (title: string, initialMatrix?: StockType.Matrix[]) => {
+        if (initialMatrix) {
+          setSelected(initialMatrix);
+        }
         setHeaderTitle(title);
         setShow(true);
       },
@@ -138,6 +142,11 @@ const MatrixModal = forwardRef<MetricModalHandler, Props>(
             />
             <div id="list-metrics-modal-metrics">
               <MyTabs data={listMatrix.map(renderTabs)}></MyTabs>
+              {isLoading && (
+                <div className="flex w-full h-[300px] items-center justify-center">
+                  <Spinner size={"lg"} color={"purple"} />
+                </div>
+              )}
             </div>
             <div
               id="footer-modal-metrics"

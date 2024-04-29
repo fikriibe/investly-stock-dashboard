@@ -21,6 +21,7 @@ import CompareAddViewModal, {
 import CompareTable from "./components/compare-table";
 import { MatrixModal } from "./components/metrics-modal";
 import EmitenTags from "./components/emiten-tags";
+import { ColumnItemValue, Table } from "./config";
 
 type Props = {
   withCompareChart?: boolean;
@@ -64,11 +65,10 @@ const MyStockCompare: React.FC<Props> = ({
   const {
     tables,
     score,
-    setActiveTabIndex,
-    selectedView,
     metricModalRef,
     onAddView,
     onSaveMetrics,
+    onClickEdit,
   } = useTableCompare(emiten);
 
   const onClickEmiten = useCallback(
@@ -193,6 +193,20 @@ const MyStockCompare: React.FC<Props> = ({
     showSearch,
   ]);
 
+  const renderTab = useCallback(
+    ({ column, title }: Table<ColumnItemValue>, index: number) => ({
+      title,
+      children: (
+        <CompareTable
+          column={column}
+          data={score}
+          onAddMetrics={() => onClickEdit(index)}
+        />
+      ),
+    }),
+    [onClickEdit, score]
+  );
+
   return (
     <div>
       {withCompareChart && renderSearchInput}
@@ -247,17 +261,7 @@ const MyStockCompare: React.FC<Props> = ({
         </section>
         <MyTabs
           className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
-          data={tables.map(({ column, title }) => ({
-            title,
-            children: (
-              <CompareTable
-                column={column}
-                data={score}
-                onAddMetrics={() => metricModalRef?.current?.show("")}
-              />
-            ),
-          }))}
-          onActiveTabChange={setActiveTabIndex}
+          data={tables.map(renderTab)}
         />
       </div>
       <MatrixModal ref={metricModalRef} onSaveLocalMetrics={onSaveMetrics} />
