@@ -37,7 +37,7 @@ const MyTabsExternal = ({ active, onActiveTabChange, tabs }: Props) => {
         >
             {!!tabs?.length ? (
                 tabs.map((title, idx) => (
-                    <Tabs.Item key={idx} title={title} onClick={() => console.log('test')} />
+                    <Tabs.Item key={idx} title={title} />
                 ))
             ) : (
                 null
