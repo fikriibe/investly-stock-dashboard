@@ -34,6 +34,22 @@ export class UserAccountService extends HttpBaseClient {
     (): Promise<UserAccountServiceType.Profile.Response> =>
       this.get("v1/profile")
   );
+  updateProfile = this.withQuery(
+    "update-profile",
+    (
+      data: UserAccountServiceType.UpdateProfile.Request
+    ): Promise<UserAccountServiceType.UpdateProfile.Response> => {
+      const body = new FormData();
+      if (data.name) {
+        body.append("name", data.name);
+      }
+      if (data.photo_profile instanceof File) {
+        body.append("photo_profile", data.photo_profile);
+      }
+      return this.put("v1/profile", body, { headers: { "Content-Type": "multipart/form-data" } })
+    }
+
+  );
   plan = this.withQuery(
     "plan",
     (): Promise<UserAccountServiceType.Plan.Response> =>
