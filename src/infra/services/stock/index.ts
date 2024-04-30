@@ -169,6 +169,14 @@ export class StockService extends HttpBaseClient {
     (): Promise<StockType.ListMatrixDict.Response> => this.get(`/v1/matrix`)
   );
 
+  listMatrixDictByKeyword = this.withQuery(
+    "stock/list-matrix-dict-by-keyword",
+    (
+      params: StockType.ListMatrixDict.Request
+    ): Promise<StockType.ListMatrixDict.Response> =>
+      this.get(`/v1/matrix`, { params })
+  );
+
   listMatrixDictByGroup = this.withQuery(
     "stock/list-matrix-dict",
     (): Promise<StockType.ListMatrixDict.ResponseGroupBy> =>

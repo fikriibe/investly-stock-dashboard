@@ -13,6 +13,7 @@ import { MySearchInput, MyTabs } from "@components/molecules";
 import { Column } from "../compare-table";
 import { ListMatrixTab, useMatrixModal } from "./useMatrixModal";
 import { StockType } from "@infra/services/stock/type";
+import { useSearchSuggestionMatrix } from "./useSearchSuggestionMatrix";
 
 //#region TYPES
 type Props = {
@@ -49,6 +50,10 @@ const MatrixModal = forwardRef<MetricModalHandler, Props>(
       onClickMetric,
       onClickMetricBox,
     } = useMatrixModal();
+
+    const { onChangeInput, resetSuggestion, showReset, suggestion, searchRef } =
+      useSearchSuggestionMatrix();
+
     const [show, setShow] = useState<boolean>(false);
     const [headerTitle, setHeaderTitle] = useState("");
 
@@ -60,6 +65,14 @@ const MatrixModal = forwardRef<MetricModalHandler, Props>(
     const onModalClose = useCallback(() => {
       handleClose();
     }, [handleClose]);
+
+    const onClickSuggestion = useCallback(
+      (item: StockType.Matrix) => {
+        setSelected((prev) => [...prev, item]);
+        resetSuggestion();
+      },
+      [resetSuggestion, setSelected]
+    );
 
     const renderTags = useCallback(
       (item: StockType.Matrix) => (
@@ -109,7 +122,7 @@ const MatrixModal = forwardRef<MetricModalHandler, Props>(
 
     useEffect(() => {
       if (show) {
-        fetchDictMatrix();
+        fetchDictMatrix({});
       }
     }, [fetchDictMatrix, resetSelected, show]);
 
@@ -129,11 +142,33 @@ const MatrixModal = forwardRef<MetricModalHandler, Props>(
               id="border-horizontal"
               className="h-[1px] w-full bg-neutral-600"
             />
-            <div id="search-metrics-modal-metrics" className="px-4 py-3">
+            <div
+              id="search-metrics-modal-metrics"
+              className="flex px-6 py-3 relative w-[600px]"
+            >
+              {!!suggestion?.length && (
+                <section
+                  id="suggestions"
+                  className="absolute top-12 left-6 rounded-lg flex flex-col overflow-y-auto shadow-xl bg-neutral-700 z-40"
+                >
+                  {suggestion?.map((item) => (
+                    <button
+                      key={item.code}
+                      className="py-4 px-2 text-left hover:bg-surface"
+                      onClick={() => onClickSuggestion(item)}
+                    >
+                      <MyText>{item.label}</MyText>
+                    </button>
+                  ))}
+                </section>
+              )}
               <MySearchInput
                 size="small"
                 placeholder="Search for metric"
-                className="w-1/3"
+                onChange={onChangeInput}
+                handleReset={resetSuggestion}
+                showReset={showReset}
+                ref={searchRef}
               />
             </div>
             <div

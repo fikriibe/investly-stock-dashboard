@@ -3,7 +3,7 @@ import { QueryProvider } from "@infra/queries";
 import { authService } from "@infra/services";
 import { AppProps } from "next/app";
 import { useRouter } from "next/router";
-import { FC, Suspense, useEffect, useLayoutEffect } from "react";
+import { FC, Suspense, useEffect } from "react";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { GOOGLE_CLIENT_ID } from "@infra/config";
 import { ToastContainer } from "react-toastify";
@@ -21,7 +21,7 @@ const AppAuth: FC<AppProps> = function ({ Component, pageProps }): JSX.Element {
   const { isLogin } = useAuthStore();
   const { pathname, replace } = useRouter();
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     function checkPermission() {
       if (!isLogin && !PUBLIC_ROUTES.includes(pathname)) {
         return replace(ROUTES.LOGIN);

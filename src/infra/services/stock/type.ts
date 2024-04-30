@@ -544,6 +544,10 @@ export namespace StockType {
   }
 
   export namespace ListMatrixDict {
+    export type Request = {
+      q?: string;
+    };
+
     export type Response = InvestlyApiResponse<Matrix[]>;
 
     export type ResponseGroupBy = InvestlyApiResponse<Record<string, Matrix[]>>;

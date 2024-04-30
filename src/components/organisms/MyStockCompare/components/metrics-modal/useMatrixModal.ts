@@ -3,6 +3,7 @@ import { Column } from "../compare-table";
 import { isEqual, includes } from "lodash";
 import { StockType } from "@infra/services/stock/type";
 import { stockService } from "@infra/services";
+import { useDebounce } from "@hooks/useDebounce";
 
 export type Table<T> = {
   title: string;
