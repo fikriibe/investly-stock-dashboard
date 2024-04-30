@@ -45,13 +45,28 @@ export function generateMeterFair(value: number) {
   return "unfair";
 }
 
+function formatDisplayText(value: number, unit: string) {
+  switch (unit) {
+    case "Percentage":
+      return formatSymbolPercentage(value);
+    case "Amount":
+      return `Rp ${formatNumber(value)}`;
+    case "Day":
+      return `${value} hari`;
+    case "X":
+      return `${formatNumber(value)}x`;
+    default:
+      return value;
+
+  }
+}
+
 export function renderColumn(item: StockType.Matrix) {
   return {
     label: item.label,
     renderCell: (data: ColumnItemValue) => (
       <div className="flex items-center justify-between">
-        {/* TODO: ADD FORMATING BY UNIT FROM MATRIX.UNIT */}
-        <MyText variant="paragraph-md">{data[item.code]}</MyText>
+        <MyText variant="paragraph-md">{formatDisplayText(data[item.code], item.unit)}</MyText>
       </div>
     ),
     search: {
