@@ -3,7 +3,6 @@ import {
   InvestlyApiResponse,
   InvestlyRequestPagination,
 } from "@type/api";
-import exp from "constants";
 
 export namespace StockType {
   export namespace MarketOverview {
@@ -352,6 +351,15 @@ export namespace StockType {
 
     export type Response = InvestlyApiResponse<data>;
   }
+
+  export namespace RevenueDiagramOptions {
+    export type Item = {
+      year: number
+      periods: string[]
+    }
+
+    export type Response = InvestlyApiResponse<{code: string, options: Item[]}>
+  }
   export namespace RevenueDiagram {
     export interface ItemData {
       label: string;
@@ -369,7 +377,7 @@ export namespace StockType {
 
     export interface Request {
       code: string;
-      period: "Q1" | "Q2" | "Q3" | "Q4" | "FY";
+      period: string;
       year: number;
     }
 

@@ -12,36 +12,29 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 type Data = StockType.RevenueDiagram.ItemData;
 type DataChart = [string, string, number, string];
-type Period = StockType.RevenueDiagram.Request["period"];
 type PointSankeyChart = Highcharts.Point & {
   sum: number;
 };
 
-const quarterList: { value: Period; label: string }[] = [
-  { value: "Q1", label: "Q1" },
-  { value: "Q2", label: "Q2" },
-  { value: "Q3", label: "Q3" },
-  { value: "Q4", label: "Q4" },
-  { value: "FY", label: "FY" },
-];
-
-const thisYear = new Date().getFullYear();
 
 const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
-  const yearList = useRef(
-    Array(10)
-      .fill("")
-      .map((_, index) => {
-        const value = String(thisYear - index - 1);
-        return { value, label: value };
-      })
-  );
   const { query } = useRouter();
-  const [period, setPeriod] = useState<Period>("FY");
-  const [year, setYear] = useState(yearList.current[0].value);
+  const [period, setPeriod] = useState<string>("");
+  const [year, setYear] = useState("");
+  
+  const  { data: respOptions } = stockService.revenueDiagramOptions.query(query?.code as string)
+
+  const optionsMap = useMemo(() => {
+    return {
+      map: new Map<number, string[]>(respOptions?.data.options.map((item) => [item.year, item.periods])),
+      year: respOptions?.data.options.map(({ year }) => ({ value: year+'', label: year+''})) ?? []
+    }
+  }, [respOptions?.data]) 
+
+
   const {
     data: response,
-    isLoading,
+    isFetching,
     refetch,
   } = stockService.revenueDiagram.query(
     {
@@ -49,8 +42,10 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
       period,
       year: Number(year),
     },
-    { enabled: !!query?.code }
+    { enabled: !!period && !!year && !!query?.code  }
   );
+
+  
   const data = response?.data;
 
   const options = useMemo<Highcharts.Options>(() => {
@@ -116,8 +111,16 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
     Sankey(Highcharts);
   }, []);
 
+  useEffect(() => {
+    if(optionsMap.year.length) {
+      let year = optionsMap.year[0].value
+      setYear(year)
+      setPeriod(optionsMap.map.get(+year)?.[0] ?? "FY")
+    }
+  },[optionsMap.map, optionsMap.year])
+
   const content = () => {
-    if (isLoading) {
+    if (isFetching) {
       return (
         <div className="animate-pulse h-[218px] my-2 w-[90%] mx-auto  bg-neutral-500 rounded-lg" />
       );
@@ -155,15 +158,19 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
         <MyText variant="heading-md" textClass="mr-auto">
           Revenue
         </MyText>
-        {isPremium && (
+        {isPremium && !!optionsMap.year.length && (
           <>
             <MySelect
-              options={yearList.current}
+              options={optionsMap.year}
               value={year}
               onChange={setYear}
             />
             <MySelect
-              options={quarterList}
+              options={optionsMap.map.get(Number(year))?.map((item) => ({
+                value: item,
+                label: item,
+              })) ?? []
+              }
               value={period}
               onChange={setPeriod}
             />

@@ -33,6 +33,12 @@ export class StockService extends HttpBaseClient {
       this.get(`/v1/stock/${params}`)
   );
 
+  revenueDiagramOptions = this.withQuery(
+    "stock/revenue-diagram-options",
+    (code: string): Promise<StockType.RevenueDiagramOptions.Response> =>
+      this.get(`/v1/stock/${code}/revenue-diagram/option`)
+  );
+
   revenueDiagram = this.withQuery(
     "stock/revenue-diagram",
     ({
