@@ -98,6 +98,7 @@ const OverviewSection = () => {
     isError: isErrorConsensus,
     isLoading: isLoadingConsensus,
     refetch: refetchConsensus,
+    error: errorConsensus,
   } = stockService.consensusDetail.query({ code }, { enabled: !!query.code });
 
   return (
@@ -115,6 +116,7 @@ const OverviewSection = () => {
           isError={isErrorConsensus}
           isLoading={isLoadingConsensus}
           onRefresh={refetchConsensus}
+          errorMessages={errorConsensus?.message}
         />
       </div>
       <CompetitorsSection

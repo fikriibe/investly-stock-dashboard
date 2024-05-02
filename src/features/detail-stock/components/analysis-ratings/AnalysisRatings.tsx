@@ -1,15 +1,16 @@
-import React, { FC, useMemo } from "react";
-import { MyText } from "@components/atoms";
-import MyTable from "@components/molecules/table";
-import { analysisColumn } from "./config";
+import { MyIcon, MyText } from "@components/atoms";
 import { MyEmptyList } from "@components/molecules";
-import { StockType } from "@infra/services/stock/type";
+import MyTable from "@components/molecules/table";
 import { withPremiumContent } from "@components/template/premium-content";
+import { StockType } from "@infra/services/stock/type";
+import { FC, useMemo } from "react";
+import { analysisColumn } from "./config";
 
 type AnalysisRatingProps = {
   consensus?: StockType.ConsensusDetail.Response["data"];
   isLoading?: boolean;
   isError?: boolean;
+  errorMessages?: string;
   onRefresh?: () => void;
 };
 
@@ -23,7 +24,7 @@ type AnalysisCountBarProps = {
 };
 
 const AnalysisRatings = withPremiumContent<AnalysisRatingProps>(
-  ({ consensus, isLoading, isError, onRefresh, isPremium, LockComponent }) => {
+  ({ consensus, isLoading, isError, errorMessages, isPremium, onRefresh, LockComponent }) => {
     const resolveData = useMemo(() => {
       if (isLoading) {
         return new Array(3).fill("")?.map((_item, id) => ({ id } as any));
@@ -36,44 +37,50 @@ const AnalysisRatings = withPremiumContent<AnalysisRatingProps>(
       return [];
     }, [consensus?.consensus, isLoading]);
 
-    const dynamicWidth = resolveData.length >= 6 ? "h-[300px]" : "";
+    const content = () => {
+      if (!isPremium) {
+        return <LockComponent />
+      }
+      if (isError) {
+        return <MyEmptyList onRefresh={onRefresh} description={errorMessages} />
+      }
+      const tableClass = resolveData.length > 6 ? "h-[300px] overflow-y-auto" : "min-h-[300px]";
+      return <>
+        <AnalysisCountBar
+          totalData={consensus?.consensus.length ?? 0}
+          buyAmount={consensus?.action?.buy.total}
+          sellAmount={consensus?.action?.sell?.total}
+          buyPercentage={consensus?.action?.buy?.percentage}
+          sellPercentage={consensus?.action?.sell?.percentage}
+          isLoading={isLoading}
+        />
+        <div className={`-m-4 mt-4 border-t border-neutral-700 ${tableClass}`}>
+          <MyTable
+            data={resolveData}
+            columns={analysisColumn}
+            isLoading={isLoading}
+          />
+          {resolveData.length === 0 && (
+            <div className="flex flex-col items-center gap-3 justify-center h-full mt-[80px]">
+              <MyIcon name="file" width={32} height={32} fill="white" />
+              <MyText variant="paragraph-sm" color="text-neutral-500">
+                It seems there&apos;s no data available at the moment.
+              </MyText>
+            </div>
+          )}
+        </div>
+
+      </>
+    }
 
     return (
-      <div className="border border-neutral-600 rounded-[12px] max-h-[408px] w-1/2 overflow-hidden">
-        {isError || !resolveData?.length ? (
-          <div className="flex items-center justify-center h-[400px]">
-            <MyEmptyList onRefresh={onRefresh} />
-          </div>
-        ) : (
-          <>
-            <div className="p-4 border-b border-neutral-700">
-              <MyText variant="heading-md" containerStyle="mb-4">
-                Analyst ratings
-              </MyText>
-              {isPremium && (
-                <AnalysisCountBar
-                  totalData={consensus?.consensus.length ?? 0}
-                  buyAmount={consensus?.action?.buy.total}
-                  sellAmount={consensus?.action?.sell?.total}
-                  buyPercentage={consensus?.action?.buy?.percentage}
-                  sellPercentage={consensus?.action?.sell?.percentage}
-                  isLoading={isLoading}
-                />
-              )}
-            </div>
-            <div className={`overflow-y-scroll ${dynamicWidth}`}>
-              {isPremium ? (
-                <MyTable
-                  data={resolveData}
-                  columns={analysisColumn}
-                  isLoading={isLoading}
-                />
-              ) : (
-                <LockComponent />
-              )}
-            </div>
-          </>
-        )}
+      <div className="border border-neutral-600 rounded-[12px] w-1/2 overflow-hidden p-4">
+        <MyText variant="heading-md" containerStyle="mb-4">
+          Analyst ratings
+        </MyText>
+        <div className={`${(isError || !isPremium) && "flex flex-col justify-center h-[300px]"}`}>
+          {content()}
+        </div>
       </div>
     );
   },
@@ -107,23 +114,26 @@ const AnalysisCountBar: FC<AnalysisCountBarProps> = ({
     <div className="w-full flex flex-col">
       <div className="border border-neutral-600 rounded-full w-full h-12 flex overflow-hidden relative">
         <div className="absolute flex justify-between px-4 w-full h-full items-center rounded-full">
-          <MyText variant="heading-md" color="text-neutral-700">
-            {`${buyPercentage}% Buy`}
-          </MyText>
-          <MyText variant="heading-md" color="text-neutral-700">
-            {`${sellPercentage}% Sell`}
-          </MyText>
+          {!!buyPercentage && (
+            <MyText variant="heading-md" color="text-neutral-700">
+              {`${buyPercentage}% Buy`}
+            </MyText>
+          )}
+
+          {!!sellPercentage && (
+            <MyText variant="heading-md" color="text-neutral-700">
+              {`${sellPercentage}% Sell`}
+            </MyText>
+          )}
         </div>
         <div
-          className={`flex bg-success-500 h-full items-center justify-start pl-4 ${
-            buyPercentage === 0 ? "hidden" : ""
-          }`}
+          className={`flex bg-success-500 h-full items-center justify-start pl-4 ${buyPercentage === 0 ? "hidden" : ""
+            }`}
           style={{ width: widthBuy }}
         />
         <div
-          className={`flex bg-error-500 h-full items-center justify-end pr-4 ${
-            sellPercentage === 0 ? "hidden" : ""
-          }`}
+          className={`flex bg-error-500 h-full items-center justify-end pr-4 ${sellPercentage === 0 ? "hidden" : ""
+            }`}
           style={{ width: widthSell }}
         />
       </div>
