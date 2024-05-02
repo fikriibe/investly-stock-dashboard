@@ -68,6 +68,7 @@ const MyStockCompare: React.FC<Props> = ({
     score,
     metricModalRef,
     deleteModalRef,
+    activeIndex,
     onAddView,
     onSaveMetrics,
     onClickEdit,
@@ -274,6 +275,7 @@ const MyStockCompare: React.FC<Props> = ({
           className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
           data={tables.map(renderTab)}
           onActiveTabChange={onChangeTab}
+          tabIndex={activeIndex}
         />
       </div>
       <MatrixModal ref={metricModalRef} onSaveLocalMetrics={onSaveMetrics} />

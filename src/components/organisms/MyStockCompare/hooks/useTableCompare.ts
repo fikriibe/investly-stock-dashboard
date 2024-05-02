@@ -132,7 +132,9 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
   );
 
   const { mutate: deleteView } = stockService.deleteView.mutation({
-    onSuccess: () => {
+    onSuccess: ({}, { viewId }) => {
+      setTables((prev) => prev.filter((item) => item.id !== viewId));
+      setActiveIndex(0);
       fetchAllView();
       toast.success("View deleted successfully");
     },
@@ -210,6 +212,7 @@ export function useTableCompare(compares: StockType.StockList.IndexItem[]) {
     deleteModalRef,
     metricModalRef,
     setActiveIndex,
+    activeIndex,
     onSaveMetrics,
     onAddView,
     onClickEdit,
