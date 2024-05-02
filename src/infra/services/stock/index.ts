@@ -139,6 +139,7 @@ export class StockService extends HttpBaseClient {
       this.get(`/v1/stock/${code}/financial/summary`, { timeout: 40000 })
   );
 
+  //#region MATRIX
   comparisonGetAllMatrixView = this.withQuery(
     "stock/comparison-get-all-metrix-view",
     ({
@@ -161,15 +162,25 @@ export class StockService extends HttpBaseClient {
     ({
       code,
       viewId,
-      matrices
+      matrices,
     }: StockType.ComparisonSaveMatrixView.Request): Promise<StockType.ComparisonSaveMatrixView.Response> =>
-      this.put(`/v1/stock/${code}/comparison-preference/matrix/view/${viewId}`, {matrices})
+      this.put(
+        `/v1/stock/${code}/comparison-preference/matrix/view/${viewId}`,
+        { matrices }
+      )
   );
 
   listMatrixDict = this.withQuery(
     "stock/list-matrix-dict",
-    (): Promise<StockType.ListMatrixDict.Response> =>
-      this.get(`/v1/matrix`)
+    (): Promise<StockType.ListMatrixDict.Response> => this.get(`/v1/matrix`)
+  );
+
+  listMatrixDictByKeyword = this.withQuery(
+    "stock/list-matrix-dict-by-keyword",
+    (
+      params: StockType.ListMatrixDict.Request
+    ): Promise<StockType.ListMatrixDict.Response> =>
+      this.get(`/v1/matrix`, { params })
   );
 
   listMatrixDictByGroup = this.withQuery(
@@ -177,4 +188,34 @@ export class StockService extends HttpBaseClient {
     (): Promise<StockType.ListMatrixDict.ResponseGroupBy> =>
       this.get(`/v1/matrix`, { params: { group_by: "CATEGORY" } })
   );
+
+  viewMatrixScore = this.withQuery(
+    "stock/view-matrix-score",
+    ({
+      code,
+      viewId,
+    }: StockType.MatrixScore.Request): Promise<
+      StockType.MatrixScore.Response[]
+    > => {
+      return Promise.all<StockType.MatrixScore.Response>(
+        viewId.map((id) =>
+          this.get(
+            `/v1/stock/${code}/comparison-preference/matrix/view/${id}/score`
+          )
+        )
+      );
+    }
+  );
+
+  deleteView = this.withQuery(
+    "stock/delete-view",
+    ({
+      code,
+      viewId,
+    }: StockType.DeleteView.Request): Promise<StockType.DeleteView.Response> =>
+      this.delete(
+        `/v1/stock/${code}/comparison-preference/matrix/view/${viewId}`
+      )
+  );
 }
+//#endregion

@@ -19,8 +19,10 @@ import CompareAddViewModal, {
   CompareAddViewModalHandler,
 } from "./components/compare-add-view-modal";
 import CompareTable from "./components/compare-table";
-import { MetricsModal } from "./components/metrics-modal";
+import { MatrixModal } from "./components/metrics-modal";
 import EmitenTags from "./components/emiten-tags";
+import { ColumnItemValue, Table } from "./config";
+import DeleteModal from "./components/delete-modal";
 
 type Props = {
   withCompareChart?: boolean;
@@ -63,12 +65,16 @@ const MyStockCompare: React.FC<Props> = ({
   } = useCompareStockSearch(emiten.map(({ code }) => code));
   const {
     tables,
-    data,
-    setActiveTabIndex,
-    selectedView,
+    score,
     metricModalRef,
+    deleteModalRef,
+    activeIndex,
     onAddView,
     onSaveMetrics,
+    onClickEdit,
+    onChangeTab,
+    onClickTrash,
+    onDeleteView,
   } = useTableCompare(emiten);
 
   const onClickEmiten = useCallback(
@@ -193,6 +199,20 @@ const MyStockCompare: React.FC<Props> = ({
     showSearch,
   ]);
 
+  const renderTab = useCallback(
+    ({ column, title }: Table<ColumnItemValue>, index: number) => ({
+      title,
+      children: (
+        <CompareTable
+          column={column}
+          data={score}
+          onAddMetrics={() => onClickEdit(index)}
+        />
+      ),
+    }),
+    [onClickEdit, score]
+  );
+
   return (
     <div>
       {withCompareChart && renderSearchInput}
@@ -220,6 +240,12 @@ const MyStockCompare: React.FC<Props> = ({
             <MyText textClass="mr-auto" variant="heading-md">
               {title}
             </MyText>
+            <button
+              className="flex items-center justify-center p-2 mr-2"
+              onClick={onClickTrash}
+            >
+              <MyIcon name="trash" size={20} fill="primary-300" />
+            </button>
             <MyButton
               size="small"
               variant="teriary"
@@ -247,25 +273,14 @@ const MyStockCompare: React.FC<Props> = ({
         </section>
         <MyTabs
           className='[&_[role="tabpanel"]]:py-0 [&_[role="tabpanel"]]:mt-[-6px]'
-          data={tables.map(({ column, title }) => ({
-            title,
-            children: (
-              <CompareTable
-                column={column}
-                data={data}
-                onAddMetrics={() => metricModalRef?.current?.show()}
-              />
-            ),
-          }))}
-          onActiveTabChange={setActiveTabIndex}
+          data={tables.map(renderTab)}
+          onActiveTabChange={onChangeTab}
+          tabIndex={activeIndex}
         />
       </div>
-      <MetricsModal
-        ref={metricModalRef}
-        views={selectedView}
-        onSaveLocalMetrics={onSaveMetrics}
-      />
+      <MatrixModal ref={metricModalRef} onSaveLocalMetrics={onSaveMetrics} />
       <CompareAddViewModal ref={addViewRef} onAddView={onAddView} />
+      <DeleteModal ref={deleteModalRef} onDelete={onDeleteView} />
     </div>
   );
 };
