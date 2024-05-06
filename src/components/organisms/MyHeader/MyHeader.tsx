@@ -149,13 +149,13 @@ const MyHeaderMenu = () => {
           <MyText variant="heading-lg">
             Account
           </MyText>
-          <div className="flex gap-2 items-center">
+          <div className="grid gap-2 items-center grid-cols-4">
             <MyAvatar size="lg" source={photo_profile?.full_path ?? ""} type="photo" className="object-cover" />
-            <div>
+            <div className="col-span-3">
               <MyText variant="heading-sm" textClass="mb-1">
                 {name || "-"}
               </MyText>
-              <MyText variant="paragraph-md">
+              <MyText variant="paragraph-md" textClass="truncate">
                 {email}
               </MyText>
             </div>
