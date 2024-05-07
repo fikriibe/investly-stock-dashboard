@@ -21,15 +21,15 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
   const { query } = useRouter();
   const [period, setPeriod] = useState<string>("");
   const [year, setYear] = useState("");
-  
-  const  { data: respOptions } = stockService.revenueDiagramOptions.query(query?.code as string)
+
+  const { data: respOptions } = stockService.revenueDiagramOptions.query(query?.code as string)
 
   const optionsMap = useMemo(() => {
     return {
       map: new Map<number, string[]>(respOptions?.data.options.map((item) => [item.year, item.periods])),
-      year: respOptions?.data.options.map(({ year }) => ({ value: year+'', label: year+''})) ?? []
+      year: respOptions?.data.options.map(({ year }) => ({ value: year + '', label: year + '' })) ?? []
     }
-  }, [respOptions?.data]) 
+  }, [respOptions?.data])
 
 
   const {
@@ -42,10 +42,10 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
       period,
       year: Number(year),
     },
-    { enabled: !!period && !!year && !!query?.code  }
+    { enabled: !!period && !!year && !!query?.code }
   );
 
-  
+
   const data = response?.data;
 
   const options = useMemo<Highcharts.Options>(() => {
@@ -79,11 +79,10 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
             },
             inside: false,
             nodeFormatter: function () {
-              return `<span>${
-                this.point.name
-              }</span><br /> Rp ${formatNumberShort(
-                (this.point as PointSankeyChart).sum
-              )}`;
+              return `<span>${this.point.name
+                }</span><br /> Rp ${formatNumberShort(
+                  (this.point as PointSankeyChart).sum
+                )}`;
             },
           },
         },
@@ -112,12 +111,12 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
   }, []);
 
   useEffect(() => {
-    if(optionsMap.year.length) {
+    if (optionsMap.year.length) {
       let year = optionsMap.year[0].value
       setYear(year)
       setPeriod(optionsMap.map.get(+year)?.[0] ?? "FY")
     }
-  },[optionsMap.map, optionsMap.year])
+  }, [optionsMap.map, optionsMap.year])
 
   const content = () => {
     if (isFetching) {
@@ -156,7 +155,7 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
     <div className="border border-neutral-600 rounded-lg py-4 [&>div]:px-4">
       <div className="flex items-center border-b border-b-neutral-600 pb-3 gap-2">
         <MyText variant="heading-md" textClass="mr-auto">
-          Revenue
+          Sankey Diagram
         </MyText>
         {isPremium && !!optionsMap.year.length && (
           <>
