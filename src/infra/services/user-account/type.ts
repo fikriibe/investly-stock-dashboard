@@ -36,7 +36,7 @@ export namespace UserAccountServiceType {
         code: string;
         name: string;
         description: string;
-        benefit: null;
+        benefit: string[] | null;
         monthly_price: number;
         yearly_price: number;
       };
@@ -59,7 +59,7 @@ export namespace UserAccountServiceType {
   export namespace UpdateProfile {
     export type Request = {
       name?: string;
-      photo_profile?: File
+      photo_profile?: File;
     };
     export type Response = InvestlyApiResponse;
   }
