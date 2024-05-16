@@ -36,7 +36,7 @@ export class StockService extends HttpBaseClient {
   revenueDiagramOptions = this.withQuery(
     "stock/revenue-diagram-options",
     (code: string): Promise<StockType.RevenueDiagramOptions.Response> =>
-      this.get(`/v1/stock/${code}/revenue-diagram/option`)
+      this.get(`/v1/stock/${code.toUpperCase()}/revenue-diagram/option`)
   );
 
   revenueDiagram = this.withQuery(
@@ -45,7 +45,7 @@ export class StockService extends HttpBaseClient {
       code,
       ...params
     }: StockType.RevenueDiagram.Request): Promise<StockType.RevenueDiagram.Response> =>
-      this.get(`/v1/stock/${code?.toUpperCase()}/revenue-diagram`, { params })
+      this.get(`/v1/stock/${code.toUpperCase()}/revenue-diagram`, { params })
   );
 
   companyLeader = this.withQuery(

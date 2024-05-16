@@ -8,7 +8,7 @@ import { formatNumberShort } from "@utils/string";
 import Highcharts from "highcharts";
 import Sankey from "highcharts/modules/sankey";
 import { useRouter } from "next/router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Data = StockType.RevenueDiagram.ItemData;
 type DataChart = [string, string, number, string];
@@ -127,7 +127,7 @@ const RevenueChart = withPremiumContent(({ LockComponent, isPremium }) => {
     if (!isPremium) {
       return <LockComponent className="h-[218px]" />;
     }
-    if (!data) {
+    if (!data || !data.data || !data.source) {
       return (
         <div className="flex flex-col items-center gap-3 justify-center h-[218px] my-2">
           <MyIcon name="wind" width={32} height={32} fill="white" />
